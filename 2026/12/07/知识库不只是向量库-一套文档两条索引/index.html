@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>知识库不只是向量库：一套文档、两条索引的整体架构 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="拆解一个已经落地的知识库架构：知识库是业务容器，向量库与图谱库只是外部连接配置；一套文档与分段派生两条索引；三条异步任务线、三类不可变约束，以及本机 121 个分段、86 个实体的真实数据。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="知识库不只是向量库：一套文档、两条索引的整体架构">
+<meta property="og:url" content="http://xitaiye.github.io.git/2026/12/07/%E7%9F%A5%E8%AF%86%E5%BA%93%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%90%91%E9%87%8F%E5%BA%93-%E4%B8%80%E5%A5%97%E6%96%87%E6%A1%A3%E4%B8%A4%E6%9D%A1%E7%B4%A2%E5%BC%95/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="拆解一个已经落地的知识库架构：知识库是业务容器，向量库与图谱库只是外部连接配置；一套文档与分段派生两条索引；三条异步任务线、三类不可变约束，以及本机 121 个分段、86 个实体的真实数据。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-architecture.png">
+<meta property="article:published_time" content="2026-12-07T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="架构">
+<meta property="article:tag" content="知识库">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="向量检索">
+<meta property="article:tag" content="知识图谱">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-architecture.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2026/12/07/%E7%9F%A5%E8%AF%86%E5%BA%93%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%90%91%E9%87%8F%E5%BA%93-%E4%B8%80%E5%A5%97%E6%96%87%E6%A1%A3%E4%B8%A4%E6%9D%A1%E7%B4%A2%E5%BC%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '知识库不只是向量库：一套文档、两条索引的整体架构',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-07 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">150</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">53</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">知识库不只是向量库：一套文档、两条索引的整体架构</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-07T00:00:00.000Z" title="更新于 2026-12-07 08:00:00">2026-12-07</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="知识库不只是向量库：一套文档、两条索引的整体架构"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>第一次读这套代码，最容易问的问题是：「矢量库和图谱库，到底哪个才是知识库？」<br>答案都不是。知识库是业务容器，两个「库」只是它绑定的外部索引连接。本文按概念、分层、数据模型、生命周期、不可变约束、权限与可观测性拆一遍，最后给出本机库里的真实数字。</p>
+</blockquote>
+<hr>
+<h2 id="一、先分清三个概念"><a href="#一、先分清三个概念" class="headerlink" title="一、先分清三个概念"></a>一、先分清三个概念</h2><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>它到底是什么</th>
+<th>关键字段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>知识库</td>
+<td>业务容器，也是权限与计费边界</td>
+<td><code>vector_store_id</code>、<code>embedding_model_id</code>、<code>chat_model_id</code>、<code>rerank_model_id</code>、<code>ocr_model_id</code>、<code>graph_store_id</code></td>
+</tr>
+<tr>
+<td>矢量库</td>
+<td>一个外部向量数据库的连接配置</td>
+<td>类型、地址、集合名、维度、<code>text_analyzer</code></td>
+</tr>
+<tr>
+<td>图谱库</td>
+<td>一个外部图数据库的连接配置</td>
+<td><code>neo4j</code> &#x2F; <code>nebula</code>、地址、库名或空间名</td>
+</tr>
+</tbody></table>
+<p>最容易误解的一点是：<strong>一个知识库并不等于一个独立的向量集合</strong>。多个知识库可以共用同一个向量库连接，甚至共用同一个 collection；隔离靠写入时带上的 <code>knowledgeId</code> metadata，以及检索时按它过滤。图谱库同理，实体和关系都带 <code>knowledge_id</code>，多个知识库可以落在同一个 Neo4j 实例里。</p>
+<p>所以「矢量库 &#x2F; 图谱库」这两个中文名有歧义，它们更准确的名字是「向量存储配置」和「图存储配置」。真正承载内容的是知识库下面的文档与分段。</p>
+<p><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-architecture.png" alt="知识库、文档分段与两条派生索引"></p>
+<hr>
+<h2 id="二、职责分层：引擎层不做业务，业务层不碰协议"><a href="#二、职责分层：引擎层不做业务，业务层不碰协议" class="headerlink" title="二、职责分层：引擎层不做业务，业务层不碰协议"></a>二、职责分层：引擎层不做业务，业务层不碰协议</h2><p>代码大致分成两层，边界很清楚：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>负责</th>
+<th>不负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>引擎层</td>
+<td>文件解析、六种分段器、Embedding 调用、八种向量库适配、两种图库适配、重排调用</td>
+<td>知识库权限、任务编排、事务</td>
+</tr>
+<tr>
+<td>业务层</td>
+<td>知识库&#x2F;文档&#x2F;分段 CRUD、异步任务、检索编排、提示词组装、ACL、图谱构建</td>
+<td>具体数据库协议、具体模型 HTTP 细节</td>
+</tr>
+</tbody></table>
+<p>这样拆的好处是：换向量库只动适配器，换模型只动供应商实现；业务层只依赖「向量化」「相似度检索」「关键词检索」「邻居查询」这些能力接口。</p>
+<p>本文不展开分段器的细节，上传、解析、六种分段策略与双文本列在旧文<a target="_blank" rel="noopener" href="https://xitaiye.github.io/2026/05/03/%E7%9F%A5%E8%AF%86%E5%BA%93%E6%96%87%E6%A1%A3%E4%B8%8A%E4%BC%A0%E4%B8%8E%E5%88%86%E6%AE%B5%E6%8A%80%E6%9C%AF%E8%B7%AF%E5%BE%84/">《知识库文档上传与分段：六种分段方式的技术路线》</a>里已经拆过；那篇记录的是 2026-05 版本，后续新增能力我在文首加了勘误说明。</p>
+<hr>
+<h2 id="三、数据模型：十三张表，四组职责"><a href="#三、数据模型：十三张表，四组职责" class="headerlink" title="三、数据模型：十三张表，四组职责"></a>三、数据模型：十三张表，四组职责</h2><h3 id="3-1-一张图看关系"><a href="#3-1-一张图看关系" class="headerlink" title="3.1 一张图看关系"></a>3.1 一张图看关系</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">ai_knowledge 1─n ai_knowledge_document 1─n ai_knowledge_segment</span><br><span class="line">      │                                        │</span><br><span class="line">      ├─ vector_store_id ──▶ ai_vector_store    ├─n ai_knowledge_graph_mention</span><br><span class="line">      └─ graph_store_id  ──▶ ai_graph_store     │        │</span><br><span class="line">                                                │        ├─▶ ai_knowledge_entity</span><br><span class="line">                                                │        └─▶ ai_knowledge_relation</span><br><span class="line">                                                └─ embedding_id ──▶ 外部向量库</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-四组表"><a href="#3-2-四组表" class="headerlink" title="3.2 四组表"></a>3.2 四组表</h3><table>
+<thead>
+<tr>
+<th>组</th>
+<th>表</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>容器与连接</td>
+<td><code>ai_knowledge</code>、<code>ai_vector_store</code>、<code>ai_graph_store</code></td>
+<td>绑定模型与两个外部存储连接</td>
+</tr>
+<tr>
+<td>内容</td>
+<td><code>ai_knowledge_document</code>、<code>ai_knowledge_document_page</code>、<code>ai_knowledge_segment</code></td>
+<td>文档、OCR 页、分段</td>
+</tr>
+<tr>
+<td>任务</td>
+<td><code>ai_knowledge_ingest_task</code>、<code>ai_knowledge_vector_task</code>、<code>ai_knowledge_graph_task</code></td>
+<td>三条异步流水线的状态</td>
+</tr>
+<tr>
+<td>图谱</td>
+<td><code>ai_knowledge_entity</code>、<code>ai_knowledge_entity_alias</code>、<code>ai_knowledge_relation</code>、<code>ai_knowledge_graph_mention</code></td>
+<td>实体、别名、关系、原文证据</td>
+</tr>
+</tbody></table>
+<p>几个设计点值得单独说：</p>
+<p><strong>文档表没有表示流水线阶段的状态列。</strong> 文档是否可召回，不由文档行自己声明，而是由三条任务线的最新状态推导。这样避免「文档阶段」和「任务状态」双写不一致。前端每 800ms 拉一次该文档最新的 ingest、vector、graph 三条任务，再合成「解析中 &#x2F; 分段中 &#x2F; 向量化中 &#x2F; 构建图谱中 &#x2F; 失败 &#x2F; 完成」。</p>
+<p><strong>文档的 <code>knowledge_id</code> 允许为空。</strong> 对话附件也会落一条文档记录，但它不属于任何知识库，只作为会话资料使用。把「文档」抽象成通用资源，聊天附件和知识库文档就能复用同一套解析与存储。</p>
+<p><strong>分段有 <code>index_text</code> 和 <code>content</code> 两列。</strong> <code>index_text</code> 是真正送去 embedding、也用于关键词检索的文本；<code>content</code> 是补充说明。结构化文档（表格、JSON）会把原始行或上下文放进 <code>content</code>，命中后作为 <code>auxText</code> 拼进提示词；普通文档这一列为空，等于没有回补。这不是完整的父子块，只是「索引文本 + 补充文本」的双列。</p>
+<p><strong>图谱实体在知识库内按 <code>normalized_name</code> 唯一。</strong> 同名实体在不同文档里出现，会归并到同一行，靠 <code>mention_count</code> 累计热度；关系按「源实体 + 目标实体 + 关系名」唯一，靠 <code>weight</code> 累计证据数。</p>
+<p><strong>图谱库不是真源。</strong> 实体、关系、别名、提及都以 MySQL 为准；Neo4j &#x2F; Nebula 里的是派生索引，坏了可以从关系库重建。后文会展开。</p>
+<hr>
+<h2 id="四、一次上传的完整生命周期"><a href="#四、一次上传的完整生命周期" class="headerlink" title="四、一次上传的完整生命周期"></a>四、一次上传的完整生命周期</h2><h3 id="4-1-上传只做两件事"><a href="#4-1-上传只做两件事" class="headerlink" title="4.1 上传只做两件事"></a>4.1 上传只做两件事</h3><p>上传接口是同步的：文件落对象存储，<code>ai_knowledge_document</code> 落一条记录，随即返回。它不解析、不分段、不向量化。这样大文件不会把 HTTP 请求拖住，前端也能立刻在列表里看到文件。</p>
+<h3 id="4-2-摄取：解析、分段、清旧、批量入库"><a href="#4-2-摄取：解析、分段、清旧、批量入库" class="headerlink" title="4.2 摄取：解析、分段、清旧、批量入库"></a>4.2 摄取：解析、分段、清旧、批量入库</h3><p>摄取任务由另一个接口异步启动。关键顺序是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">调用线程先建 ingest_task 行，拿到 taskId</span><br><span class="line">  └─ 异步线程：读取文件</span><br><span class="line">       ├─ 图片文档跳过解析，直接把原图作为唯一分段</span><br><span class="line">       ├─ 文本文档按扩展名分发解析器</span><br><span class="line">       ├─ 分段（六种策略之一）</span><br><span class="line">       ├─ 分段结果为空 → 抛错，旧分段保留</span><br><span class="line">       ├─ 先准备图片 embedding（如果是原图分段）</span><br><span class="line">       ├─ 清旧：先回收图谱贡献，再删向量，再删分段行</span><br><span class="line">       ├─ 每 500 条一批写入新分段</span><br><span class="line">       └─ 触发向量化</span><br></pre></td></tr></table></figure>
+
+<p>有两个容易忽略的细节：</p>
+<ol>
+<li><strong>清旧发生在「解析和分段都成功」之后。</strong> 读取失败、内容为空、分段结果为空，都会在清旧之前抛错，旧分段与旧向量原样保留。只有新结果确实产生了，才替换旧结果。</li>
+<li><strong>清旧不是简单删表。</strong> <code>clearSegments</code> 先让图谱服务回收该文档的实体&#x2F;关系贡献，再按 <code>embedding_id</code> 批量删除向量库里的向量，最后删分段行、失效缓存。图谱库不可达时会在删向量之前失败，避免出现「图谱没了、向量还在」的半清状态。</li>
+</ol>
+<h3 id="4-3-向量化：50-条一批，10-条一次请求"><a href="#4-3-向量化：50-条一批，10-条一次请求" class="headerlink" title="4.3 向量化：50 条一批，10 条一次请求"></a>4.3 向量化：50 条一批，10 条一次请求</h3><p>分段入库后，同一个异步线程继续调用向量化：</p>
+<ul>
+<li>每次取 50 条未完成的分段（<code>vector_state != done</code>、<code>embedding_id is null</code>、尝试次数小于 3）；</li>
+<li>组装 metadata（知识库、文档、分段、文件名、索引类型等）；</li>
+<li>Embedding 请求再按 10 条切片，逐片调用供应商；结果按输入顺序回填；</li>
+<li>成功的分段写 <code>embedding_id</code>、置 <code>done</code>；</li>
+<li>整批失败时按批标记 <code>error</code> 并累加 attempts，达到 3 次不再重试。</li>
+</ul>
+<p>原图分段不走文本 embedding，而是走多模态向量；<code>index_type=image</code>，检索文本只是图片地址。</p>
+<h3 id="4-4-图谱构建：向量化之后自动接上"><a href="#4-4-图谱构建：向量化之后自动接上" class="headerlink" title="4.4 图谱构建：向量化之后自动接上"></a>4.4 图谱构建：向量化之后自动接上</h3><p>如果知识库绑定了图谱库，且这次不是「全量重新向量化」，向量化完成后会自动创建图谱任务。代码里有一个很细的顺序：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">先创建 graph_task（状态 pending）</span><br><span class="line">再完成 vector_task</span><br></pre></td></tr></table></figure>
+
+<p>原因是前端按「最新任务状态」推导文档阶段。如果先结束向量任务、再创建图谱任务，中间会有一瞬间三条任务都不活跃，界面会闪一下「完成」。先建图谱任务，轮询永远能看到至少一条进行中的任务。</p>
+<p>图谱任务本身是另一条异步线：按 3000 字一批调 LLM 抽取、归一化、对齐、写 MySQL、再同步到图库。细节见第三篇。</p>
+<h3 id="4-5-三条状态线"><a href="#4-5-三条状态线" class="headerlink" title="4.5 三条状态线"></a>4.5 三条状态线</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ingest_task.stage    pending → reading → (recognizing) → segmenting → done / error</span><br><span class="line">vector_task.stage    pending → running → done / error</span><br><span class="line">graph_task.stage     pending → extracting → syncing → done / error</span><br><span class="line">segment.vector_state pending → done / error   （attempts ≥ 3 不再重试）</span><br></pre></td></tr></table></figure>
+
+<p>注意：<strong>ingest 的 <code>done</code> 只代表分段完成，不代表整条链路完成。</strong> 分段落库后 ingest 任务就结束了，后面还有向量化和图谱。前端必须结合三条任务线判断，不能只看 ingest。</p>
+<p><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-task-state.png" alt="三条任务线与前端状态推导"></p>
+<h3 id="4-6-失败时的数据语义"><a href="#4-6-失败时的数据语义" class="headerlink" title="4.6 失败时的数据语义"></a>4.6 失败时的数据语义</h3><table>
+<thead>
+<tr>
+<th>失败点</th>
+<th>旧数据</th>
+<th>新数据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读取&#x2F;解析失败</td>
+<td>保留</td>
+<td>无</td>
+<td>文档仍可召回旧分段</td>
+</tr>
+<tr>
+<td>分段结果为空</td>
+<td>保留</td>
+<td>无</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>清旧时图谱库不可达</td>
+<td>保留</td>
+<td>无</td>
+<td>清旧在删向量前失败，旧数据未动</td>
+</tr>
+<tr>
+<td>向量化失败</td>
+<td>已被清掉</td>
+<td>新分段停在 pending&#x2F;error</td>
+<td>文档暂时不可召回，可重试向量化</td>
+</tr>
+<tr>
+<td>图谱全部批次抽取失败</td>
+<td>保留</td>
+<td>不替换</td>
+<td>任务报错，旧图谱不变</td>
+</tr>
+<tr>
+<td>图谱部分批次失败</td>
+<td>成功批次替换</td>
+<td>失败批次缺失</td>
+<td>任务报错，但成功部分已生效</td>
+</tr>
+<tr>
+<td>图谱同步到图库失败</td>
+<td>MySQL 已提交</td>
+<td>图库可能部分写入</td>
+<td>行状态置 error，用「重新同步」修复</td>
+</tr>
+</tbody></table>
+<p>这套语义的核心是：<strong>关系库是唯一真源，外部索引允许暂时不一致，但不能反向覆盖真源。</strong></p>
+<hr>
+<h2 id="五、三条不可变约束"><a href="#五、三条不可变约束" class="headerlink" title="五、三条不可变约束"></a>五、三条不可变约束</h2><p>知识库配置大多可改，但有三条硬约束，改之前会被直接拦下。</p>
+<h3 id="5-1-有分段后，不能换-Embedding-模型或向量库"><a href="#5-1-有分段后，不能换-Embedding-模型或向量库" class="headerlink" title="5.1 有分段后，不能换 Embedding 模型或向量库"></a>5.1 有分段后，不能换 Embedding 模型或向量库</h3><p>错误信息是「知识库已有分段，向量模型与向量库不能修改」。原因很直接：已写入的向量是按旧模型、旧维度、旧集合产生的；换模型后查询向量与文档向量不在同一空间，换库后旧向量根本不在新库里。要换只能新建知识库、重新灌数据。</p>
+<p>这也解释了为什么连接测试要先校验「模型维度」和「库维度」一致：维度不一致，写入就会失败。</p>
+<h3 id="5-2-有图谱实体后，不能换图谱库"><a href="#5-2-有图谱实体后，不能换图谱库" class="headerlink" title="5.2 有图谱实体后，不能换图谱库"></a>5.2 有图谱实体后，不能换图谱库</h3><p>错误信息是「知识库已有图谱实体，图谱库不能修改」。图库里的实体 ID、关系 ID、空间 schema 都和当前配置绑定；换库等于把派生索引整体作废。要换必须先清空图谱。</p>
+<h3 id="5-3-删除前先清派生数据"><a href="#5-3-删除前先清派生数据" class="headerlink" title="5.3 删除前先清派生数据"></a>5.3 删除前先清派生数据</h3><p>删除知识库不是一条逻辑删除就结束：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">清图谱库（按 knowledgeId）</span><br><span class="line">  → 删文档</span><br><span class="line">  → 删 API Key</span><br><span class="line">  → 删任务</span><br><span class="line">  → 删别名</span><br><span class="line">  → 逻辑删除知识库</span><br></pre></td></tr></table></figure>
+
+<p>图谱库清不掉时，删除会失败，而不是留下孤儿图数据。这是「外部索引可重建」的另一面：删除时必须先保证外部索引被清掉，否则重建时会把已删除知识库的实体又带回来。</p>
+<hr>
+<h2 id="六、权限与隔离：入口判权，检索防串库"><a href="#六、权限与隔离：入口判权，检索防串库" class="headerlink" title="六、权限与隔离：入口判权，检索防串库"></a>六、权限与隔离：入口判权，检索防串库</h2><ul>
+<li><strong>租户隔离</strong>：知识库、文档、分段、实体都带租户字段；跨租户默认不可见。</li>
+<li><strong>三级 ACL</strong>：使用（10）、编辑（20）、管理（30），判定统一为「持有等级 ≥ 所需等级」。使用级可以列表、详情、运行与检索；编辑级可以改配置与内容；管理级可以授权、回收、彻底删除、转移所有权。</li>
+<li><strong>匿名访问</strong>：知识库开启 <code>anonymous</code> 后，发布运行入口允许免登录使用；否则要求登录并具备使用级。匿名只影响「运行&#x2F;检索」，不影响管理接口。</li>
+<li><strong>API Key</strong>：面向外部调用的密钥通道，以密钥为凭证，不走登录态。</li>
+<li><strong>子资源反查</strong>：文档、分段、实体这些子资源本身不直接存 ACL，鉴权时先反查它们所属的知识库，再按知识库的权限判定，避免「知道文档 ID 就能绕过知识库权限」。</li>
+</ul>
+<p>检索时的 <code>knowledgeId</code> metadata 过滤是<strong>防串库</strong>，不是权限边界。真正的权限判定在入口完成；过滤只保证一次多库检索不会把 A 库的向量混进 B 库的结果。</p>
+<hr>
+<h2 id="七、可观测性：任务表不是队列"><a href="#七、可观测性：任务表不是队列" class="headerlink" title="七、可观测性：任务表不是队列"></a>七、可观测性：任务表不是队列</h2><p>三条任务线各自有 <code>stage</code>、<code>error</code>、<code>processed</code>、<code>total</code>。前端的做法是：</p>
+<ul>
+<li>每 800ms 拉一次当前文档最新的三条任务；</li>
+<li>按优先级推导阶段：ingest 活跃 → 解析&#x2F;分段；ingest 完成且比 vector 新 → 向量化；vector 活跃 → 向量化；graph 活跃 → 构建图谱；最新一条是 error → 失败并标出失败步骤；</li>
+<li>进度优先用 <code>processed / total</code>，没有才用任务自带的百分比；</li>
+<li>图谱整库构建是另一套 2 秒轮询，任务 ID 按 100 个一批查询，避免请求行过长。</li>
+</ul>
+<p>但要注意：<strong>任务表是状态快照，不是消息队列。</strong> 本机库里能同时看到 <code>pending</code>、<code>extracting</code> 的历史图任务行，它们不代表现在真的在跑；前端只跟踪本页发起的任务 ID。把任务表当队列做监控，会得到错误结论。</p>
+<hr>
+<h2 id="八、本机实测：数字说明它真的在跑"><a href="#八、本机实测：数字说明它真的在跑" class="headerlink" title="八、本机实测：数字说明它真的在跑"></a>八、本机实测：数字说明它真的在跑</h2><p>以下是我在本机库里查到的快照（2026-12-07），不包含知识库名称与连接信息：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>知识库</td>
+<td>10 个</td>
+<td>其中 4 个绑定了图谱库</td>
+</tr>
+<tr>
+<td>文档</td>
+<td>14 条</td>
+<td>文档记录总数</td>
+</tr>
+<tr>
+<td>分段</td>
+<td>121 条</td>
+<td><code>vector_state</code> 全部为 <code>done</code></td>
+</tr>
+<tr>
+<td>图谱实体</td>
+<td>86 个</td>
+<td><code>graph_state</code> 全部为 <code>done</code></td>
+</tr>
+<tr>
+<td>图谱关系</td>
+<td>49 条</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>图谱提及</td>
+<td>145 条</td>
+<td>实体与关系指向原文分段</td>
+</tr>
+<tr>
+<td>图谱任务</td>
+<td>10 条</td>
+<td>7 pending、1 extracting、1 done、1 error</td>
+</tr>
+<tr>
+<td>向量库</td>
+<td>Milvus</td>
+<td>维度 1024，未配置 <code>text_analyzer</code></td>
+</tr>
+<tr>
+<td>重排模型</td>
+<td>未绑定</td>
+<td>10 个知识库的 <code>rerank_model_id</code> 都为空</td>
+</tr>
+</tbody></table>
+<p>这组数字暴露了两个现实：</p>
+<ol>
+<li><strong>121 个分段只产出 86 个实体、49 条关系</strong>，图谱是稀疏的。它适合做「实体—关系—原文」的补充线索，不适合当主力召回。</li>
+<li><strong>没有重排模型、向量库也没配分词器</strong>，所以关键词通道默认不会启用。当前实际生效的是「向量 + 图谱」两路，不是三路。下一篇文章会解释这个默认值为什么这样设计。</li>
+</ol>
+<hr>
+<h2 id="九、设计取舍"><a href="#九、设计取舍" class="headerlink" title="九、设计取舍"></a>九、设计取舍</h2><table>
+<thead>
+<tr>
+<th>选择</th>
+<th>好处</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MySQL 做真源，向量&#x2F;图库做派生</td>
+<td>外部库坏了可重建；统计、权限、事务都在关系库</td>
+<td>需要 <code>graph_state</code>、重同步、最终一致性</td>
+</tr>
+<tr>
+<td>三张任务表 + 线程池，不引消息队列</td>
+<td>单机部署简单，没有额外中间件</td>
+<td>没有分布式重试、死信、跨节点调度</td>
+</tr>
+<tr>
+<td>多知识库共用 collection，靠 metadata 隔离</td>
+<td>连接与集合数量少，运维简单</td>
+<td>过滤条件必须严格，删库要清理干净</td>
+</tr>
+<tr>
+<td>上传与摄取拆成两个接口</td>
+<td>上传秒回，大文件不占请求线程</td>
+<td>前端要处理「已上传但未摄取」的中间态</td>
+</tr>
+<tr>
+<td>图谱作为第二索引，而不是主召回</td>
+<td>可解释的关系线索，能回到原文</td>
+<td>多一次 LLM 成本，还要处理对齐与一致性</td>
+</tr>
+</tbody></table>
+<p>如果只记一句话：<strong>知识库的价值不在「接了一个向量库」，而在「一份可信的内容真源 + 两条可重建的派生索引 + 一套能解释失败的任务状态」。</strong></p>
+<p>下一篇拆检索：向量、关键词、图谱三路如何各自召回，RRF 如何融合，重排失败又如何回退。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%9E%B6%E6%9E%84/">架构</a><a class="post-meta__tags" href="/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/">知识库</a><a class="post-meta__tags" href="/tags/RAG/">RAG</a><a class="post-meta__tags" href="/tags/%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2/">向量检索</a><a class="post-meta__tags" href="/tags/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1/">知识图谱</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-graph-build.png" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">知识图谱落地：LLM 抽取、实体对齐与双存储</div></div></a></div><div class="next-post pull-right"><a href="/2026/12/03/%E8%B6%85%E7%BA%A7%E5%AF%86%E9%92%A5%E5%AE%9E%E7%8E%B0%E6%8A%80%E6%9C%AF%E8%B7%AF%E5%BE%84/" title="超级密钥实现技术路径：AI 开放接口的签发、鉴权与租户绑定"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">超级密钥实现技术路径：AI 开放接口的签发、鉴权与租户绑定</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-recall.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="title">RAG 检索链路：向量、关键词与图谱的三路召回</div></div></a></div><div><a href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-graph-build.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="title">知识图谱落地：LLM 抽取、实体对齐与双存储</div></div></a></div><div><a href="/2026/05/03/%E7%9F%A5%E8%AF%86%E5%BA%93%E6%96%87%E6%A1%A3%E4%B8%8A%E4%BC%A0%E4%B8%8E%E5%88%86%E6%AE%B5%E6%8A%80%E6%9C%AF%E8%B7%AF%E5%BE%84/" title="知识库文档上传与分段：六种分段方式的技术路线"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb-pipeline.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-03</div><div class="title">知识库文档上传与分段：六种分段方式的技术路线</div></div></a></div><div><a href="/2025/01/03/34.%E4%BA%92%E8%81%94%E7%BD%91%E6%9E%B6%E6%9E%84%E6%BC%94%E5%8F%98%E8%BF%87%E7%A8%8B/" title="互联网架构演变过程"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%224.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2025-01-03</div><div class="title">互联网架构演变过程</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">150</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">53</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E5%88%86%E6%B8%85%E4%B8%89%E4%B8%AA%E6%A6%82%E5%BF%B5"><span class="toc-number">1.</span> <span class="toc-text">一、先分清三个概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%81%8C%E8%B4%A3%E5%88%86%E5%B1%82%EF%BC%9A%E5%BC%95%E6%93%8E%E5%B1%82%E4%B8%8D%E5%81%9A%E4%B8%9A%E5%8A%A1%EF%BC%8C%E4%B8%9A%E5%8A%A1%E5%B1%82%E4%B8%8D%E7%A2%B0%E5%8D%8F%E8%AE%AE"><span class="toc-number">2.</span> <span class="toc-text">二、职责分层：引擎层不做业务，业务层不碰协议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B%EF%BC%9A%E5%8D%81%E4%B8%89%E5%BC%A0%E8%A1%A8%EF%BC%8C%E5%9B%9B%E7%BB%84%E8%81%8C%E8%B4%A3"><span class="toc-number">3.</span> <span class="toc-text">三、数据模型：十三张表，四组职责</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-%E4%B8%80%E5%BC%A0%E5%9B%BE%E7%9C%8B%E5%85%B3%E7%B3%BB"><span class="toc-number">3.1.</span> <span class="toc-text">3.1 一张图看关系</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-%E5%9B%9B%E7%BB%84%E8%A1%A8"><span class="toc-number">3.2.</span> <span class="toc-text">3.2 四组表</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%B8%80%E6%AC%A1%E4%B8%8A%E4%BC%A0%E7%9A%84%E5%AE%8C%E6%95%B4%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F"><span class="toc-number">4.</span> <span class="toc-text">四、一次上传的完整生命周期</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-1-%E4%B8%8A%E4%BC%A0%E5%8F%AA%E5%81%9A%E4%B8%A4%E4%BB%B6%E4%BA%8B"><span class="toc-number">4.1.</span> <span class="toc-text">4.1 上传只做两件事</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-2-%E6%91%84%E5%8F%96%EF%BC%9A%E8%A7%A3%E6%9E%90%E3%80%81%E5%88%86%E6%AE%B5%E3%80%81%E6%B8%85%E6%97%A7%E3%80%81%E6%89%B9%E9%87%8F%E5%85%A5%E5%BA%93"><span class="toc-number">4.2.</span> <span class="toc-text">4.2 摄取：解析、分段、清旧、批量入库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-3-%E5%90%91%E9%87%8F%E5%8C%96%EF%BC%9A50-%E6%9D%A1%E4%B8%80%E6%89%B9%EF%BC%8C10-%E6%9D%A1%E4%B8%80%E6%AC%A1%E8%AF%B7%E6%B1%82"><span class="toc-number">4.3.</span> <span class="toc-text">4.3 向量化：50 条一批，10 条一次请求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-4-%E5%9B%BE%E8%B0%B1%E6%9E%84%E5%BB%BA%EF%BC%9A%E5%90%91%E9%87%8F%E5%8C%96%E4%B9%8B%E5%90%8E%E8%87%AA%E5%8A%A8%E6%8E%A5%E4%B8%8A"><span class="toc-number">4.4.</span> <span class="toc-text">4.4 图谱构建：向量化之后自动接上</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-%E4%B8%89%E6%9D%A1%E7%8A%B6%E6%80%81%E7%BA%BF"><span class="toc-number">4.5.</span> <span class="toc-text">4.5 三条状态线</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-%E5%A4%B1%E8%B4%A5%E6%97%B6%E7%9A%84%E6%95%B0%E6%8D%AE%E8%AF%AD%E4%B9%89"><span class="toc-number">4.6.</span> <span class="toc-text">4.6 失败时的数据语义</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E4%B8%89%E6%9D%A1%E4%B8%8D%E5%8F%AF%E5%8F%98%E7%BA%A6%E6%9D%9F"><span class="toc-number">5.</span> <span class="toc-text">五、三条不可变约束</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-%E6%9C%89%E5%88%86%E6%AE%B5%E5%90%8E%EF%BC%8C%E4%B8%8D%E8%83%BD%E6%8D%A2-Embedding-%E6%A8%A1%E5%9E%8B%E6%88%96%E5%90%91%E9%87%8F%E5%BA%93"><span class="toc-number">5.1.</span> <span class="toc-text">5.1 有分段后，不能换 Embedding 模型或向量库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-%E6%9C%89%E5%9B%BE%E8%B0%B1%E5%AE%9E%E4%BD%93%E5%90%8E%EF%BC%8C%E4%B8%8D%E8%83%BD%E6%8D%A2%E5%9B%BE%E8%B0%B1%E5%BA%93"><span class="toc-number">5.2.</span> <span class="toc-text">5.2 有图谱实体后，不能换图谱库</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-%E5%88%A0%E9%99%A4%E5%89%8D%E5%85%88%E6%B8%85%E6%B4%BE%E7%94%9F%E6%95%B0%E6%8D%AE"><span class="toc-number">5.3.</span> <span class="toc-text">5.3 删除前先清派生数据</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%9D%83%E9%99%90%E4%B8%8E%E9%9A%94%E7%A6%BB%EF%BC%9A%E5%85%A5%E5%8F%A3%E5%88%A4%E6%9D%83%EF%BC%8C%E6%A3%80%E7%B4%A2%E9%98%B2%E4%B8%B2%E5%BA%93"><span class="toc-number">6.</span> <span class="toc-text">六、权限与隔离：入口判权，检索防串库</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E5%8F%AF%E8%A7%82%E6%B5%8B%E6%80%A7%EF%BC%9A%E4%BB%BB%E5%8A%A1%E8%A1%A8%E4%B8%8D%E6%98%AF%E9%98%9F%E5%88%97"><span class="toc-number">7.</span> <span class="toc-text">七、可观测性：任务表不是队列</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E6%9C%AC%E6%9C%BA%E5%AE%9E%E6%B5%8B%EF%BC%9A%E6%95%B0%E5%AD%97%E8%AF%B4%E6%98%8E%E5%AE%83%E7%9C%9F%E7%9A%84%E5%9C%A8%E8%B7%91"><span class="toc-number">8.</span> <span class="toc-text">八、本机实测：数字说明它真的在跑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B9%9D%E3%80%81%E8%AE%BE%E8%AE%A1%E5%8F%96%E8%88%8D"><span class="toc-number">9.</span> <span class="toc-text">九、设计取舍</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-recall.png" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="RAG 检索链路：向量、关键词与图谱的三路召回"/></a><div class="content"><a class="title" href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回">RAG 检索链路：向量、关键词与图谱的三路召回</a><time datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-graph-build.png" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="知识图谱落地：LLM 抽取、实体对齐与双存储"/></a><div class="content"><a class="title" href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储">知识图谱落地：LLM 抽取、实体对齐与双存储</a><time datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%BA%93%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%90%91%E9%87%8F%E5%BA%93-%E4%B8%80%E5%A5%97%E6%96%87%E6%A1%A3%E4%B8%A4%E6%9D%A1%E7%B4%A2%E5%BC%95/" title="知识库不只是向量库：一套文档、两条索引的整体架构"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-architecture.png" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="知识库不只是向量库：一套文档、两条索引的整体架构"/></a><div class="content"><a class="title" href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%BA%93%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%90%91%E9%87%8F%E5%BA%93-%E4%B8%80%E5%A5%97%E6%96%87%E6%A1%A3%E4%B8%A4%E6%9D%A1%E7%B4%A2%E5%BC%95/" title="知识库不只是向量库：一套文档、两条索引的整体架构">知识库不只是向量库：一套文档、两条索引的整体架构</a><time datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/03/%E8%B6%85%E7%BA%A7%E5%AF%86%E9%92%A5%E5%AE%9E%E7%8E%B0%E6%8A%80%E6%9C%AF%E8%B7%AF%E5%BE%84/" title="超级密钥实现技术路径：AI 开放接口的签发、鉴权与租户绑定"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="超级密钥实现技术路径：AI 开放接口的签发、鉴权与租户绑定"/></a><div class="content"><a class="title" href="/2026/12/03/%E8%B6%85%E7%BA%A7%E5%AF%86%E9%92%A5%E5%AE%9E%E7%8E%B0%E6%8A%80%E6%9C%AF%E8%B7%AF%E5%BE%84/" title="超级密钥实现技术路径：AI 开放接口的签发、鉴权与租户绑定">超级密钥实现技术路径：AI 开放接口的签发、鉴权与租户绑定</a><time datetime="2026-12-03T00:00:00.000Z" title="发表于 2026-12-03 08:00:00">2026-12-03</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/11/25/ELK%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%83%A8%E7%BD%B2%E6%89%8B%E5%86%8C/" title="ELK服务器部署手册：离线镜像 + HTTPS/mTLS + BladeX 日志接入"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%224.jpg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="ELK服务器部署手册：离线镜像 + HTTPS/mTLS + BladeX 日志接入"/></a><div class="content"><a class="title" href="/2026/11/25/ELK%E6%9C%8D%E5%8A%A1%E5%99%A8%E9%83%A8%E7%BD%B2%E6%89%8B%E5%86%8C/" title="ELK服务器部署手册：离线镜像 + HTTPS/mTLS + BladeX 日志接入">ELK服务器部署手册：离线镜像 + HTTPS/mTLS + BladeX 日志接入</a><time datetime="2026-11-25T00:00:00.000Z" title="发表于 2026-11-25 08:00:00">2026-11-25</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
