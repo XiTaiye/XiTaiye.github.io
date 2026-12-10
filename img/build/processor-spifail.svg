@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#2c3e50">同一份 SPI 声明，两条 javac 路径：命令行 vs IDE 缓存</text>
+
+  <!-- 左侧：命令行 -->
+  <rect x="30" y="70" width="430" height="440" rx="12" fill="#f0f9f0" stroke="#4caf50" stroke-width="2"/>
+  <text x="245" y="105" text-anchor="middle" font-size="19" font-weight="bold" fill="#2e7d32">mvn package（BUILD SUCCESS）</text>
+
+  <rect x="70" y="130" width="350" height="58" rx="8" fill="#ffffff" stroke="#81c784"/>
+  <text x="245" y="155" text-anchor="middle" font-size="14" fill="#333">依赖解析：从本地仓库读取</text>
+  <text x="245" y="176" text-anchor="middle" font-size="14" fill="#333">project-core-auto-5.0.0.jar ✓ 完整存在</text>
+
+  <rect x="70" y="213" width="350" height="58" rx="8" fill="#ffffff" stroke="#81c784"/>
+  <text x="245" y="238" text-anchor="middle" font-size="14" fill="#333">javac processorpath = 编译 classpath</text>
+  <text x="245" y="259" text-anchor="middle" font-size="14" fill="#333">jar 内 services 声明 → 类可见 ✓</text>
+
+  <rect x="70" y="296" width="350" height="58" rx="8" fill="#ffffff" stroke="#81c784"/>
+  <text x="245" y="321" text-anchor="middle" font-size="14" fill="#333">ServiceLoader 成功加载</text>
+  <text x="245" y="342" text-anchor="middle" font-size="14" fill="#333">AutoServiceProcessor 正常执行注解处理</text>
+
+  <rect x="70" y="379" width="350" height="58" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="245" y="404" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">结论：源码、jar、Maven 配置</text>
+  <text x="245" y="425" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e7d32">都没有问题</text>
+
+  <!-- 右侧：IDEA -->
+  <rect x="500" y="70" width="430" height="440" rx="12" fill="#fdf3f3" stroke="#e53935" stroke-width="2"/>
+  <text x="715" y="105" text-anchor="middle" font-size="19" font-weight="bold" fill="#c62828">IDEA Build（ServiceConfigurationError）</text>
+
+  <rect x="540" y="130" width="350" height="58" rx="8" fill="#ffebee" stroke="#e57373" stroke-dasharray="6 3"/>
+  <text x="715" y="150" text-anchor="middle" font-size="14" fill="#333">时间线：IDE 同步发生在</text>
+  <text x="715" y="171" text-anchor="middle" font-size="14" font-weight="bold" fill="#c62828">制品 install 到本地仓库之前</text>
+
+  <rect x="540" y="213" width="350" height="58" rx="8" fill="#ffebee" stroke="#e57373"/>
+  <text x="715" y="238" text-anchor="middle" font-size="14" fill="#333">模块库（Module Library）里</text>
+  <text x="715" y="259" text-anchor="middle" font-size="14" font-weight="bold" fill="#c62828">该 jar 的索引是坏的 / 缺失</text>
+
+  <rect x="540" y="296" width="350" height="58" rx="8" fill="#ffebee" stroke="#e57373"/>
+  <text x="715" y="316" text-anchor="middle" font-size="14" fill="#333">增量编译快照里仍保留 services 声明，</text>
+  <text x="715" y="337" text-anchor="middle" font-size="14" fill="#333">但 processorpath 上找不到对应类</text>
+
+  <rect x="540" y="379" width="350" height="58" rx="8" fill="#ffebee" stroke="#e57373"/>
+  <text x="715" y="400" text-anchor="middle" font-size="14" font-weight="bold" fill="#c62828">ServiceLoader: Provider not found</text>
+  <text x="715" y="421" text-anchor="middle" font-size="14" fill="#c62828">→ 编译中断，报错却不指向缓存</text>
+
+  <!-- 中间箭头 -->
+  <text x="480" y="300" text-anchor="middle" font-size="30" fill="#607d8b">⇄</text>
+
+  <!-- 底部修复 -->
+  <rect x="30" y="522" width="900" height="30" rx="6" fill="#e3f2fd"/>
+  <text x="480" y="543" text-anchor="middle" font-size="15" font-weight="bold" fill="#1565c0">修复：Reload All Maven Projects → Rebuild Project →（仍失败才）Invalidate Caches &amp; Restart</text>
+</svg>
