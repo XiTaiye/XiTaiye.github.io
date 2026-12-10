@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="660" viewBox="0 0 1400 660" font-family="Microsoft YaHei, PingFang SC, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="y1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="660" fill="#ffffff"/>
+  <text x="40" y="48" font-size="29" font-weight="700" fill="#0f172a">「类型」三选一，决定「值」怎么填</text>
+  <text x="40" y="76" font-size="17" fill="#64748b">同一个类名走三条不同的实例化路径 —— 监听器没反应，第一件事是换成代理表达式</text>
+
+  <!-- 卡片 1 -->
+  <rect x="40" y="110" width="420" height="230" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+  <text x="250" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">类</text>
+  <g font-size="15">
+    <text x="64" y="180" fill="#334155">值填：全限定类名</text>
+    <rect x="64" y="192" width="372" height="40" rx="6" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+    <text x="76" y="217" font-family="Consolas, monospace" fill="#7f1d1d">…core.listener.WfExecutionListener</text>
+    <text x="64" y="258" fill="#334155">实例化：按类名反射 new</text>
+    <text x="64" y="282" fill="#b91c1c">不经过 Spring 容器 → 注入的服务为 null</text>
+    <text x="64" y="310" fill="#475569">仅适合完全自包含、无依赖的监听器</text>
+  </g>
+
+  <!-- 卡片 2 -->
+  <rect x="480" y="110" width="440" height="230" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="700" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">代理表达式　<tspan font-size="14" fill="#15803d">推荐</tspan></text>
+  <g font-size="15">
+    <text x="504" y="180" fill="#334155">值填：Spring bean 名（注意大小写）</text>
+    <rect x="504" y="192" width="392" height="40" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+    <text x="516" y="217" font-family="Consolas, monospace" fill="#14532d">WfExecutionListener   ·   wfTaskListener</text>
+    <text x="504" y="258" fill="#334155">实例化：从容器按名取现成 bean</text>
+    <text x="504" y="282" fill="#15803d">@Autowired 依赖正常，可在监听器里调业务服务</text>
+    <text x="504" y="310" fill="#b45309">工程自带示例正好一个首字母大写在「执行监听器类」上，一个全小写，别填错</text>
+  </g>
+
+  <!-- 卡片 3 -->
+  <rect x="940" y="110" width="420" height="230" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="1150" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">表达式</text>
+  <g font-size="15">
+    <text x="964" y="180" fill="#334155">值填：JUEL 表达式</text>
+    <rect x="964" y="192" width="372" height="40" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="976" y="217" font-family="Consolas, monospace" fill="#334155">${wfTaskListener}</text>
+    <text x="964" y="258" fill="#334155">也可精确到某个方法</text>
+    <rect x="964" y="268" width="372" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="976" y="291" font-family="Consolas, monospace" fill="#334155">${myBean.doSomething(execution)}</text>
+    <text x="964" y="326" fill="#475569">复用已有 bean 的方法，不想实现监听接口时</text>
+  </g>
+
+  <!-- 底部：全局 vs 节点 -->
+  <text x="40" y="392" font-size="18" font-weight="700" fill="#334155">别忘了还有一层「你不用配也已在跑」的全局监听</text>
+
+  <rect x="40" y="410" width="640" height="180" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+  <text x="360" y="442" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">引擎级全局监听（装配时注册，订阅 6 类事件）</text>
+  <g font-size="15" fill="#334155">
+    <text x="64" y="472">· 任务创建 / 分配 / 完成 · 流程启动 / 结束 / 取消</text>
+    <text x="64" y="498">· 决定通知类型（驳回、撤回、终止、结束…）</text>
+    <text x="64" y="524">· 判断自动跳过：处理人=发起人、该人已办过</text>
+    <text x="64" y="556" fill="#b45309">· 通知目前是预留口：只解析收发人并打日志，未落库未外发</text>
+  </g>
+
+  <rect x="720" y="410" width="640" height="180" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text x="1040" y="442" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">节点级监听（本文两种，按节点单独配）</text>
+  <g font-size="15" fill="#334155">
+    <text x="744" y="472">· 只影响被挂上的那一个节点 / 连线</text>
+    <text x="744" y="498">· 适合个别节点的差异化业务动作</text>
+    <text x="744" y="524">· 例：审批通过回写 ERP、进入会签前重算金额</text>
+    <text x="744" y="556" fill="#b91c1c">· 重复陷阱：再配一个 create 时发通知，会与全局通知双份</text>
+  </g>
+  <path d="M680,500 L718,500" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#y1)"/>
+</svg>

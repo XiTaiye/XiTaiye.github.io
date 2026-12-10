@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" font-family="Microsoft YaHei, PingFang SC, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="t1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="800" fill="#ffffff"/>
+  <text x="40" y="48" font-size="29" font-weight="700" fill="#0f172a">一条审批链上的监听事件时序</text>
+  <text x="40" y="76" font-size="17" fill="#64748b">左列为发生顺序；中列是执行监听（跟令牌），右列是任务监听（跟待办）</text>
+
+  <!-- 列标题 -->
+  <text x="330" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">执行监听 · 节点上</text>
+  <text x="700" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#b45309">任务监听 · 用户任务上</text>
+  <text x="1090" y="118" text-anchor="middle" font-size="17" font-weight="700" fill="#334155">此刻的可取数据</text>
+
+  <line x1="40" y1="132" x2="1360" y2="132" stroke="#cbd5e1" stroke-width="1.4"/>
+
+  <!-- 阶段 1 -->
+  <rect x="40" y="150" width="180" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="130" y="176" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">发起流程</text>
+  <text x="130" y="196" text-anchor="middle" font-size="14" fill="#64748b">开始节点</text>
+  <rect x="248" y="162" width="164" height="34" rx="17" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.4"/>
+  <text x="330" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">start · end</text>
+  <text x="700" y="185" text-anchor="middle" font-size="14" fill="#94a3b8">—</text>
+  <text x="1090" y="185" text-anchor="middle" font-size="14" fill="#475569">发起人、表单初值</text>
+
+  <!-- 阶段 2 进入节点 -->
+  <rect x="40" y="222" width="180" height="56" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+  <text x="130" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">进入部门审批</text>
+  <text x="130" y="268" text-anchor="middle" font-size="14" fill="#64748b">令牌落在节点</text>
+  <rect x="248" y="234" width="164" height="34" rx="17" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="330" y="257" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">start</text>
+  <text x="1090" y="257" text-anchor="middle" font-size="14" fill="#475569">流程变量齐全</text>
+
+  <!-- create -->
+  <rect x="40" y="294" width="180" height="56" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="130" y="320" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">待办生成</text>
+  <text x="130" y="340" text-anchor="middle" font-size="14" fill="#64748b">任务入库</text>
+  <text x="330" y="329" text-anchor="middle" font-size="14" fill="#94a3b8">—</text>
+  <rect x="618" y="306" width="164" height="34" rx="17" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="700" y="329" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">create</text>
+  <text x="1090" y="329" text-anchor="middle" font-size="14" fill="#b45309">assignee 通常仍为空</text>
+
+  <!-- assignment -->
+  <rect x="40" y="366" width="180" height="56" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="130" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">办理人确定</text>
+  <text x="130" y="412" text-anchor="middle" font-size="14" fill="#64748b">自动指派 / 认领</text>
+  <text x="330" y="401" text-anchor="middle" font-size="14" fill="#94a3b8">—</text>
+  <rect x="618" y="378" width="164" height="34" rx="17" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="700" y="401" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">assignment</text>
+  <text x="1090" y="401" text-anchor="middle" font-size="14" fill="#475569">办理人、候选人</text>
+
+  <!-- complete -->
+  <rect x="40" y="438" width="180" height="56" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="130" y="464" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">审批人点提交</text>
+  <text x="130" y="484" text-anchor="middle" font-size="14" fill="#64748b">表单值写入</text>
+  <text x="330" y="473" text-anchor="middle" font-size="14" fill="#94a3b8">—</text>
+  <rect x="618" y="450" width="164" height="34" rx="17" fill="#fecaca" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="700" y="473" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">complete</text>
+  <text x="1090" y="467" text-anchor="middle" font-size="14" fill="#dc2626">改值不一定进得了网关</text>
+  <text x="1090" y="486" text-anchor="middle" font-size="14" fill="#dc2626">受字段提交白名单约束</text>
+
+  <!-- end + delete -->
+  <rect x="40" y="510" width="180" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="130" y="536" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">离开节点</text>
+  <text x="130" y="556" text-anchor="middle" font-size="14" fill="#64748b">待办移除</text>
+  <rect x="248" y="522" width="164" height="34" rx="17" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="330" y="545" text-anchor="middle" font-size="15" font-weight="700" fill="#1d4ed8">end</text>
+  <rect x="618" y="522" width="164" height="34" rx="17" fill="#e2e8f0" stroke="#64748b" stroke-width="1.8"/>
+  <text x="700" y="545" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">delete</text>
+  <text x="1090" y="545" text-anchor="middle" font-size="14" fill="#475569">驳回 / 终止时只有 delete</text>
+
+  <!-- take on flow -->
+  <rect x="40" y="582" width="180" height="56" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+  <text x="130" y="608" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">流经连线</text>
+  <text x="130" y="628" text-anchor="middle" font-anchor="middle" font-size="14" fill="#64748b">sequenceFlow</text>
+  <rect x="248" y="594" width="164" height="34" rx="17" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="330" y="617" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">take</text>
+  <text x="700" y="617" text-anchor="middle" font-size="14" fill="#94a3b8">—</text>
+  <text x="1090" y="617" text-anchor="middle" font-size="14" fill="#15803d">分支已判定，可留痕</text>
+
+  <!-- 下一节点 -->
+  <rect x="40" y="654" width="180" height="56" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="130" y="680" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">进入总经理审批</text>
+  <text x="130" y="700" text-anchor="middle" font-size="14" fill="#64748b">循环上面 5 步</text>
+  <text x="330" y="689" text-anchor="middle" font-size="14" fill="#1d4ed8">start → end</text>
+  <text x="700" y="689" text-anchor="middle" font-size="14" fill="#92400e">create → assignment → complete → delete</text>
+
+  <!-- 竖向导轨 -->
+  <line x1="230" y1="178" x2="230" y2="682" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <g stroke="#475569" stroke-width="1.5" fill="none">
+    <line x1="130" y1="206" x2="130" y2="220" marker-end="url(#t1)"/>
+    <line x1="130" y1="278" x2="130" y2="292" marker-end="url(#t1)"/>
+    <line x1="130" y1="350" x2="130" y2="364" marker-end="url(#t1)"/>
+    <line x1="130" y1="422" x2="130" y2="436" marker-end="url(#t1)"/>
+    <line x1="130" y1="494" x2="130" y2="508" marker-end="url(#t1)"/>
+    <line x1="130" y1="566" x2="130" y2="580" marker-end="url(#t1)"/>
+    <line x1="130" y1="638" x2="130" y2="652" marker-end="url(#t1)"/>
+  </g>
+
+  <text x="40" y="756" font-size="15" fill="#b45309">记忆法：执行监听 = 进(start) · 过(take) · 出(end)　　任务监听 = 生(create) · 定人(assignment) · 办结(complete) · 消失(delete)</text>
+  <text x="40" y="780" font-size="15" fill="#334155">take 只在连线上触发；complete 与 delete 正常成对，但驳回/终止/减签路径可能只有 delete。</text>
+</svg>

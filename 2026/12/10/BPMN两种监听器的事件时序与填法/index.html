@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>BPMN 的两种监听器：执行监听与任务监听的事件时序与填法 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="流程设计器里每个节点都有「任务监听」和「执行监听」两个面板，配置项却几乎一样，很容易混。本文从令牌流动的时间轴讲清两者的触发时机差异：执行监听挂在节点与连线上、事件是 start&#x2F;take&#x2F;end；任务监听只在用户任务上、事件是 create&#x2F;assignment&#x2F;complete&#x2F;delete。再讲清「类&#x2F;表达式&#x2F;代理表达式」三种类型下「值」该填什么，以及它和引擎级全局监听的分工。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法">
+<meta property="og:url" content="http://xitaiye.github.io.git/2026/12/10/BPMN%E4%B8%A4%E7%A7%8D%E7%9B%91%E5%90%AC%E5%99%A8%E7%9A%84%E4%BA%8B%E4%BB%B6%E6%97%B6%E5%BA%8F%E4%B8%8E%E5%A1%AB%E6%B3%95/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="流程设计器里每个节点都有「任务监听」和「执行监听」两个面板，配置项却几乎一样，很容易混。本文从令牌流动的时间轴讲清两者的触发时机差异：执行监听挂在节点与连线上、事件是 start&#x2F;take&#x2F;end；任务监听只在用户任务上、事件是 create&#x2F;assignment&#x2F;complete&#x2F;delete。再讲清「类&#x2F;表达式&#x2F;代理表达式」三种类型下「值」该填什么，以及它和引擎级全局监听的分工。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/workflow/listener-timeline.svg">
+<meta property="article:published_time" content="2026-12-10T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="Flowable">
+<meta property="article:tag" content="BPMN">
+<meta property="article:tag" content="工作流">
+<meta property="article:tag" content="监听器">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/workflow/listener-timeline.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2026/12/10/BPMN%E4%B8%A4%E7%A7%8D%E7%9B%91%E5%90%AC%E5%99%A8%E7%9A%84%E4%BA%8B%E4%BB%B6%E6%97%B6%E5%BA%8F%E4%B8%8E%E5%A1%AB%E6%B3%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'BPMN 的两种监听器：执行监听与任务监听的事件时序与填法',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-10 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">153</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">59</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">BPMN 的两种监听器：执行监听与任务监听的事件时序与填法</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-10T00:00:00.000Z" title="更新于 2026-12-10 08:00:00">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/SpringBoot/">SpringBoot</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>关键词：<code>start/take/end</code> · <code>create/assignment/complete/delete</code> · delegateExpression</p>
+<p>流程设计器点开任何一个节点，右侧属性里都有「执行监听」和「任务监听」两个入口，配置表单长得一模一样（名称 &#x2F; 事件 &#x2F; 类型 &#x2F; 值），区别只藏在<strong>可选事件</strong>里。这两件事的本质差别是：<strong>一个跟着令牌走，一个跟着待办走。</strong></p>
+<p>环境：Flowable 8 + 一套 BPMN 工作流插件（<code>project-api</code> 后端 &#x2F; <code>web</code> 前端）。事件枚举、监听器表结构与示例类均来自实测；「类」这一类型在 Flowable 里的实例化语义未在本工程逐条断点验证，文中已标注。</p>
+</blockquote>
+<h2 id="一、先看时间轴：一条审批链上会发生什么"><a href="#一、先看时间轴：一条审批链上会发生什么" class="headerlink" title="一、先看时间轴：一条审批链上会发生什么"></a>一、先看时间轴：一条审批链上会发生什么</h2><p>拿最常见的「发起 → 部门审批 → 总经理审批 → 结束」举例。把令牌（token）在连线上的流动摊开，两种监听的触发点是这样的：</p>
+<p><img src="/img/workflow/listener-timeline.svg" alt="监听事件时序"></p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>执行监听</th>
+<th>任务监听</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>令牌进入「部门审批」节点</td>
+<td><code>start</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>该节点的待办被创建</td>
+<td>—</td>
+<td><code>create</code></td>
+</tr>
+<tr>
+<td>办理人被确定（含自动指派 &#x2F; 认领）</td>
+<td>—</td>
+<td><code>assignment</code></td>
+</tr>
+<tr>
+<td>审批人点提交</td>
+<td>—</td>
+<td><code>complete</code></td>
+</tr>
+<tr>
+<td>令牌离开该节点</td>
+<td><code>end</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>待办记录被移除（含驳回、终止导致的删除）</td>
+<td>—</td>
+<td><code>delete</code></td>
+</tr>
+<tr>
+<td>令牌流经「部门审批 → 总经理审批」这条<strong>连线</strong></td>
+<td><code>take</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td>走到排他网关，命中其中一条出线</td>
+<td>网关节点 <code>start</code> &#x2F; <code>end</code> + <strong>被选中连线</strong>的 <code>take</code></td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>三个要点：</p>
+<ol>
+<li><strong><code>take</code> 是连线专属</strong>。挂在普通节点上的执行监听选 <code>take</code> 不会触发——只有 <code>sequenceFlow</code> 才有「被流经」这个语义。</li>
+<li><strong><code>complete</code> 与 <code>delete</code> 常常成对出现，但不总是</strong>。正常办结是 complete 之后 delete；而驳回跳转、终止流程、减签这些路径可能<strong>只有 delete</strong>，没有 complete。要靠监听器写业务数据，判 <code>eventName</code> 比猜顺序可靠。</li>
+<li><strong><code>create</code> 时办理人通常还是空的</strong>。想在待办生成时就记录”谁该处理”，取的是候选人而不是 assignee；要拿确定的人，用 <code>assignment</code>。</li>
+</ol>
+<h2 id="二、职责边界：一张表记住"><a href="#二、职责边界：一张表记住" class="headerlink" title="二、职责边界：一张表记住"></a>二、职责边界：一张表记住</h2><p><img src="/img/workflow/listener-scope.svg" alt="两种监听的挂载范围与用途"></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>执行监听 Execution Listener</th>
+<th>任务监听 Task Listener</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>挂在什么上</td>
+<td>任意节点 + 连线（<code>sequenceFlow</code>）</td>
+<td><strong>仅用户任务</strong></td>
+</tr>
+<tr>
+<td>语义粒度</td>
+<td>流程走到哪一步</td>
+<td>一张待办的一生</td>
+</tr>
+<tr>
+<td>可选事件</td>
+<td><code>start</code> · <code>take</code> · <code>end</code></td>
+<td><code>create</code> · <code>assignment</code> · <code>complete</code> · <code>delete</code></td>
+</tr>
+<tr>
+<td>回调入参</td>
+<td>执行实例（能读写流程变量）</td>
+<td>任务实例（能读写任务级变量、改办理人、加候选人）</td>
+</tr>
+<tr>
+<td>典型用途</td>
+<td>分支留痕、进出节点补流程变量、埋点计时</td>
+<td>生成待办时推消息、确定责任人、办结时回写业务系统</td>
+</tr>
+</tbody></table>
+<h2 id="三、「类型」决定「值」怎么填——最容易配错的一处"><a href="#三、「类型」决定「值」怎么填——最容易配错的一处" class="headerlink" title="三、「类型」决定「值」怎么填——最容易配错的一处"></a>三、「类型」决定「值」怎么填——最容易配错的一处</h2><p>设计器的监听器面板里，类型下拉有三项：<strong>类 &#x2F; 表达式 &#x2F; 代理表达式</strong>。同一个类名填进去，行为完全不同。</p>
+<p><img src="/img/workflow/listener-types.svg" alt="三种类型与取值方式"></p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>「值」填什么</th>
+<th>实例怎么来</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>类</strong></td>
+<td>全限定类名，如 <code>…core.listener.WfExecutionListener</code></td>
+<td>Flowable 默认实现按类名反射新建实例，<strong>不经过 Spring 容器</strong></td>
+<td>监听器完全自包含、不需要注入任何服务时</td>
+</tr>
+<tr>
+<td><strong>代理表达式</strong></td>
+<td><strong>Spring bean 名</strong>，如 <code>wfTaskListener</code></td>
+<td>从容器按名取现成 bean，<code>@Autowired</code> 依赖正常</td>
+<td>推荐。要在监听器里调业务服务就走这条</td>
+</tr>
+<tr>
+<td><strong>表达式</strong></td>
+<td>JUEL，如 <code>$&#123;wfTaskListener&#125;</code> 或 <code>$&#123;myBean.doSomething(execution)&#125;</code></td>
+<td>由表达式求值决定，可精确到某个方法</td>
+<td>想复用已有 bean 的某个方法，而非实现整套监听接口</td>
+</tr>
+</tbody></table>
+<p>⚠️ 关于「类」这一项：按 Flowable 的默认语义，反射实例化出来的对象不受容器管理，里面注入的服务会是 null。这一条我<strong>没有在本工程里逐条断点验证</strong>（Flowable 各版本在 SpEL&#x2F;表达式层的增强不同），但它解释了一个常见的现象——同一段监听器，选「类」不生效、改选「代理表达式」立刻打印。<strong>遇到监听器毫无反应，第一步就是把类型换成代理表达式再试。</strong></p>
+<p>工程自带的两个示例类，就是给你直接填的（都注册成了 Spring bean）：</p>
+<table>
+<thead>
+<tr>
+<th>bean 名</th>
+<th>接口</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>WfExecutionListener</code></td>
+<td><code>ExecutionListener</code></td>
+<td>按事件往标准错误流打印：执行创建 &#x2F; 执行到达 &#x2F; 执行结束</td>
+</tr>
+<tr>
+<td><code>wfTaskListener</code></td>
+<td><code>TaskListener</code></td>
+<td>先打印原始事件名，再按四个事件打印：任务创建 &#x2F; 任务分配审核人 &#x2F; 任务完成 &#x2F; 任务删除</td>
+</tr>
+</tbody></table>
+<p>注意 bean 名大小写：一个是首字母大写的 <code>WfExecutionListener</code>，一个是小写的 <code>wfTaskListener</code>——代理表达式填错大小写取不到 bean。</p>
+<h2 id="四、3-分钟自证（不用看代码）"><a href="#四、3-分钟自证（不用看代码）" class="headerlink" title="四、3 分钟自证（不用看代码）"></a>四、3 分钟自证（不用看代码）</h2><ol>
+<li><code>流程设计 → 模型设计</code> → 任选一个流程 → <strong>设计</strong> → 点中一个人工审批节点</li>
+<li>打开「任务监听」，新增一条：名称随意、事件 <code>create</code>、类型选<strong>代理表达式</strong>、值 <code>wfTaskListener</code> → 保存 → 回列表点<strong>部署</strong></li>
+<li><code>我的事务 → 新建流程</code> 发一条</li>
+<li>看后端控制台：应出现 <code>create</code> 与「任务创建」两行</li>
+</ol>
+<p>再加一条 <code>complete</code> 的，办理通过后控制台会连出 <code>complete</code>「任务完成」和 <code>delete</code>「任务删除」。想验执行监听，把类型换成执行监听、值填 <code>WfExecutionListener</code>、事件选 <code>end</code>，流程离开该节点时打印「执行结束」。</p>
+<h2 id="五、和「监听器配置」菜单的关系"><a href="#五、和「监听器配置」菜单的关系" class="headerlink" title="五、和「监听器配置」菜单的关系"></a>五、和「监听器配置」菜单的关系</h2><p><code>流程设计 → 监听器配置</code> 是一个<strong>模板库</strong>（表 <code>project_wf_listener</code>，字段：名称 &#x2F; 分类 &#x2F; 事件 &#x2F; 类型 &#x2F; 值）。</p>
+<p>它和设计器的关系只有一层：<strong>在设计器的监听面板里可以从库里直接挑一条挂上</strong>，省去每次手填 bean 名。库里存不存东西，完全不影响已经配好监听的流程。所以我本机库里那张表是空的，也照样能给节点配监听器。</p>
+<p>顺带说清设计器里那个「快捷配置」：界面上的提示原文写着 **”快捷配置以下选项，无实际作用”**。它只是把常用选项预填进表单，本身不产生任何运行期行为，别当成功能开关。</p>
+<h2 id="六、别和引擎级全局监听搞混"><a href="#六、别和引擎级全局监听搞混" class="headerlink" title="六、别和引擎级全局监听搞混"></a>六、别和引擎级全局监听搞混</h2><p>这套系统里还有一层<strong>你不用配、已经在跑的监听</strong>：引擎装配时往运行时服务上注册了一个全局监听器，订阅 6 类事件——任务创建、任务分配、任务完成、流程启动、流程结束、流程取消。它负责的是：</p>
+<ul>
+<li><strong>通知</strong>：根据是否有「非正常结束标记」决定通知类型（驳回&#x2F;撤回&#x2F;终止&#x2F;结束…）。不过要提醒的是，<strong>通知目前是预留口</strong>：只解析出收发人并打印一行占位日志，既没落库也没外发，接站内信&#x2F;IM 得自己补</li>
+<li><strong>自动跳过</strong>：任务创建时判断”处理人是发起人”或”该人已办过”，命中就直接办结并打跳过标记，跳过的任务不再发通知</li>
+</ul>
+<p>所以分工很清楚：</p>
+<table>
+<thead>
+<tr>
+<th>你要做的事</th>
+<th>该用哪个</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>所有流程统一发消息、统一留痕、统一跳过</td>
+<td>全局监听（已有，改它的实现即可）</td>
+</tr>
+<tr>
+<td>只有某个节点要走特殊业务动作</td>
+<td><strong>节点级执行&#x2F;任务监听</strong>（本文这两种）</td>
+</tr>
+</tbody></table>
+<p>在已经存在全局通知的前提下，再给节点配一个「create 时发通知」的任务监听，就会<strong>双份发送</strong>。这是配置时最容易犯的重复。</p>
+<h2 id="七、选型建议与坑位"><a href="#七、选型建议与坑位" class="headerlink" title="七、选型建议与坑位"></a>七、选型建议与坑位</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>选择</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>审批通过要回写 ERP &#x2F; 第三方</td>
+<td>任务监听 <code>complete</code> + 代理表达式</td>
+<td>此时表单值已定，能拿到任务与变量</td>
+</tr>
+<tr>
+<td>待办生成即推送 IM</td>
+<td>任务监听 <code>create</code>（或全局）</td>
+<td>节点级只对个别节点，全局覆盖所有节点</td>
+</tr>
+<tr>
+<td>分支命中后按分支打不同标记</td>
+<td>执行监听 <code>take</code>，挂在<strong>连线</strong>上</td>
+<td>只有连线有 take 语义</td>
+</tr>
+<tr>
+<td>进入节点前补一个流程变量给后续网关用</td>
+<td>执行监听 <code>start</code></td>
+<td>早于条件求值，赶得上网关判断</td>
+</tr>
+<tr>
+<td>统计每个节点耗时</td>
+<td>全局事件 + 历史表更省事</td>
+<td>历史任务表本来就存了起止时间</td>
+</tr>
+</tbody></table>
+<p>几个明确的坑：</p>
+<ol>
+<li><strong><code>complete</code> 里改表单值不一定进得了网关判断</strong>。这个时机已处在引擎推进链路里，且字段提交范围受「节点字段权限白名单」约束，容易出现”改了但没带上”。数据回写交给监听器写外部系统，流程变量的计算尽量放在表单联动或前置节点。</li>
+<li><strong>任务监听里改办理人只对当前任务生效</strong>，不会回写节点配置，下一个实例照旧。</li>
+<li>**驳回跳转路径下可能只有 <code>delete</code> 没有 <code>complete</code>**，用它做业务归档会漏事件。</li>
+<li><strong><code>class</code> 类型不走容器</strong>，注入为 null（见第三节，此条按 Flowable 默认语义，未在本工程实测）。</li>
+<li><strong>执行监听挂在子流程 &#x2F; 调用活动上语义不同</strong>：子流程的 <code>start</code>&#x2F;<code>end</code> 是整段的进出，内部节点各自还有自己的事件，别指望挂在外层就能替代内部配置。</li>
+</ol>
+<h2 id="八、一分钟记忆法"><a href="#八、一分钟记忆法" class="headerlink" title="八、一分钟记忆法"></a>八、一分钟记忆法</h2><ul>
+<li><strong>执行监听 &#x3D; 令牌视角</strong>：进（start）· 过（take）· 出（end）</li>
+<li><strong>任务监听 &#x3D; 待办视角</strong>：生（create）· 定人（assignment）· 办结（complete）· 消失（delete）</li>
+<li>分不清就用一句话问自己：**”这件事是’走到了某一步’，还是’某张待办被怎么处理了’？”** 前者执行监听，后者任务监听。</li>
+</ul>
+<hr>
+<p><strong>相关阅读</strong>：<a href="/2026/12/10/Flowable%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%A8%A1%E5%9D%97%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/">Flowable 工作流模块能力地图</a> · <a href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/">工作流表单设计：一份 column JSON、四种绑定、三层联动</a> · <a href="/2026/11/24/BPMN-XML%E8%A2%ABXSS%E6%B8%85%E6%B4%97%E5%99%A8%E9%9D%99%E9%BB%98%E5%89%A5%E7%A9%BA/">画完的流程图再打开是空白：BPMN XML 被 XSS 清洗器静默剥空记</a></p>
+<blockquote>
+<p>说明：事件枚举（<code>start/take/end</code>、<code>create/assignment/complete/delete</code>）与三种类型选项取自流程设计器产物代码，示例监听类的行为与 bean 名取自后端源码，监听器表结构经本机数据库核对。涉及 Flowable 内部实例化语义的部分已单独标注为未实测，请在你的版本上验证后再依赖。</p>
+</blockquote>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Flowable/">Flowable</a><a class="post-meta__tags" href="/tags/BPMN/">BPMN</a><a class="post-meta__tags" href="/tags/%E5%B7%A5%E4%BD%9C%E6%B5%81/">工作流</a><a class="post-meta__tags" href="/tags/%E7%9B%91%E5%90%AC%E5%99%A8/">监听器</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动"><img class="cover" src="/img/workflow/form-bindings.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">工作流表单设计：一份 column JSON、四种绑定、三层联动</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动"><img class="cover" src="/img/workflow/form-bindings.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-10</div><div class="title">工作流表单设计：一份 column JSON、四种绑定、三层联动</div></div></a></div><div><a href="/2026/12/10/Flowable%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%A8%A1%E5%9D%97%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/" title="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流"><img class="cover" src="/img/workflow/bpmn-layers.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-10</div><div class="title">Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流</div></div></a></div><div><a href="/2026/11/24/BPMN-XML%E8%A2%ABXSS%E6%B8%85%E6%B4%97%E5%99%A8%E9%9D%99%E9%BB%98%E5%89%A5%E7%A9%BA/" title="画完的流程图再打开是空白：BPMN XML 被 XSS 清洗器静默剥空记"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%224.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-11-24</div><div class="title">画完的流程图再打开是空白：BPMN XML 被 XSS 清洗器静默剥空记</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">153</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">59</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%9C%8B%E6%97%B6%E9%97%B4%E8%BD%B4%EF%BC%9A%E4%B8%80%E6%9D%A1%E5%AE%A1%E6%89%B9%E9%93%BE%E4%B8%8A%E4%BC%9A%E5%8F%91%E7%94%9F%E4%BB%80%E4%B9%88"><span class="toc-number">1.</span> <span class="toc-text">一、先看时间轴：一条审批链上会发生什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%81%8C%E8%B4%A3%E8%BE%B9%E7%95%8C%EF%BC%9A%E4%B8%80%E5%BC%A0%E8%A1%A8%E8%AE%B0%E4%BD%8F"><span class="toc-number">2.</span> <span class="toc-text">二、职责边界：一张表记住</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E3%80%8C%E7%B1%BB%E5%9E%8B%E3%80%8D%E5%86%B3%E5%AE%9A%E3%80%8C%E5%80%BC%E3%80%8D%E6%80%8E%E4%B9%88%E5%A1%AB%E2%80%94%E2%80%94%E6%9C%80%E5%AE%B9%E6%98%93%E9%85%8D%E9%94%99%E7%9A%84%E4%B8%80%E5%A4%84"><span class="toc-number">3.</span> <span class="toc-text">三、「类型」决定「值」怎么填——最容易配错的一处</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%813-%E5%88%86%E9%92%9F%E8%87%AA%E8%AF%81%EF%BC%88%E4%B8%8D%E7%94%A8%E7%9C%8B%E4%BB%A3%E7%A0%81%EF%BC%89"><span class="toc-number">4.</span> <span class="toc-text">四、3 分钟自证（不用看代码）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%92%8C%E3%80%8C%E7%9B%91%E5%90%AC%E5%99%A8%E9%85%8D%E7%BD%AE%E3%80%8D%E8%8F%9C%E5%8D%95%E7%9A%84%E5%85%B3%E7%B3%BB"><span class="toc-number">5.</span> <span class="toc-text">五、和「监听器配置」菜单的关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E5%88%AB%E5%92%8C%E5%BC%95%E6%93%8E%E7%BA%A7%E5%85%A8%E5%B1%80%E7%9B%91%E5%90%AC%E6%90%9E%E6%B7%B7"><span class="toc-number">6.</span> <span class="toc-text">六、别和引擎级全局监听搞混</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE%E4%B8%8E%E5%9D%91%E4%BD%8D"><span class="toc-number">7.</span> <span class="toc-text">七、选型建议与坑位</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E4%B8%80%E5%88%86%E9%92%9F%E8%AE%B0%E5%BF%86%E6%B3%95"><span class="toc-number">8.</span> <span class="toc-text">八、一分钟记忆法</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/BPMN%E4%B8%A4%E7%A7%8D%E7%9B%91%E5%90%AC%E5%99%A8%E7%9A%84%E4%BA%8B%E4%BB%B6%E6%97%B6%E5%BA%8F%E4%B8%8E%E5%A1%AB%E6%B3%95/" title="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法"><img src="/img/workflow/listener-timeline.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法"/></a><div class="content"><a class="title" href="/2026/12/10/BPMN%E4%B8%A4%E7%A7%8D%E7%9B%91%E5%90%AC%E5%99%A8%E7%9A%84%E4%BA%8B%E4%BB%B6%E6%97%B6%E5%BA%8F%E4%B8%8E%E5%A1%AB%E6%B3%95/" title="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法">BPMN 的两种监听器：执行监听与任务监听的事件时序与填法</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动"><img src="/img/workflow/form-bindings.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="工作流表单设计：一份 column JSON、四种绑定、三层联动"/></a><div class="content"><a class="title" href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动">工作流表单设计：一份 column JSON、四种绑定、三层联动</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/Flowable%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%A8%A1%E5%9D%97%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/" title="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流"><img src="/img/workflow/bpmn-layers.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流"/></a><div class="content"><a class="title" href="/2026/12/10/Flowable%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%A8%A1%E5%9D%97%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/" title="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流">Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-recall.png" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="RAG 检索链路：向量、关键词与图谱的三路召回"/></a><div class="content"><a class="title" href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回">RAG 检索链路：向量、关键词与图谱的三路召回</a><time datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-graph-build.png" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="知识图谱落地：LLM 抽取、实体对齐与双存储"/></a><div class="content"><a class="title" href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储">知识图谱落地：LLM 抽取、实体对齐与双存储</a><time datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
