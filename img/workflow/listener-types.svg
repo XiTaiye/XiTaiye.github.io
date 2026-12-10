@@ -24,12 +24,12 @@
   <rect x="480" y="110" width="440" height="230" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
   <text x="700" y="146" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">代理表达式　<tspan font-size="14" fill="#15803d">推荐</tspan></text>
   <g font-size="15">
-    <text x="504" y="180" fill="#334155">值填：Spring bean 名（注意大小写）</text>
+    <text x="504" y="180" fill="#334155">值填：${bean名}　<tspan fill="#b91c1c" font-weight="700">必须带 ${}</tspan></text>
     <rect x="504" y="192" width="392" height="40" rx="6" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
-    <text x="516" y="217" font-family="Consolas, monospace" fill="#14532d">WfExecutionListener   ·   wfTaskListener</text>
-    <text x="504" y="258" fill="#334155">实例化：从容器按名取现成 bean</text>
+    <text x="516" y="217" font-family="Consolas, monospace" fill="#14532d">${WfExecutionListener}   ·   ${wfTaskListener}</text>
+    <text x="504" y="258" fill="#334155">实例化：表达式求值取容器里的 bean</text>
     <text x="504" y="282" fill="#15803d">@Autowired 依赖正常，可在监听器里调业务服务</text>
-    <text x="504" y="310" fill="#b45309">工程自带示例正好一个首字母大写在「执行监听器类」上，一个全小写，别填错</text>
+    <text x="504" y="310" fill="#b91c1c">只填裸 bean 名 → 被当字符串字面量 → 任务创建时 ClassCastException</text>
   </g>
 
   <!-- 卡片 3 -->
