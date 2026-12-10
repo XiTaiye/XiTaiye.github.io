@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="700" viewBox="0 0 1400 700" font-family="Microsoft YaHei, PingFang SC, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="p1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="700" fill="#ffffff"/>
+  <text x="40" y="50" font-size="29" font-weight="700" fill="#0f172a">字段权限合并：从三元组到提交白名单</text>
+  <text x="40" y="78" font-size="17" fill="#64748b">filterFormColumn 一个函数决定字段可见、可改、必填，以及最终哪些值被提交</text>
+
+  <!-- 输入 -->
+  <g font-size="16">
+    <rect x="40" y="118" width="300" height="84" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.6"/>
+    <text x="190" y="146" text-anchor="middle" font-weight="700" fill="#0f172a">列配置 column[]</text>
+    <text x="190" y="170" text-anchor="middle" fill="#475569">来自 deployment_form 快照</text>
+    <text x="190" y="190" text-anchor="middle" fill="#b45309" font-size="15">JS 字面量 → new Function 解析</text>
+
+    <rect x="40" y="222" width="300" height="84" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.6"/>
+    <text x="190" y="250" text-anchor="middle" font-weight="700" fill="#0f172a">taskForm[]</text>
+    <text x="190" y="274" text-anchor="middle" fill="#475569">{id, readable, writable, required}</text>
+    <text x="190" y="294" text-anchor="middle" fill="#15803d" font-size="15">读自定义 formProp，非原生 API</text>
+  </g>
+
+  <path d="M340,160 C400,160 400,220 448,236" stroke="#475569" stroke-width="1.7" fill="none" marker-end="url(#p1)"/>
+  <path d="M340,264 C400,264 400,240 448,240" stroke="#475569" stroke-width="1.7" fill="none" marker-end="url(#p1)"/>
+
+  <!-- 中间判定 -->
+  <rect x="450" y="118" width="480" height="330" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="690" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">逐字段判定</text>
+
+  <g font-size="15" fill="#0f172a">
+    <rect x="472" y="166" width="436" height="52" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+    <text x="486" y="186" font-weight="700">readable = false</text>
+    <text x="486" y="208" fill="#7f1d1d">display = false · hide = true　→ 字段整体消失</text>
+
+    <rect x="472" y="228" width="436" height="72" rx="8" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+    <text x="486" y="248" font-weight="700">readable ✓ · writable = false</text>
+    <text x="486" y="268" fill="#7c2d12">readonly = true · disabled = true · 删 rules · 删 value</text>
+    <text x="486" y="288" fill="#7c2d12">子表单禁用增删按钮；子字段有可写则主字段仍入白名单</text>
+
+    <rect x="472" y="310" width="436" height="52" rx="8" fill="#fefce8" stroke="#fde68a" stroke-width="1.4"/>
+    <text x="486" y="330" font-weight="700">required = false</text>
+    <text x="486" y="352" fill="#713f12">只 splice 掉 rules 里那条 required，其余校验保留</text>
+
+    <rect x="472" y="372" width="436" height="56" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+    <text x="486" y="392" font-weight="700">writable = true　→　push 进 vars</text>
+    <text x="486" y="414" fill="#14532d">vars 即提交白名单；同时解析 value 里的 ${} 默认值</text>
+  </g>
+
+  <text x="450" y="474" font-size="15" fill="#475569">递归覆盖：children.column（子表单） · rows[].cols[].column（表格） · group[].column；pattern 字符串在此转 RegExp</text>
+  <text x="450" y="498" font-size="15" fill="#b45309">taskForm 为空时默认全部 readable+writable+required；status='done' 时额外删除所有 col.value</text>
+
+  <!-- 输出 -->
+  <rect x="960" y="118" width="400" height="150" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+  <text x="1160" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">渲染结果</text>
+  <text x="980" y="176" font-size="15" fill="#4338ca">option.column → nf-form-elp 渲染</text>
+  <text x="980" y="200" font-size="15" fill="#4338ca">事件字符串同时被编译成函数</text>
+  <text x="980" y="224" font-size="15" fill="#4338ca">detail = true（已办只读态）</text>
+
+  <path d="M930,190 L958,190" stroke="#475569" stroke-width="1.7" fill="none" marker-end="url(#p1)"/>
+
+  <!-- 提交 -->
+  <rect x="960" y="290" width="400" height="158" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="1160" y="320" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">提交：variables 由 vars 筛出</text>
+  <g font-size="15" fill="#14532d">
+    <text x="980" y="350">variables = {}</text>
+    <text x="980" y="374">for v of vars:  if form[v] 非空 → variables[v]</text>
+    <text x="980" y="398">　　　　　　　　　　+ variables['$' + v]　显示值</text>
+    <text x="980" y="424" fill="#0f172a">→ 这些成为 Flowable 流程变量</text>
+  </g>
+  <path d="M1160,268 L1160,288" stroke="#475569" stroke-width="1.7" fill="none" marker-end="url(#p1)"/>
+
+  <!-- 底部：快照与回退 -->
+  <rect x="40" y="530" width="1320" height="130" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+  <text x="64" y="562" font-size="18" font-weight="700" fill="#0f172a">为什么还需要 wf_form_option / wf_form_variable 两个流程变量</text>
+  <text x="64" y="592" font-size="15" fill="#334155">Flowable 原生表单属性在任务结束后再也取不到，历史节点的权限无法重算。于是发起与办理时前端把「当时的列配置」与「当时的表单值」整体 stringify 上传，</text>
+  <text x="64" y="616" font-size="15" fill="#334155">后端存入 project_wf_form_variable（含 processInsId / deploymentId / taskId / taskDefKey / createUser），随后把 wf_form_option 从运行时变量里移除——它只是搬运工。</text>
+  <text x="64" y="642" font-size="15" fill="#b45309">详情页读这两份快照还原「那个节点当时看到的样子」；因此这两个变量不能被随意清理。</text>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" font-family="Microsoft YaHei, PingFang SC, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="l1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="820" fill="#ffffff"/>
+  <text x="40" y="50" font-size="29" font-weight="700" fill="#0f172a">表单联动的三层机制</text>
+  <text x="40" y="78" font-size="17" fill="#64748b">三种写法、两种执行方式：一层动态执行脚本，一层渲染器声明式替换，一层白名单解析</text>
+
+  <!-- 第1层 -->
+  <rect x="40" y="110" width="1320" height="248" rx="14" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="64" y="142" font-size="19" font-weight="700" fill="#0f172a">第 1 层　事件脚本　<tspan font-size="15" font-weight="400" fill="#b45309">new Function 动态执行</tspan></text>
+
+  <g font-size="15">
+    <rect x="64" y="160" width="300" height="70" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.4"/>
+    <text x="214" y="184" text-anchor="middle" font-weight="700" fill="#0f172a">设计器「事件属性」面板</text>
+    <text x="214" y="206" text-anchor="middle" fill="#475569">change · blur · click · focus</text>
+    <text x="214" y="222" text-anchor="middle" fill="#475569">lazyLoad · onLoad · event{} · initFunction</text>
+
+    <rect x="396" y="160" width="250" height="70" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="521" y="188" text-anchor="middle" font-weight="700" fill="#0f172a">存成字符串</text>
+    <text x="521" y="212" text-anchor="middle" fill="#475569">原样写在 column 项上</text>
+
+    <rect x="678" y="160" width="290" height="70" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.4"/>
+    <text x="823" y="184" text-anchor="middle" font-weight="700" fill="#0f172a">evalFunc 编译</text>
+    <text x="823" y="206" text-anchor="middle" fill="#475569">箭头函数 → function 声明</text>
+    <text x="823" y="222" text-anchor="middle" fill="#475569">new Function(...).bind(ctx)</text>
+
+    <rect x="998" y="150" width="338" height="90" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+    <text x="1167" y="176" text-anchor="middle" font-weight="700" fill="#0f172a">绑定的上下文 ctx</text>
+    <text x="1167" y="198" text-anchor="middle" fill="#14532d">form ⇄ 读写表单数据（赋值联动）</text>
+    <text x="1167" y="216" text-anchor="middle" fill="#14532d">option / findObject 改列配置（显隐只读）</text>
+    <text x="1167" y="234" text-anchor="middle" fill="#14532d">$http · $axios（远程）· dateFormat · deepClone</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6" fill="none">
+    <path d="M364,195 L394,195" marker-end="url(#l1)"/>
+    <path d="M646,195 L676,195" marker-end="url(#l1)"/>
+    <path d="M968,195 L996,195" marker-end="url(#l1)"/>
+  </g>
+
+  <g font-size="14" fill="#334155" font-family="Consolas, Menlo, monospace">
+    <rect x="64" y="256" width="400" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="76" y="276" fill="#0f172a" font-family="Microsoft YaHei, sans-serif" font-weight="700">① 显隐联动</text>
+    <text x="76" y="298">change: ({value}) =&gt; {</text>
+    <text x="90" y="318">findObject(option.column,'x').display = …}</text>
+
+    <rect x="484" y="256" width="400" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="496" y="276" fill="#0f172a" font-family="Microsoft YaHei, sans-serif" font-weight="700">② 赋值联动</text>
+    <text x="496" y="298">change: ({value}) =&gt; {</text>
+    <text x="510" y="318">this.$set(this.form, 'days', (d2-d1)/86400e3)}</text>
+
+    <rect x="904" y="256" width="432" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="916" y="276" fill="#0f172a" font-family="Microsoft YaHei, sans-serif" font-weight="700">③ 改字典后重拉</text>
+    <text x="916" y="298">radio.dicUrl = '/api/xxx?level=' + value;</text>
+    <text x="916" y="318">this.$refs.form.initDict('radio');</text>
+  </g>
+
+  <!-- 第2层 -->
+  <rect x="40" y="378" width="1320" height="200" rx="14" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.8"/>
+  <text x="64" y="410" font-size="19" font-weight="700" fill="#0f172a">第 2 层　字典占位与级联　<tspan font-size="15" font-weight="400" fill="#b45309">渲染器声明式处理，页面代码不介入</tspan></text>
+
+  <g font-size="15">
+    <rect x="64" y="428" width="330" height="96" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+    <text x="229" y="454" text-anchor="middle" font-weight="700" fill="#0f172a">占位符</text>
+    <text x="78" y="480" fill="#0f172a" font-family="Consolas, monospace">dicUrl: '...?parentCode={{province}}'</text>
+    <text x="78" y="504" fill="#475569">{{字段名}} 运行时替换为当前值；{{key}} 指自身</text>
+
+    <rect x="414" y="428" width="290" height="96" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+    <text x="559" y="454" text-anchor="middle" font-weight="700" fill="#0f172a">cascader 声明</text>
+    <text x="428" y="480" fill="#0f172a" font-family="Consolas, monospace">cascader: ['city','area']</text>
+    <text x="428" y="504" fill="#475569">本字段变化 → 下游清空重拉</text>
+
+    <rect x="724" y="428" width="300" height="96" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.4"/>
+    <text x="874" y="454" text-anchor="middle" font-weight="700" fill="#0f172a">watcher 触发</text>
+    <text x="874" y="478" text-anchor="middle" fill="#475569">$watch('form.' + prop, handler)</text>
+    <text x="874" y="500" text-anchor="middle" fill="#475569">初始化以 nf_init 标记触发一次</text>
+
+    <rect x="1044" y="428" width="290" height="96" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+    <text x="1189" y="454" text-anchor="middle" font-weight="700" fill="#0f172a">保护分支</text>
+    <text x="1189" y="478" text-anchor="middle" fill="#7f1d1d">被引用字段为空 → 清空值与字典</text>
+    <text x="1189" y="500" text-anchor="middle" fill="#7f1d1d">cascaderIndex 从结果回填某列</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6" fill="none">
+    <path d="M394,476 L412,476" marker-end="url(#l1)"/>
+    <path d="M704,476 L722,476" marker-end="url(#l1)"/>
+    <path d="M1024,476 L1042,476" marker-end="url(#l1)"/>
+  </g>
+  <text x="64" y="556" font-size="15" fill="#475569">典型场景：省 → 市 → 区三级联动，全程零脚本。 dicQuery 同样支持 {{}} 插值。</text>
+
+  <!-- 第3层 -->
+  <rect x="40" y="598" width="1320" height="150" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="64" y="630" font-size="19" font-weight="700" fill="#0f172a">第 3 层　默认值表达式　<tspan font-size="15" font-weight="400" fill="#15803d">白名单解析，不执行任意代码</tspan></text>
+
+  <g font-size="15">
+    <rect x="64" y="648" width="500" height="82" rx="10" fill="#ffffff" stroke="#fed7aa" stroke-width="1.4"/>
+    <text x="84" y="672" fill="#0f172a" font-family="Consolas, monospace">value: '${this.$store.getters.userInfo.nick_name}'</text>
+    <text x="84" y="694" fill="#0f172a" font-family="Consolas, monospace">　　　 '${this.dateFormat(new Date(),"yyyy-MM-dd")}'</text>
+    <text x="84" y="716" fill="#7c2d12">多段可拼接；未命中的原样保留字符串，不报错</text>
+
+    <rect x="584" y="648" width="380" height="82" rx="10" fill="#ffffff" stroke="#fed7aa" stroke-width="1.4"/>
+    <text x="774" y="672" text-anchor="middle" font-weight="700" fill="#0f172a">只认两类</text>
+    <text x="774" y="694" text-anchor="middle" fill="#475569">① dateFormat(new Date(), 格式)</text>
+    <text x="774" y="716" text-anchor="middle" fill="#475569">② 当前用户对象上真实存在的字段</text>
+
+    <rect x="984" y="648" width="350" height="82" rx="10" fill="#ffffff" stroke="#fed7aa" stroke-width="1.4"/>
+    <text x="1159" y="672" text-anchor="middle" font-weight="700" fill="#0f172a">属性名兜底</text>
+    <text x="1159" y="694" text-anchor="middle" fill="#475569">原样 / 驼峰 / 下划线 三种写法轮询</text>
+    <text x="1159" y="716" text-anchor="middle" fill="#475569">岗位部门缺失时异步补拉用户详情</text>
+  </g>
+
+  <text x="40" y="788" font-size="15" fill="#b45309">三层职责边界：能声明就别写脚本（第 2 层）；要取上下文数据用第 3 层；只有确实需要跨字段计算或多源改写才用第 1 层的 new Function。</text>
+</svg>
