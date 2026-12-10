@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="多模块工程在 IDEA 里编译报 java.util.ServiceConfigurationError: javax.annotation.processing.Processor: Provider AutoServiceProcessor not found，同一份源码命令行 mvn package 却 BUILD SUCCESS。本文按证据链拆解这个错误的真实成因：IDE 模块库索引在依赖">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证">
+<meta property="og:url" content="http://xitaiye.github.io.git/2026/12/10/IDEA%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86%E5%99%A8Provider-not-found%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="多模块工程在 IDEA 里编译报 java.util.ServiceConfigurationError: javax.annotation.processing.Processor: Provider AutoServiceProcessor not found，同一份源码命令行 mvn package 却 BUILD SUCCESS。本文按证据链拆解这个错误的真实成因：IDE 模块库索引在依赖">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/build/processor-spifail.svg">
+<meta property="article:published_time" content="2026-12-10T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="Maven">
+<meta property="article:tag" content="IDEA">
+<meta property="article:tag" content="注解处理">
+<meta property="article:tag" content="踩坑实录">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/build/processor-spifail.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2026/12/10/IDEA%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86%E5%99%A8Provider-not-found%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-10 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">154</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">62</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-10T00:00:00.000Z" title="更新于 2026-12-10 08:00:00">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Java/">Java</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>关键词：<code>ServiceConfigurationError</code> · processorpath · 增量编译快照 · Reload vs Rebuild 的区别</p>
+</blockquote>
+<h2 id="一、现象：一个”两边矛盾”的编译错误"><a href="#一、现象：一个”两边矛盾”的编译错误" class="headerlink" title="一、现象：一个”两边矛盾”的编译错误"></a>一、现象：一个”两边矛盾”的编译错误</h2><p>在一套商用多模块底座（下称 <code>project-Tool</code>）+ 业务工程（下称 <code>project-AI-Pro</code>）上做本地化，命令行全量构建通过后，在 IDEA 里直接 Run 启动类，Build 阶段抛出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">java: java.util.ServiceConfigurationError:</span><br><span class="line">  javax.annotation.processing.Processor:</span><br><span class="line">  Provider com.project.core.auto.service.AutoServiceProcessor not found</span><br></pre></td></tr></table></figure>
+
+<p>这个错误有两个让人困惑的特征：</p>
+<ol>
+<li><strong>命令行 <code>mvn package</code> 是 BUILD SUCCESS 的</strong>——同样的源码、同样的 JDK 21、同样的本地仓库；</li>
+<li>报错的语义自相矛盾：<code>Provider ... not found</code> 是 <code>ServiceLoader</code> 抛出的 <code>ServiceConfigurationError</code>，它<strong>只有在「META-INF&#x2F;services 声明被找到了，但对应的类加载不出来」时才会出现</strong>。如果声明和类一起消失，javac 只会安静地跳过注解处理，根本不会报错。</li>
+</ol>
+<p>也就是说：编译器”知道”应该有一个叫 <code>AutoServiceProcessor</code> 的注解处理器，却在 processorpath 上找不到它的 class 文件。这是一个<strong>半残状态</strong>，而半残状态几乎总是指向缓存，而不是代码。</p>
+<h2 id="二、背景：这个-Processor-是干什么的"><a href="#二、背景：这个-Processor-是干什么的" class="headerlink" title="二、背景：这个 Processor 是干什么的"></a>二、背景：这个 Processor 是干什么的</h2><p>底座里有一个小模块 <code>project-core-auto</code>，职责是在编译期为 SPI 注解生成 <code>META-INF/services</code> 文件（思路同 Google AutoService，另外还带一个 <code>AutoFactoriesProcessor</code> 处理框架自己的自动装配声明）。它的 jar 里同时包含两样东西：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">META-INF/services/javax.annotation.processing.Processor   ← 注册声明（116 字节）</span><br><span class="line">com/project/core/auto/service/AutoServiceProcessor.class  ← 处理器本体</span><br></pre></td></tr></table></figure>
+
+<p>javac 启动注解处理时，会在 processorpath（Maven 默认等于编译 classpath）上用 <code>ServiceLoader</code> 加载声明里列出的类。IDEA 的 JPS 编译器有自己独立的一套模块库模型和增量编译快照，<strong>不经过 Maven 的类路径计算</strong>——这就是矛盾得以发生的土壤。</p>
+<h2 id="三、取证：四步把嫌疑面收窄到缓存"><a href="#三、取证：四步把嫌疑面收窄到缓存" class="headerlink" title="三、取证：四步把嫌疑面收窄到缓存"></a>三、取证：四步把嫌疑面收窄到缓存</h2><p>按”证据必须来自对象本身”的纪律逐一核验：</p>
+<p><strong>① jar 是不是坏的？</strong> 直接开包看：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">unzip -l project-core-auto-5.0.0.RELEASE.jar | grep -E <span class="string">&quot;AutoServiceProcessor|services&quot;</span></span><br><span class="line"><span class="comment">#   META-INF/services/javax.annotation.processing.Processor  ← 声明在</span></span><br><span class="line"><span class="comment">#   com/project/core/auto/service/AutoServiceProcessor.class ← 类也在</span></span><br><span class="line">unzip -p .../javax.annotation.processing.Processor</span><br><span class="line"><span class="comment"># com.project.core.auto.service.AutoServiceProcessor</span></span><br></pre></td></tr></table></figure>
+
+<p>制品完整。<strong>jar 无罪。</strong></p>
+<p><strong>② IDEA 是不是用了和命令行不同的本地仓库？</strong> 查工程 <code>.idea/workspace.xml</code>，IDEA 指定了独立的 <code>settings-project.xml</code>；打开确认其 <code>&lt;localRepository&gt;</code> 与命令行构建使用是同一个专用仓库。<strong>仓库配置无罪。</strong></p>
+<p><strong>③ 源码在标准 javac 下能不能编过？</strong> 根目录全量 <code>mvn package -DskipTests</code>，BUILD SUCCESS。<strong>源码无罪。</strong></p>
+<p><strong>④ 剩下唯一的变量：时间线。</strong> 关键事实是——这个 jar 是当天 16:02 才由源码工程 <code>mvn install</code> 进本地仓库的（5.0.0 线此前在仓库里根本不存在）；而 IDEA 是在这之前导入的工程。导入那一刻依赖解析失败，但工程已被建出来：</p>
+<ul>
+<li><code>compiler.xml</code> 里的注解处理 profile 已经生成（IDEA 从 pom 读到了 processor 声明）；</li>
+<li>模块库（Module Library）里 <code>project-core-auto</code> 是一条<strong>解析失败的坏引用</strong>；</li>
+<li>后来 jar 装好了，IDEA 并不会自动感知——它继续用旧的库索引做增量编译。</li>
+</ul>
+<p>于是出现了那个”半残状态”：<strong>编译快照里有 services 声明（来自早前扫描结果），processorpath 上却没有这个 jar（坏引用）</strong>。<code>ServiceLoader</code> 按声明找类 → <code>not found</code> → <code>ServiceConfigurationError</code>。</p>
+<p><img src="/img/build/processor-spifail.svg" alt="两条路径对比"></p>
+<h2 id="四、修复：让-IDEA-重新做一次依赖解析"><a href="#四、修复：让-IDEA-重新做一次依赖解析" class="headerlink" title="四、修复：让 IDEA 重新做一次依赖解析"></a>四、修复：让 IDEA 重新做一次依赖解析</h2><p>按侵入性从小到大，逐级执行，通常第 1+2 步就结束战斗：</p>
+<ol>
+<li><strong>Maven 工具窗 → Reload All Maven Projects</strong>（🔄）。这一步强制 IDEA 重走一遍依赖解析，把坏引用换成新装好的 jar。注意：<strong>改完 settings、重新 install 过底座之后必须手动 Reload</strong>，IDEA 不会监听本地仓库变化。</li>
+<li><strong>Build → Rebuild Project</strong>（全量重建，丢弃 JPS 增量快照）。Rebuild 而不是 Build，因为坏状态恰恰藏在增量编译缓存里。</li>
+<li>仍然报错才用核弹：<strong>File → Invalidate Caches… → Invalidate and Restart</strong>，把 IDE 全局索引一起重建。</li>
+</ol>
+<p>修复顺序背后是同一个原理：这个故障的每一层缓存（依赖解析结果 → 增量编译快照 → 全局索引）都可能残留旧状态，<strong>逐层刷新，而不是一上来就清全部</strong>。</p>
+<h2 id="五、同族坑：reactor-被打破后的-401"><a href="#五、同族坑：reactor-被打破后的-401" class="headerlink" title="五、同族坑：reactor 被打破后的 401"></a>五、同族坑：reactor 被打破后的 401</h2><p>排查过程中还踩了一个同源问题的命令行变体，值得一并记录。</p>
+<p>想只重打一个子模块以节省时间：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mvn package -pl service/api-module      <span class="comment"># 或 -rf :some-module 从中断处恢复</span></span><br></pre></td></tr></table></figure>
+
+<p>结果 <code>Could not resolve dependencies ... authentication failed ... 401 Unauthorized</code>——Maven 竟然去公网商业仓库要一个<strong>明明就在本仓库源码里</strong>的兄弟模块。</p>
+<p>原因：这类多模块工程日常只做 <code>package</code>，兄弟模块的制品从未 <code>install</code> 到本地仓库。<code>-pl</code> &#x2F; <code>-rf</code> 会把 reactor 裁剪掉一部分，被裁掉的模块不再参与源码级解析，Maven 只能按普通依赖去仓库找 → 本地没有 → 远程 401。<strong>要么根目录全量 <code>package</code>，要么先 <code>install</code> 一次再享受单模块构建。</strong></p>
+<h2 id="六、避坑清单"><a href="#六、避坑清单" class="headerlink" title="六、避坑清单"></a>六、避坑清单</h2><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“IDE 报错、命令行正常”的矛盾</td>
+<td>先默认怀疑 IDE 缓存&#x2F;索引，不要先改代码</td>
+</tr>
+<tr>
+<td>报错语义是”声明在、类不在”</td>
+<td>99% 是半残状态：services 文件与 jar 的可见性不一致</td>
+</tr>
+<tr>
+<td>本地 <code>mvn install</code> 更新了底座制品</td>
+<td>IDEA 必须手动 Reload All Maven Projects 才感知</td>
+</tr>
+<tr>
+<td>多模块只想重打一个模块</td>
+<td>兄弟模块没 install 过时，禁用 <code>-pl</code>&#x2F;<code>-rf</code>，或先全量 install</td>
+</tr>
+<tr>
+<td>给商用底座做本地化</td>
+<td>排查动作全部留证据（解包清单、构建日志、配置原文），结论只写验证过的事实</td>
+</tr>
+</tbody></table>
+<h2 id="适用环境"><a href="#适用环境" class="headerlink" title="适用环境"></a>适用环境</h2><ul>
+<li>JDK 21 &#x2F; Maven 3.8+ &#x2F; IntelliJ IDEA 2024.x（JPS 构建，未开启 Gradle&#x2F;Maven 委托构建）</li>
+<li>底座为商用多模块工程，含自研编译期 SPI 注解处理器（<code>AutoServiceProcessor</code> 类同 Google AutoService）</li>
+<li>文中工程名与包名已按惯例脱敏（<code>project-*</code>），类名 <code>ServiceConfigurationError</code>、加载机制、修复步骤均为通用 javac&#x2F;IDEA 行为，可平移到任何”自带注解处理器的底座 + 本地源码 install”场景</li>
+</ul>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Maven/">Maven</a><a class="post-meta__tags" href="/tags/IDEA/">IDEA</a><a class="post-meta__tags" href="/tags/%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86/">注解处理</a><a class="post-meta__tags" href="/tags/%E8%B8%A9%E5%9D%91%E5%AE%9E%E5%BD%95/">踩坑实录</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动"><img class="cover" src="/img/workflow/form-bindings.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">工作流表单设计：一份 column JSON、四种绑定、三层联动</div></div></a></div><div class="next-post pull-right"><a href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-recall.png" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">RAG 检索链路：向量、关键词与图谱的三路召回</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2018/03/16/1.%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BD%BF%E7%94%A8Maven/" title="为什么使用Maven"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%22maven.jpg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2018-03-16</div><div class="title">为什么使用Maven</div></div></a></div><div><a href="/2018/03/18/2.Maven%E7%9A%84%E5%AE%89%E8%A3%85%E5%92%8C%E5%9C%A8IDEA%E7%9A%84%E9%9B%86%E6%88%90/" title="Maven的安装和在IDEA的集成"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%22image-20221130142100703.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2018-03-18</div><div class="title">Maven的安装和在IDEA的集成</div></div></a></div><div><a href="/2018/03/26/3.Maven%E7%9A%84%E4%BE%9D%E8%B5%96%E7%AE%A1%E7%90%86/" title="Maven的依赖管理"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%22image-20220616115445812.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2018-03-26</div><div class="title">Maven的依赖管理</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">154</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">62</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E7%8E%B0%E8%B1%A1%EF%BC%9A%E4%B8%80%E4%B8%AA%E2%80%9D%E4%B8%A4%E8%BE%B9%E7%9F%9B%E7%9B%BE%E2%80%9D%E7%9A%84%E7%BC%96%E8%AF%91%E9%94%99%E8%AF%AF"><span class="toc-number">1.</span> <span class="toc-text">一、现象：一个”两边矛盾”的编译错误</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%83%8C%E6%99%AF%EF%BC%9A%E8%BF%99%E4%B8%AA-Processor-%E6%98%AF%E5%B9%B2%E4%BB%80%E4%B9%88%E7%9A%84"><span class="toc-number">2.</span> <span class="toc-text">二、背景：这个 Processor 是干什么的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%8F%96%E8%AF%81%EF%BC%9A%E5%9B%9B%E6%AD%A5%E6%8A%8A%E5%AB%8C%E7%96%91%E9%9D%A2%E6%94%B6%E7%AA%84%E5%88%B0%E7%BC%93%E5%AD%98"><span class="toc-number">3.</span> <span class="toc-text">三、取证：四步把嫌疑面收窄到缓存</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E4%BF%AE%E5%A4%8D%EF%BC%9A%E8%AE%A9-IDEA-%E9%87%8D%E6%96%B0%E5%81%9A%E4%B8%80%E6%AC%A1%E4%BE%9D%E8%B5%96%E8%A7%A3%E6%9E%90"><span class="toc-number">4.</span> <span class="toc-text">四、修复：让 IDEA 重新做一次依赖解析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%90%8C%E6%97%8F%E5%9D%91%EF%BC%9Areactor-%E8%A2%AB%E6%89%93%E7%A0%B4%E5%90%8E%E7%9A%84-401"><span class="toc-number">5.</span> <span class="toc-text">五、同族坑：reactor 被打破后的 401</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95"><span class="toc-number">6.</span> <span class="toc-text">六、避坑清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%82%E7%94%A8%E7%8E%AF%E5%A2%83"><span class="toc-number">7.</span> <span class="toc-text">适用环境</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/BPMN%E4%B8%A4%E7%A7%8D%E7%9B%91%E5%90%AC%E5%99%A8%E7%9A%84%E4%BA%8B%E4%BB%B6%E6%97%B6%E5%BA%8F%E4%B8%8E%E5%A1%AB%E6%B3%95/" title="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法"><img src="/img/workflow/listener-timeline.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法"/></a><div class="content"><a class="title" href="/2026/12/10/BPMN%E4%B8%A4%E7%A7%8D%E7%9B%91%E5%90%AC%E5%99%A8%E7%9A%84%E4%BA%8B%E4%BB%B6%E6%97%B6%E5%BA%8F%E4%B8%8E%E5%A1%AB%E6%B3%95/" title="BPMN 的两种监听器：执行监听与任务监听的事件时序与填法">BPMN 的两种监听器：执行监听与任务监听的事件时序与填法</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/Flowable%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%A8%A1%E5%9D%97%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/" title="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流"><img src="/img/workflow/bpmn-layers.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流"/></a><div class="content"><a class="title" href="/2026/12/10/Flowable%E5%B7%A5%E4%BD%9C%E6%B5%81%E6%A8%A1%E5%9D%97%E8%83%BD%E5%8A%9B%E5%9C%B0%E5%9B%BE/" title="Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流">Flowable 工作流模块能力地图：一套 BPMN 引擎被包成了什么样的审批流</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动"><img src="/img/workflow/form-bindings.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="工作流表单设计：一份 column JSON、四种绑定、三层联动"/></a><div class="content"><a class="title" href="/2026/12/10/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%A1%A8%E5%8D%95%E8%AE%BE%E8%AE%A1%E4%B8%8E%E8%81%94%E5%8A%A8/" title="工作流表单设计：一份 column JSON、四种绑定、三层联动">工作流表单设计：一份 column JSON、四种绑定、三层联动</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/10/IDEA%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86%E5%99%A8Provider-not-found%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/" title="IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证"><img src="/img/build/processor-spifail.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证"/></a><div class="content"><a class="title" href="/2026/12/10/IDEA%E6%B3%A8%E8%A7%A3%E5%A4%84%E7%90%86%E5%99%A8Provider-not-found%E6%8E%92%E6%9F%A5%E5%AE%9E%E5%BD%95/" title="IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证">IDEA 报 Provider not found、命令行却编译成功：一次注解处理器幽灵故障的取证</a><time datetime="2026-12-10T00:00:00.000Z" title="发表于 2026-12-10 08:00:00">2026-12-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回"><img src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-recall.png" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="RAG 检索链路：向量、关键词与图谱的三路召回"/></a><div class="content"><a class="title" href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回">RAG 检索链路：向量、关键词与图谱的三路召回</a><time datetime="2026-12-07T00:00:00.000Z" title="发表于 2026-12-07 08:00:00">2026-12-07</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
