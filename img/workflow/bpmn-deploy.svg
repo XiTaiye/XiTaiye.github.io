@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" font-family="Microsoft YaHei, PingFang SC, Helvetica Neue, Arial, sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="620" fill="#ffffff"/>
+  <text x="40" y="50" font-size="29" font-weight="700" fill="#0f172a">设计期：一次 deploy() 扇出到五处</text>
+  <text x="40" y="78" font-size="17" fill="#64748b">部署是设计期与运行期的接缝 —— Flowable 只被调了一次，副作用有四个</text>
+
+  <!-- 主链 -->
+  <g font-size="16" fill="#0f172a">
+    <rect x="40" y="120" width="180" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="130" y="148" text-anchor="middle" font-weight="700">BPMN XML</text>
+    <text x="130" y="170" text-anchor="middle" fill="#64748b">设计器保存</text>
+
+    <rect x="248" y="120" width="170" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="333" y="148" text-anchor="middle" font-weight="700">BpmnModel</text>
+    <text x="333" y="170" text-anchor="middle" fill="#64748b">解析，不校验 DI</text>
+
+    <rect x="446" y="120" width="180" height="66" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="536" y="148" text-anchor="middle" font-weight="700">targetNamespace</text>
+    <text x="536" y="170" text-anchor="middle" fill="#64748b">= 流程分类</text>
+
+    <rect x="654" y="112" width="250" height="82" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2.2"/>
+    <text x="779" y="142" text-anchor="middle" font-size="18" font-weight="700">repositoryService</text>
+    <text x="779" y="164" text-anchor="middle" fill="#4338ca">.deploy()  · 带 tenantId</text>
+    <text x="779" y="222" text-anchor="middle" font-size="15" fill="#64748b">→ ACT_RE_DEPLOYMENT / ACT_RE_PROCDEF</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.8" fill="none">
+    <line x1="220" y1="153" x2="246" y2="153" marker-end="url(#a2)"/>
+    <line x1="418" y1="153" x2="444" y2="153" marker-end="url(#a2)"/>
+    <line x1="626" y1="153" x2="652" y2="153" marker-end="url(#a2)"/>
+  </g>
+
+  <!-- 扇出 -->
+  <path d="M904,153 C1010,153 1030,120 1090,120" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <path d="M904,153 C1010,153 1030,214 1090,214" stroke="#475569" stroke-width="1.8" fill="none"/>
+  <path d="M779,236 C779,300 700,300 640,330" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a2)"/>
+  <path d="M779,236 C779,300 860,300 920,330" stroke="#475569" stroke-width="1.8" fill="none" marker-end="url(#a2)"/>
+
+  <g font-size="16" fill="#0f172a">
+    <rect x="1090" y="88" width="270" height="64" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+    <text x="1225" y="114" text-anchor="middle" font-weight="700">① 表单快照</text>
+    <text x="1225" y="136" text-anchor="middle" fill="#475569">deployment_form · 按 taskKey</text>
+
+    <rect x="1090" y="182" width="270" height="64" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+    <text x="1225" y="208" text-anchor="middle" font-weight="700">② 发起权限</text>
+    <text x="1225" y="230" text-anchor="middle" fill="#475569">addCandidateStarterUser/Group</text>
+
+    <rect x="500" y="332" width="280" height="70" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+    <text x="640" y="360" text-anchor="middle" font-weight="700">③ 流水号规则</text>
+    <text x="640" y="384" text-anchor="middle" fill="#475569">project_wf_serial · v&gt;1 继承游标</text>
+
+    <rect x="820" y="332" width="280" height="70" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+    <text x="960" y="360" text-anchor="middle" font-weight="700">④ 低代码建物理表</text>
+    <text x="960" y="384" text-anchor="middle" fill="#b91c1c">当前是付费版占位桩（整段注释）</text>
+
+    <rect x="1140" y="332" width="220" height="70" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+    <text x="1250" y="360" text-anchor="middle" font-weight="700">⑤ 模型历史</text>
+    <text x="1250" y="384" text-anchor="middle" fill="#475569">ACT_DE_MODEL_HISTORY</text>
+  </g>
+  <path d="M1140,302 C1140,316 1180,316 1220,330" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a2)"/>
+
+  <!-- 为什么要有快照 -->
+  <rect x="40" y="450" width="1320" height="120" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.8"/>
+  <text x="64" y="482" font-size="18" font-weight="700" fill="#0f172a">表单快照解决的核心矛盾</text>
+  <text x="64" y="512" font-size="16" fill="#334155">表单定义会被设计师继续修改，而在途流程必须保持部署那一刻的字段结构与读写权限 —— 所以 deployment_form 复制一份，按 deploymentId + taskKey 绑定。</text>
+  <text x="64" y="540" font-size="16" fill="#334155">节点独立表单走 wf_indep_ 前缀，一个节点一条记录；删除部署时连带清理 serial / copy / formVariable / 物理表 / deploymentForm。</text>
+</svg>
