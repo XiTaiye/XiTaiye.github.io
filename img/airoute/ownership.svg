@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 600" font-family="Microsoft YaHei, PingFang SC, Helvetica, sans-serif">
+  <rect width="1180" height="600" fill="#ffffff"/>
+  <text x="590" y="40" text-anchor="middle" font-size="25" font-weight="bold" fill="#1f2d3d">六项资产分别握在谁手里</text>
+
+  <rect x="40" y="66" width="200" height="40" rx="6" fill="#eceff4"/>
+  <text x="140" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#4a5568">对比维度</text>
+  <rect x="250" y="66" width="430" height="40" rx="6" fill="#2b5cad"/>
+  <text x="465" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">Dify 托管壳</text>
+  <rect x="690" y="66" width="430" height="40" rx="6" fill="#1f7a44"/>
+  <text x="905" y="92" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff">自研引擎</text>
+
+  <g font-size="15" font-weight="bold" fill="#1f2d3d">
+    <text x="60" y="152">会话与历史</text>
+    <text x="60" y="218">提示词与编排</text>
+    <text x="60" y="284">知识库与向量</text>
+    <text x="60" y="350">模型与配额</text>
+    <text x="60" y="416">权限与边界</text>
+    <text x="60" y="482">扩展新能力</text>
+  </g>
+
+  <g font-size="13">
+    <rect x="250" y="112" width="430" height="52" rx="6" fill="#eaf2ff" stroke="#c9d8f5"/>
+    <text x="266" y="134" fill="#2b5cad">存在 Dify 侧；本地库只有应用</text>
+    <text x="266" y="154" fill="#2b5cad">注册表，列表与历史全靠转调</text>
+    <rect x="690" y="112" width="430" height="52" rx="6" fill="#e6f6ec" stroke="#c4e5cf"/>
+    <text x="706" y="134" fill="#1f7a44">会话表、消息表在自己库里，</text>
+    <text x="706" y="154" fill="#1f7a44">可与业务表关联查询与审计</text>
+
+    <rect x="250" y="178" width="430" height="52" rx="6" fill="#eaf2ff" stroke="#c9d8f5"/>
+    <text x="266" y="200" fill="#2b5cad">可视化 Studio，业务同学可自助</text>
+    <text x="266" y="220" fill="#2b5cad">调 prompt；节点内核改不动</text>
+    <rect x="690" y="178" width="430" height="52" rx="6" fill="#e6f6ec" stroke="#c4e5cf"/>
+    <text x="706" y="200" fill="#1f7a44">节点执行器是 Java 代码，</text>
+    <text x="706" y="220" fill="#1f7a44">能力无上限，但每次改动要发版</text>
+
+    <rect x="250" y="244" width="430" height="52" rx="6" fill="#eaf2ff" stroke="#c9d8f5"/>
+    <text x="266" y="266" fill="#2b5cad">独立知识库、独立分词，</text>
+    <text x="266" y="286" fill="#2b5cad">与主站数据中台互不相通</text>
+    <rect x="690" y="244" width="430" height="52" rx="6" fill="#e6f6ec" stroke="#c4e5cf"/>
+    <text x="706" y="266" fill="#1f7a44">与数据中台、图谱、对象存储同链路，</text>
+    <text x="706" y="286" fill="#1f7a44">向量+关键词+图谱三路召回后 RRF 融合</text>
+
+    <rect x="250" y="310" width="430" height="52" rx="6" fill="#eaf2ff" stroke="#c9d8f5"/>
+    <text x="266" y="332" fill="#2b5cad">模型 Key 配在 Dify 应用里，</text>
+    <text x="266" y="352" fill="#2b5cad">Java 侧只知道哪个应用用了它</text>
+    <rect x="690" y="310" width="430" height="52" rx="6" fill="#e6f6ec" stroke="#c4e5cf"/>
+    <text x="706" y="332" fill="#1f7a44">15 个模型模板 + 自研令牌计量，</text>
+    <text x="706" y="352" fill="#1f7a44">成本可归属到用户与部门</text>
+
+    <rect x="250" y="376" width="430" height="52" rx="6" fill="#fff4f4" stroke="#e8c3c3"/>
+    <text x="266" y="398" fill="#a03d3d">只透传一个 user 字符串，主站的</text>
+    <text x="266" y="418" fill="#a03d3d">角色、数据权限、审计串不进去</text>
+    <rect x="690" y="376" width="430" height="52" rx="6" fill="#e6f6ec" stroke="#c4e5cf"/>
+    <text x="706" y="398" fill="#1f7a44">沿用主站认证鉴权与数据权限，</text>
+    <text x="706" y="418" fill="#1f7a44">接口级注解直接生效</text>
+
+    <rect x="250" y="442" width="430" height="52" rx="6" fill="#eaf2ff" stroke="#c9d8f5"/>
+    <text x="266" y="464" fill="#2b5cad">在 Dify 里搭一个新应用即可上线；</text>
+    <text x="266" y="484" fill="#2b5cad">反向联动业务系统要靠 API 回调</text>
+    <rect x="690" y="442" width="430" height="52" rx="6" fill="#e6f6ec" stroke="#c4e5cf"/>
+    <text x="706" y="464" fill="#1f7a44">加一个节点执行器或模型模板；</text>
+    <text x="706" y="484" fill="#1f7a44">MCP、技能、子流程同样内置</text>
+  </g>
+
+  <text x="40" y="546" font-size="14" fill="#5a6b7f">一句话：托管壳把「AI 能力」放在外面，自己只做一层带鉴权的转发；自研引擎把「AI 能力」做进产品，代价是自己在维护一个缩小版的编排平台。</text>
+  <text x="40" y="572" font-size="13" fill="#8896a8">两条路线可以在同一个后端里共存，因此选型不是二选一，而是划清哪些场景允许出域、哪些必须留在库内。</text>
+</svg>
