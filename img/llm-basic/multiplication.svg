@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="300" fill="#ffffff"/>
+  <text x="36" y="40" font-size="21" font-weight="700" fill="#1f2937">结果质量是乘法：任何一项接近 0，整体接近 0</text>
+
+  <g font-size="14.5" font-weight="700" text-anchor="middle">
+    <rect x="36" y="76" width="146" height="76" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="109" y="106" fill="#1e40af">模型能力</text>
+    <text x="109" y="130" font-size="12" font-weight="400" fill="#6b7280">唯一不由你决定</text>
+
+    <text x="196" y="120" font-size="26" fill="#9ca3af">×</text>
+
+    <rect x="212" y="76" width="146" height="76" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="285" y="106" fill="#166534">输入质量</text>
+    <text x="285" y="130" font-size="12" font-weight="400" fill="#4b5563">任务目标是否清楚</text>
+
+    <text x="372" y="120" font-size="26" fill="#9ca3af">×</text>
+
+    <rect x="388" y="76" width="146" height="76" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="461" y="106" fill="#166534">上下文质量</text>
+    <text x="461" y="130" font-size="12" font-weight="400" fill="#4b5563">对的内容在对的时机</text>
+
+    <text x="548" y="120" font-size="26" fill="#9ca3af">×</text>
+
+    <rect x="564" y="76" width="146" height="76" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="637" y="106" fill="#92500c">产品配置</text>
+    <text x="637" y="130" font-size="12" font-weight="400" fill="#6b7280">指令 / 权限 / 工具</text>
+
+    <text x="724" y="120" font-size="26" fill="#9ca3af">×</text>
+
+    <rect x="740" y="76" width="124" height="76" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="802" y="106" fill="#9d2350">验证机制</text>
+    <text x="802" y="130" font-size="12" font-weight="400" fill="#6b7280">最常被省略</text>
+  </g>
+
+  <rect x="36" y="180" width="828" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="212" font-size="14.5" font-weight="700" fill="#334155">= 最终可用结果　<tspan font-weight="400" font-size="13" fill="#6b7280">同一个模型，做成写作助手 / 客服助手 / 数据分析助手，差异主要来自产品系统，而不是模型本身</tspan></text>
+
+  <text x="36" y="266" font-size="13.5" fill="#374151">推论一：换更强的模型<tspan font-weight="700">修不好</tspan>糟糕的输入、缺失的上下文和缺位的验证。</text>
+  <text x="36" y="288" font-size="13.5" fill="#374151">推论二：一次演示成功只证明“可能被完成”，不证明真实输入下稳定 —— 评估要用<tspan font-weight="700">成批真实样例</tspan>。</text>
+</svg>

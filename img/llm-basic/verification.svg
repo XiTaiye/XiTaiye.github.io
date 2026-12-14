@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="36" y="38" font-size="21" font-weight="700" fill="#1f2937">六层兜底：稳定性不是靠运气，是一层层套出来的</text>
+  <text x="36" y="62" font-size="13" fill="#6b7280">回答看起来都很完整、很自信 —— “答得像”不等于“答得对”</text>
+
+  <g font-size="14" font-weight="700">
+    <rect x="36" y="82" width="272" height="96" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="54" y="110" fill="#1e40af">1 固定测试样例 + 定期回归</text>
+    <text x="54" y="134" font-size="12" font-weight="400" fill="#4b5563">其余五条的前提：没有样例集，</text>
+    <text x="54" y="153" font-size="12" font-weight="400" fill="#4b5563">任何改动都无法证明“没退化”</text>
+
+    <rect x="314" y="82" width="272" height="96" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="332" y="110" fill="#166534">2 结构化输出</text>
+    <text x="332" y="134" font-size="12" font-weight="400" fill="#4b5563">约定 JSON / 表格 / 分栏字段，</text>
+    <text x="332" y="153" font-size="12" font-weight="400" fill="#4b5563">让程序能逐项检查而非肉眼</text>
+
+    <rect x="592" y="82" width="272" height="96" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="610" y="110" fill="#166534">3 规则校验</text>
+    <text x="610" y="134" font-size="12" font-weight="400" fill="#4b5563">格式、范围、必填项、枚举值，</text>
+    <text x="610" y="153" font-size="12" font-weight="400" fill="#4b5563">在落库和展示之前拦住</text>
+
+    <rect x="36" y="192" width="272" height="96" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="54" y="220" fill="#92500c">4 计算交给工具</text>
+    <text x="54" y="244" font-size="12" font-weight="400" fill="#6b7280">金额、统计、日期推算走接口，</text>
+    <text x="54" y="263" font-size="12" font-weight="400" fill="#6b7280">不让模型口算</text>
+
+    <rect x="314" y="192" width="272" height="96" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="332" y="220" fill="#9d2350">5 关键环节人工复核</text>
+    <text x="332" y="244" font-size="12" font-weight="400" fill="#6b7280">影响用户、资金、合规的输出，</text>
+    <text x="332" y="263" font-size="12" font-weight="400" fill="#6b7280">确认后再生效</text>
+
+    <rect x="592" y="192" width="272" height="96" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="610" y="220" fill="#9d2350">6 失败重试与降级</text>
+    <text x="610" y="244" font-size="12" font-weight="400" fill="#6b7280">校验不通过时走哪条路：兜底</text>
+    <text x="610" y="263" font-size="12" font-weight="400" fill="#6b7280">文案、转人工、还是查库直出</text>
+  </g>
+
+  <text x="36" y="312" font-size="13" fill="#374151">对应到输入侧：模型可能把<tspan font-weight="700">已知事实</tspan>、<tspan font-weight="700">尚未验证的推断</tspan>、<tspan font-weight="700">自行补全的编造</tspan>混在一段流畅文字里 —— 用输出格式强制标注每一句属于哪一类，把分类变成可检查的结构。</text>
+</svg>
