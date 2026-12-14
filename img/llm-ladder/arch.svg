@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="36" y="36" font-size="21" font-weight="700" fill="#1f2937">三层结构：每层负责什么，PM 在该层问什么</text>
+
+  <rect x="36" y="60" width="828" height="92" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="56" y="88" font-size="15.5" font-weight="700" fill="#9d2350">业务产品与场景层　<tspan font-size="12.5" font-weight="400" fill="#6b7280">AI 在这里真正产生价值</tspan></text>
+  <text x="56" y="112" font-size="12.5" fill="#4b5563">用户交互 · 账号权限 · 业务对象（请假单/订单/工单/合同）· 产品状态 · 服务流程 · 业务价值</text>
+  <text x="56" y="136" font-size="12.5" font-weight="700" fill="#9d2350">PM 关注：业务事实和真实执行 —— 这些属于产品系统，不属于模型参数</text>
+
+  <rect x="36" y="162" width="828" height="92" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="190" font-size="15.5" font-weight="700" fill="#166534">AI 应用构建层　<tspan font-size="12.5" font-weight="400" fill="#4b5563">把通用模型变成针对具体任务、可测试、可追踪的应用能力</tspan></text>
+  <text x="56" y="214" font-size="12.5" fill="#4b5563">模型接入 · Prompt · 上下文 · 知识库 · 工具 · 工作流 · 评测 · 监控</text>
+  <text x="56" y="238" font-size="12.5" font-weight="700" fill="#166534">PM 只问三个问题：输入从哪里来？失败怎样处理？结果怎样验证？</text>
+
+  <rect x="36" y="264" width="828" height="86" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="292" font-size="15.5" font-weight="700" fill="#1e40af">模型与基础能力层　<tspan font-size="12.5" font-weight="400" fill="#4b5563">通用能力，不分行业、不分场景</tspan></text>
+  <text x="56" y="316" font-size="12.5" fill="#4b5563">文本 / 图像 / 音频 / 视频 · 推理 · 结构化输出</text>
+  <text x="56" y="338" font-size="12.5" font-weight="700" fill="#1e40af">PM 关注：能力边界、速度、成本、数据安全、部署方式</text>
+
+  <g font-size="12.5" fill="#475569">
+    <path d="M900 356 L870 356" stroke="#94a3b8" stroke-width="0" />
+    <text x="60" y="378">任务向下调用能力 ↓</text>
+    <text x="300" y="378">↑ 结果向上形成交付</text>
+    <text x="520" y="378" font-weight="700" fill="#b91c1c">任一层缺失都可能让产品不可用</text>
+  </g>
+
+  <rect x="36" y="390" width="828" height="22" fill="#f8fafc"/>
+  <text x="44" y="406" font-size="12.5" fill="#374151">评测、监控、权限控制、异常处理不是“附加功能”，而是产品能力的一部分 —— 它们决定 AI 产品能否被信任、被持续使用。</text>
+</svg>

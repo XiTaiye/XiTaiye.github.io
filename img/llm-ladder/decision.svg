@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">五问决策路径：按顺序问，在第一个“是”停下</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="58" width="252" height="76" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="54" y="84" font-weight="700" fill="#1e40af">① 能一次生成就完成吗？</text>
+    <text x="54" y="108" fill="#4b5563">是 → <tspan font-weight="700">Prompt 就够了</tspan></text>
+    <text x="54" y="126" fill="#94a3b8">否 ↓ 继续第 ② 问</text>
+
+    <rect x="324" y="58" width="252" height="76" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="342" y="84" font-weight="700" fill="#166534">② 需要企业资料才能回答？</text>
+    <text x="342" y="108" fill="#4b5563">是 → <tspan font-weight="700">上下文 / RAG</tspan></text>
+    <text x="342" y="126" fill="#94a3b8">否 ↓ 继续第 ③ 问</text>
+
+    <rect x="612" y="58" width="252" height="76" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="630" y="84" font-weight="700" fill="#166534">③ 需要实时查询或执行动作？</text>
+    <text x="630" y="108" fill="#4b5563">是 → <tspan font-weight="700">接入工具调用</tspan></text>
+    <text x="630" y="126" fill="#94a3b8">否 ↓ 继续第 ④ 问</text>
+
+    <rect x="180" y="156" width="252" height="76" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="198" y="182" font-weight="700" fill="#92500c">④ 步骤和分支是固定的吗？</text>
+    <text x="198" y="206" fill="#6b7280">是 → <tspan font-weight="700">固定工作流</tspan></text>
+    <text x="198" y="224" fill="#94a3b8">否 ↓ 继续第 ⑤ 问</text>
+
+    <rect x="468" y="156" width="252" height="76" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="486" y="182" font-weight="700" fill="#9d2350">⑤ 真的需要动态决定每一步？</text>
+    <text x="486" y="206" fill="#6b7280">是 → <tspan font-weight="700">才考虑 Agent</tspan></text>
+    <text x="486" y="224" fill="#94a3b8">先评估必要性，别当默认选择</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M288 96 L324 96" marker-end="url(#a)"/>
+    <path d="M576 96 L612 96" marker-end="url(#a)"/>
+    <path d="M738 134 L738 194 L432 194" marker-end="url(#a)"/>
+    <path d="M432 210 L468 210" marker-end="url(#a)"/>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="36" y="256" width="828" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="280" font-size="13.5" font-weight="700" fill="#334155">贯穿案例（企业内部办事助手）的三个任务，正好落在三个不同台阶：</text>
+  <text x="56" y="300" font-size="12.5" fill="#475569">制度问答 → RAG（检索条款并给来源）　·　剩余额度 → 工具调用（知识库里没有“你”的数据）　·　提交办理 → 工具 + 权限校验 + 执行前确认</text>
+
+  <text x="36" y="338" font-size="13" fill="#374151">口诀：<tspan font-weight="700">知识问题找 RAG，行为问题找微调；实时数据与真实动作，永远交给工具，不交给检索。</tspan></text>
+</svg>
