@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="36" y="38" font-size="21" font-weight="700" fill="#1f2937">两个维度交叉使用：模态说数据怎么进出，任务能力说要做什么</text>
+
+  <text x="120" y="76" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">任务能力 →</text>
+  <text x="60" y="230" font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 60 230)">输入输出模态 →</text>
+
+  <g font-size="12.5" font-weight="700" text-anchor="middle">
+    <rect x="120" y="92" width="122" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="181" y="114" fill="#1e40af">理解与提取</text>
+    <rect x="248" y="92" width="122" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="309" y="114" fill="#1e40af">生成与转换</text>
+    <rect x="376" y="92" width="122" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="437" y="114" fill="#1e40af">检索与问答</text>
+    <rect x="504" y="92" width="122" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="565" y="114" fill="#1e40af">分析与推理</text>
+    <rect x="632" y="92" width="122" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="693" y="114" fill="#1e40af">工具与执行</text>
+    <rect x="760" y="92" width="108" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="814" y="114" fill="#1e40af">多轮与规划</text>
+  </g>
+
+  <g font-size="13" font-weight="700">
+    <rect x="120" y="136" width="748" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="140" y="163" fill="#334155">文本</text>
+    <rect x="120" y="186" width="748" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="140" y="213" fill="#334155">图像</text>
+    <rect x="120" y="236" width="748" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="140" y="263" fill="#334155">音频</text>
+    <rect x="120" y="286" width="748" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="140" y="313" fill="#334155">视频</text>
+    <rect x="120" y="336" width="748" height="44" rx="6" fill="#f8fafc" stroke="#94a3b8"/><text x="140" y="363" fill="#334155">物理环境</text>
+  </g>
+
+  <g opacity="0.9">
+    <rect x="248" y="136" width="122" height="44" fill="#e3f0e8"/><text x="258" y="158" font-size="11.5" fill="#166534">摘要 / 改写</text><text x="258" y="174" font-size="11.5" fill="#166534">翻译 / 格式转换</text>
+    <rect x="376" y="136" width="122" height="44" fill="#e3f0e8"/><text x="386" y="158" font-size="11.5" fill="#166534">参数 / 材料 /</text><text x="386" y="174" font-size="11.5" fill="#166534">外部检索三来源</text>
+    <rect x="504" y="136" width="122" height="44" fill="#e3f0e8"/><text x="514" y="158" font-size="11.5" fill="#166534">比较 / 归因</text><text x="514" y="174" font-size="11.5" fill="#166534">多条件判断</text>
+    <rect x="632" y="136" width="122" height="44" fill="#e3f0e8"/><text x="642" y="158" font-size="11.5" fill="#166534">生成工具参数</text><text x="642" y="174" font-size="11.5" fill="#166534">驱动真实操作</text>
+    <rect x="120" y="186" width="128" height="44" fill="#fdf3e0"/><text x="250" y="208" font-size="11.5" fill="#92500c">OCR / 图表理解</text><text x="250" y="224" font-size="11.5" fill="#92500c">字段提取（须复核）</text>
+    <rect x="504" y="186" width="228" height="44" fill="#fdf3e0"/><text x="614" y="208" font-size="11.5" text-anchor="middle" fill="#92500c">文生图 / 图生图 / 局部重绘</text><text x="614" y="224" font-size="11.5" text-anchor="middle" fill="#92500c">一致性、图中文字、版权</text>
+    <rect x="120" y="236" width="128" height="44" fill="#fbe8ef"/><text x="184" y="258" font-size="11.5" text-anchor="middle" fill="#9d2350">ASR 转写</text><text x="184" y="274" font-size="11.5" text-anchor="middle" fill="#9d2350">说话人区分</text>
+    <rect x="376" y="236" width="228" height="44" fill="#fbe8ef"/><text x="490" y="258" font-size="11.5" text-anchor="middle" fill="#9d2350">实时语音对话：延迟、打断、轮次判断</text><text x="490" y="274" font-size="11.5" text-anchor="middle" fill="#9d2350">能转写 ≠ 能做好实时语音产品</text>
+    <rect x="632" y="336" width="236" height="44" fill="#ede9fe"/><text x="750" y="358" font-size="11.5" text-anchor="middle" fill="#4c1d95">出错代价是事故，不是重写</text><text x="750" y="374" font-size="11.5" text-anchor="middle" fill="#4c1d95">安全机制 / 权限 / 人工兜底</text>
+  </g>
+
+  <text x="120" y="404" font-size="12.5" fill="#475569">只看模态，不知道要做什么；只看任务，不知道数据形态。<tspan font-weight="700" fill="#b91c1c">两者缺一不可</tspan>。</text>
+</svg>

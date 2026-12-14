@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="36" y="38" font-size="21" font-weight="700" fill="#1f2937">拿到任何 AI 需求，先走这七问</text>
+
+  <g font-size="13.5" font-weight="700">
+    <rect x="36" y="66" width="272" height="72" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="54" y="92" fill="#1e40af">1 用户输入什么？</text>
+    <text x="54" y="116" font-size="12" font-weight="400" fill="#4b5563">文本 / 图片 / 语音 / 文件 / 操作行为</text>
+
+    <rect x="314" y="66" width="272" height="72" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="332" y="92" fill="#1e40af">2 系统补充什么？</text>
+    <text x="332" y="116" font-size="12" font-weight="400" fill="#4b5563">身份、业务数据、历史记录、检索材料</text>
+
+    <rect x="592" y="66" width="272" height="72" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="610" y="92" fill="#1e40af">3 模型做什么？</text>
+    <text x="610" y="116" font-size="12" font-weight="400" fill="#4b5563">对应六类任务能力中的哪几项</text>
+
+    <rect x="36" y="152" width="272" height="72" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="54" y="178" fill="#166534">4 需要外部知识或实时数据吗？</text>
+    <text x="54" y="202" font-size="12" font-weight="400" fill="#4b5563">知识库 / 网络检索 / 业务系统数据</text>
+
+    <rect x="314" y="152" width="272" height="72" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="332" y="178" fill="#166534">5 是否调用工具？</text>
+    <text x="332" y="202" font-size="12" font-weight="400" fill="#4b5563">调什么接口、执行什么真实操作</text>
+
+    <rect x="592" y="152" width="272" height="72" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="610" y="178" fill="#166534">6 输出什么？</text>
+    <text x="610" y="202" font-size="12" font-weight="400" fill="#4b5563">文本 / 结构化数据 / 图片 / 语音 / 操作结果</text>
+  </g>
+
+  <rect x="36" y="238" width="828" height="76" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="54" y="266" font-size="14" font-weight="700" fill="#9d2350">7 怎样验证？验收标准是什么 —— 这一问最常被跳过，而它决定前六问是不是空谈</text>
+  <text x="54" y="292" font-size="12.5" font-weight="400" fill="#6b7280">由规则校验、工具核对还是人工复核；多少条真实样例、什么指标算合格、失败时走哪条降级路径。</text>
+
+  <text x="36" y="340" font-size="13" fill="#374151">经验：<tspan font-weight="700">写不出第 7 问的需求，就还没准备好进开发</tspan>——它没有可比较的候选方案，也没有可证伪的完成定义。</text>
+</svg>

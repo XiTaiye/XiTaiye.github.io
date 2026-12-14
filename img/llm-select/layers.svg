@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="#ffffff"/>
+  <text x="36" y="38" font-size="21" font-weight="700" fill="#1f2937">三个可用层级：demo 只证明第一层</text>
+
+  <g>
+    <rect x="120" y="66" width="660" height="86" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+    <text x="144" y="94" font-size="15" font-weight="700" fill="#334155">层级 1 · 演示可行</text>
+    <text x="144" y="118" font-size="12.5" fill="#475569">某个样例某次完成得不错 —— 只能说明“这件事可能做得成”</text>
+    <text x="144" y="138" font-size="12.5" fill="#475569">典型误用：拿一段安静录音的成功转写，去承诺嘈杂多人会议</text>
+
+    <rect x="72" y="166" width="756" height="98" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="96" y="194" font-size="15" font-weight="700" fill="#166534">层级 2 · 能力可用　<tspan font-size="12.5" font-weight="400" fill="#4b5563">这一步是分水岭：从这里开始才有数据，不再凭感觉</tspan></text>
+    <text x="96" y="218" font-size="12.5" fill="#475569">在代表性测试集上达到质量要求。测试集至少覆盖六类样例：</text>
+    <g font-size="12" fill="#166534" font-weight="700">
+      <rect x="96" y="230" width="112" height="26" rx="6" fill="#ffffff" stroke="#2f9e5f"/><text x="152" y="248" text-anchor="middle">正常样例</text>
+      <rect x="216" y="230" width="112" height="26" rx="6" fill="#ffffff" stroke="#2f9e5f"/><text x="272" y="248" text-anchor="middle">边界样例</text>
+      <rect x="336" y="230" width="112" height="26" rx="6" fill="#ffffff" stroke="#2f9e5f"/><text x="392" y="248" text-anchor="middle">错误输入</text>
+      <rect x="456" y="230" width="112" height="26" rx="6" fill="#ffffff" stroke="#2f9e5f"/><text x="512" y="248" text-anchor="middle">长上下文</text>
+      <rect x="576" y="230" width="112" height="26" rx="6" fill="#ffffff" stroke="#2f9e5f"/><text x="632" y="248" text-anchor="middle">敏感内容</text>
+      <rect x="696" y="230" width="112" height="26" rx="6" fill="#ffffff" stroke="#2f9e5f"/><text x="752" y="248" text-anchor="middle">工具失败</text>
+    </g>
+
+    <rect x="36" y="278" width="828" height="86" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="60" y="306" font-size="15" font-weight="700" fill="#9d2350">层级 3 · 产品可用</text>
+    <text x="60" y="330" font-size="12.5" fill="#6b7280">真实用户 + 异常输入 + 成本 + 延迟 + 安全约束下稳定工作：异常兜底、成本与延迟达标、安全与权限合规</text>
+    <text x="60" y="352" font-size="12.5" font-weight="700" fill="#b91c1c">每次测试都要记录：正确率 / 遗漏 / 幻觉与编造 / 格式合规率 / 响应耗时 / Token 成本 / 失败原因归类</text>
+  </g>
+
+  <text x="36" y="392" font-size="13" fill="#374151">一次自由对话不能构成选型证据；<tspan font-weight="700">成批真实样例 + 结构化记录</tspan>才算数。</text>
+</svg>

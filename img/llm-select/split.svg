@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="330" fill="#ffffff"/>
+  <text x="36" y="36" font-size="21" font-weight="700" fill="#1f2937">把“模型做的”和“系统做的”分开列</text>
+  <text x="36" y="58" font-size="13" fill="#6b7280">贯穿案例：会议录音 → 生成纪要 → 待办真实写入任务系统</text>
+
+  <rect x="36" y="74" width="410" height="180" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="102" font-size="15" font-weight="700" fill="#1e40af">模型负责（生成）</text>
+  <g font-size="12.5" fill="#334155">
+    <text x="56" y="130">① 音频识别：转写 + 说话人区分</text>
+    <text x="56" y="154">② 文本理解：识别议题、结论、决策事项</text>
+    <text x="56" y="178">③ 生成与提取：摘要；任务、负责人、日期</text>
+  </g>
+  <text x="56" y="208" font-size="12.5" font-weight="700" fill="#1e40af">→ 该测的是模型：准确率、遗漏、格式合规</text>
+  <text x="56" y="232" font-size="12" fill="#6b7280">要解决的约束：多人交叉发言、“下周五”是哪天</text>
+
+  <rect x="454" y="74" width="410" height="180" rx="12" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+  <text x="474" y="102" font-size="15" font-weight="700" fill="#92500c">系统负责（真实发生）</text>
+  <g font-size="12.5" fill="#334155">
+    <text x="474" y="130">④ 规则校验：账号匹配、日期格式、必填项、歧义</text>
+    <text x="474" y="154">⑤ 工具执行：创建待办并返回任务 ID</text>
+    <text x="474" y="178">· 查通讯录/参会记录：昵称“老王”→ 账号</text>
+    <text x="474" y="202">· 权限判定：能不能建，模型说“可以”不算数</text>
+    <text x="474" y="226">· 超时、重复提交、幂等与回滚</text>
+  </g>
+
+  <rect x="36" y="268" width="828" height="46" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="56" y="296" font-size="13.5" font-weight="700" fill="#9d2350">关键区分：生成文字 ≠ 真实执行。模型可以输出“已为您创建”，但凭证只能是工具返回的 ID 与状态。</text>
+</svg>
