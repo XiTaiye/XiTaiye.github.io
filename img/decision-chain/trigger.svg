@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="330" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">三条 prompt 不是一次写完的，是被上一步暴露的问题逼出来的</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="58" width="270" height="86" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <text x="54" y="84" font-size="13.5" font-weight="700" fill="#334155">起点：三方观点冲突</text>
+    <text x="54" y="106" fill="#475569">产品看好趋势 / 销售说客户不付费</text>
+    <text x="54" y="124" fill="#475569">经营层怕成本、周期与合规风险</text>
+    <text x="54" y="140" fill="#b91c1c">→ 三方在争"要不要做"，问题本身没定</text>
+
+    <rect x="326" y="58" width="270" height="86" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="344" y="84" font-size="13.5" font-weight="700" fill="#1e40af">step-back 之后</text>
+    <text x="344" y="106" fill="#4b5569">问题被重述成"以何种切入点、</text>
+    <text x="344" y="124" fill="#4b5569">投入强度与验证路径进入赛道"</text>
+    <text x="344" y="140" fill="#1e40af">→ 新暴露：判断依据的维度还没有</text>
+
+    <rect x="616" y="58" width="248" height="86" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="634" y="84" font-size="13.5" font-weight="700" fill="#92500c">CoT 之后</text>
+    <text x="634" y="106" fill="#6b7280">六个维度逐项分析完，</text>
+    <text x="634" y="124" fill="#6b7280">约束与不确定性已经明确</text>
+    <text x="634" y="140" fill="#92500c">→ 新暴露：还差"选哪条路"</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M306 101 L326 101" marker-end="url(#a)"/>
+    <path d="M596 101 L616 101" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+
+  <rect x="36" y="160" width="828" height="70" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="186" font-size="13.5" font-weight="700" fill="#166534">所以顺序是 Step-Back（定问题）→ CoT（定依据）→ ToT（定方案），</text>
+  <text x="56" y="208" font-size="13.5" fill="#166534">而不是先发散再补分析：<tspan font-weight="700">ToT 的分支质量取决于 CoT 给出的约束，CoT 的分析对象取决于 step-back 重述的问题。</tspan></text>
+
+  <rect x="36" y="244" width="828" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="270" font-size="13.5" font-weight="700" fill="#b91c1c">但反过来看，这条链有两个必须人为设限的地方</text>
+  <text x="56" y="292" font-size="12.5" fill="#7f1d1d">① 每段产物都要落盘留痕（重述的问题、各维度结论、评估表），否则三段拼起来只是"看起来系统"，事后无法复盘当时错在哪一段。</text>
+  <text x="56" y="310" font-size="12.5" fill="#7f1d1d">② 决策的最终拍板不在这条链里 —— 它给出的是有结构的候选，不是承诺；成本、付费意愿、合规这三类数据必须人工或接口注入。</text>
+</svg>
