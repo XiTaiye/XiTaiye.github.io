@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">主链不能跳，但链上的体力活可以交出去</text>
+
+  <rect x="36" y="54" width="828" height="86" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="80" font-size="13.5" font-weight="700" fill="#334155">传统产品工作主链（每个环节的产出都是下一环节的输入）</text>
+  <text x="56" y="106" font-size="12.5" fill="#475569">原始反馈 → 需求池 → 需求收集 → 需求分析 → 方案设计 → 流程/结构 → 原型 → 需求说明 → 评审落地</text>
+  <text x="56" y="128" font-size="12.5" font-weight="700" fill="#b91c1c">"直接打开工具画原型"和"一句话让 AI 生成完整方案"，都是试图跳过中间环节 —— 把一个建议当成了一个决定。</text>
+
+  <rect x="36" y="154" width="410" height="150" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="180" font-size="14" font-weight="700" fill="#1e40af">AI 可介入的辅助动作（不等于完成需求工作）</text>
+  <g font-size="12.5" fill="#4b5569">
+    <text x="56" y="208">整理 · 提取 · 归类 · 比较</text>
+    <text x="56" y="230">生成初稿 · 改写 · 补充遗漏 · 一致性检查</text>
+    <text x="56" y="258" font-weight="700" fill="#1e40af">对应的是"高成本但不需要决策"的环节：</text>
+    <text x="56" y="278" font-size="12" fill="#4b5569">大量阅读整理 / 从空白搭框架 / 比较多方案 /</text>
+    <text x="56" y="295" font-size="12" fill="#4b5569">补边界异常 / 反复改文档</text>
+  </g>
+
+  <rect x="454" y="154" width="410" height="150" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="474" y="180" font-size="14" font-weight="700" fill="#9d2350">上下文三栏（写进同一段提示里）</text>
+  <g font-size="12.5">
+    <text x="474" y="208" fill="#166534" font-weight="700">已知事实</text>
+    <text x="546" y="208" fill="#6b7280">反馈原文、来源渠道、现有功能、现有机制</text>
+    <text x="474" y="232" fill="#92500c" font-weight="700">当前未知</text>
+    <text x="546" y="232" fill="#6b7280">涉及哪些用户、频次与影响、现有机制效果</text>
+    <text x="474" y="256" fill="#b91c1c" font-weight="700">禁止假设</text>
+    <text x="546" y="256" fill="#6b7280">用户数量与占比、损失金额、统一提醒时间…</text>
+  </g>
+  <text x="474" y="284" font-size="12.5" font-weight="700" fill="#9d2350">知道的说清，不知道的标明，不许编的禁止。</text>
+  <text x="474" y="296" font-size="12" fill="#6b7280">不写"禁止假设"，AI 就用看起来合理的内容补齐空白。</text>
+
+  <rect x="36" y="318" width="828" height="66" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="344" font-size="13.5" font-weight="700" fill="#166534">迭代阶段的唯一有效动作：给出具体反馈，而不是重新生成</text>
+  <text x="56" y="368" font-size="12.5" fill="#4b5569">有效反馈 = 指出具体的<tspan font-weight="700">事实 / 逻辑 / 边界</tspan>问题，并给出修正方向。　反例三种：一次要完整方案（错误埋在长文里）、只说"再优化一下"（AI 只能猜）、反复点重新生成（每次随机，不收敛）。</text>
+</svg>

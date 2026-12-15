@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="410" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">人机协作六步：前两步定做什么，中间两步定用什么，后两步定怎么做好</text>
+
+  <g font-size="12">
+    <rect x="36" y="56" width="134" height="118" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="103" y="80" font-size="13.5" font-weight="700" fill="#1e40af" text-anchor="middle">① 定目标</text>
+    <text x="48" y="102" fill="#4b5569">六要素：业务目标、</text>
+    <text x="48" y="120" fill="#4b5569">对象、场景、<tspan font-weight="700" fill="#1e40af">当前环节</tspan>、</text>
+    <text x="48" y="138" fill="#4b5569">交付物、完成标准</text>
+    <text x="48" y="160" font-size="11.5" font-weight="700" fill="#b91c1c">人</text>
+
+    <rect x="180" y="56" width="134" height="118" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="247" y="80" font-size="13.5" font-weight="700" fill="#1e40af" text-anchor="middle">② 拆任务</text>
+    <text x="192" y="102" fill="#4b5569">按认知顺序拆，</text>
+    <text x="192" y="120" fill="#4b5569">不按"AI 能不能做"拆</text>
+    <text x="192" y="138" fill="#4b5569">上一步输出经人确认</text>
+    <text x="192" y="156" fill="#4b5569">才作下一步输入</text>
+    <text x="278" y="160" font-size="11.5" font-weight="700" fill="#b91c1c">人</text>
+
+    <rect x="324" y="56" width="134" height="118" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="391" y="80" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">③ 备上下文</text>
+    <text x="336" y="102" fill="#4b5569">背景、原始材料、</text>
+    <text x="336" y="120" fill="#4b5569">真实数据、已知结论、</text>
+    <text x="336" y="138" fill="#4b5569">约束边界、输出标准</text>
+    <text x="336" y="160" font-size="11.5" font-weight="700" fill="#166534">＋禁止假设清单</text>
+    <text x="422" y="160" font-size="11.5" font-weight="700" fill="#b91c1c">人</text>
+
+    <rect x="468" y="56" width="134" height="118" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="535" y="80" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">④ 配能力</text>
+    <text x="480" y="102" fill="#4b5569">先判断任务缺什么，</text>
+    <text x="480" y="120" fill="#4b5569">再选工具；不是手里</text>
+    <text x="480" y="138" fill="#4b5569">有什么就怎么用最好</text>
+    <text x="480" y="160" font-size="11.5" font-weight="700" fill="#b91c1c">人</text>
+
+    <rect x="612" y="56" width="134" height="118" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="679" y="80" font-size="13.5" font-weight="700" fill="#92500c" text-anchor="middle">⑤ 共迭代</text>
+    <text x="624" y="102" fill="#6b7280">先框架 → 查事实 →</text>
+    <text x="624" y="120" fill="#6b7280">补信息 → 生成 →</text>
+    <text x="624" y="138" fill="#6b7280">具体反馈 → 局部改</text>
+    <text x="624" y="160" font-size="11.5" font-weight="700" fill="#92500c">人引导，AI 收敛</text>
+
+    <rect x="756" y="56" width="108" height="118" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="810" y="80" font-size="13.5" font-weight="700" fill="#9d2350" text-anchor="middle">⑥ 做验证</text>
+    <text x="766" y="102" fill="#6b7280">事实 / 逻辑 /</text>
+    <text x="766" y="120" fill="#6b7280">业务 / 完整性 /</text>
+    <text x="766" y="138" fill="#6b7280">交付，五把尺子</text>
+    <text x="766" y="160" font-size="11.5" font-weight="700" fill="#b91c1c">人负责</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M170 115 L180 115" marker-end="url(#a)"/><path d="M314 115 L324 115" marker-end="url(#a)"/>
+    <path d="M458 115 L468 115" marker-end="url(#a)"/><path d="M602 115 L612 115" marker-end="url(#a)"/>
+    <path d="M746 115 L756 115" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+
+  <rect x="36" y="188" width="828" height="76" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="214" font-size="13.5" font-weight="700" fill="#334155">责任分配：协作改变的是任务分配，不是责任归属</text>
+  <text x="56" y="238" font-size="12.5" fill="#475569">人：目标与边界 · 事实与来源 · 业务判断与优先级 · 取舍与验收标准 · 最终责任　｜　AI：整理、提取、归类、比较、生成初稿、改写、补漏、一致性检查</text>
+  <text x="56" y="256" font-size="12.5" font-weight="700" fill="#b91c1c">AI 没有获得产品决策权；它整理出的结论只是待验证线索。</text>
+
+  <rect x="36" y="278" width="410" height="112" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="304" font-size="13.5" font-weight="700" fill="#b91c1c">不能直接交给 AI 决定的五类</text>
+  <text x="56" y="328" font-size="12.5" fill="#7f1d1d">① 缺真实信息的判断　② 重大业务取舍</text>
+  <text x="56" y="348" font-size="12.5" fill="#7f1d1d">③ 敏感数据未授权　④ 无法验证或后果严重</text>
+  <text x="56" y="370" font-size="12.5" font-weight="700" fill="#b91c1c">⑤ 涉及写操作与权限（AI 可生成参数，执行须系统校验）</text>
+
+  <rect x="454" y="278" width="410" height="112" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="474" y="304" font-size="13.5" font-weight="700" fill="#166534">两条最容易忘的纪律</text>
+  <text x="474" y="330" font-size="12.5" fill="#4b5569">· 六步<b>不是提示词模板</b>，是组织协作过程的方法；</text>
+  <text x="490" y="350" font-size="12.5" fill="#4b5569">每个小任务都可以单独走一遍六步</text>
+  <text x="474" y="376" font-size="12.5" font-weight="700" fill="#166534">· 验证标"？无法判断"时不能放行 —— 它等于需要补信息</text>
+</svg>
