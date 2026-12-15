@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">Agent 的五要素与执行循环</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="58" width="164" height="96" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="54" y="84" font-size="13.5" font-weight="700" fill="#1e40af">大脑 LLM</text>
+    <text x="54" y="106" fill="#4b5569">理解目标、推理</text>
+    <text x="54" y="124" fill="#4b5569">规划、决定下一步</text>
+    <text x="54" y="145" font-size="11.5" fill="#6b7280">只做决定，不做执行</text>
+
+    <rect x="208" y="58" width="164" height="96" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="226" y="84" font-size="13.5" font-weight="700" fill="#166534">工具 Tools</text>
+    <text x="226" y="106" fill="#4b5569">查询、写入、计算、</text>
+    <text x="226" y="124" fill="#4b5569">通知，与外部系统交互</text>
+    <text x="226" y="145" font-size="11.5" fill="#166534">真实动作发生在这里</text>
+
+    <rect x="380" y="58" width="164" height="96" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="398" y="84" font-size="13.5" font-weight="700" fill="#92500c">记忆 Memory</text>
+    <text x="398" y="106" fill="#6b7280">短期＝当次上下文；</text>
+    <text x="398" y="124" fill="#6b7280">长期＝需产品机制</text>
+    <text x="398" y="145" font-size="11.5" fill="#b91c1c">最被低估：何时失效？</text>
+
+    <rect x="552" y="58" width="164" height="96" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="570" y="84" font-size="13.5" font-weight="700" fill="#92500c">知识库 Knowledge</text>
+    <text x="570" y="106" fill="#6b7280">决策的信息依据，</text>
+    <text x="570" y="124" fill="#6b7280">常以 RAG 形式接入</text>
+    <text x="570" y="145" font-size="11.5" fill="#6b7280">质量决定上限</text>
+
+    <rect x="724" y="58" width="140" height="96" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="742" y="84" font-size="13.5" font-weight="700" fill="#9d2350">环境</text>
+    <text x="742" y="106" fill="#6b7280">租户、身份、</text>
+    <text x="742" y="124" fill="#6b7280">权限、数据边界</text>
+    <text x="742" y="145" font-size="11.5" fill="#b91c1c">同样被低估</text>
+  </g>
+
+  <text x="36" y="184" font-size="13" font-weight="700" fill="#334155">执行循环（每轮都要有明确的停止条件）</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="36" y="200" width="128" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="100" y="224" fill="#334155" font-weight="700">感知</text><text x="100" y="242" fill="#64748b">Observation</text>
+    <rect x="180" y="200" width="128" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="244" y="224" fill="#334155" font-weight="700">推理</text><text x="244" y="242" fill="#64748b">Reasoning</text>
+    <rect x="324" y="200" width="128" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="388" y="224" fill="#334155" font-weight="700">选择行动</text><text x="388" y="242" fill="#64748b">Action Select</text>
+    <rect x="468" y="200" width="128" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="532" y="224" fill="#334155" font-weight="700">执行</text><text x="532" y="242" fill="#64748b">Execution</text>
+    <rect x="612" y="200" width="128" height="52" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><text x="676" y="224" fill="#334155" font-weight="700">再感知反馈</text><text x="676" y="242" fill="#64748b">Re-observe</text>
+    <rect x="756" y="200" width="108" height="52" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/><text x="810" y="224" fill="#166534" font-weight="700">总结判断</text><text x="810" y="242" fill="#4b5569">完成？</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M164 226 L180 226" marker-end="url(#a)"/><path d="M308 226 L324 226" marker-end="url(#a)"/>
+    <path d="M452 226 L468 226" marker-end="url(#a)"/><path d="M596 226 L612 226" marker-end="url(#a)"/>
+    <path d="M740 226 L756 226" marker-end="url(#a)"/>
+    <path d="M810 252 L810 282 L100 282 L100 252" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+  <text x="455" y="276" font-size="11.5" fill="#64748b" text-anchor="middle">未完成 → 进入下一轮（每轮的 token 与延迟都在累加）</text>
+
+  <rect x="36" y="304" width="828" height="80" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="330" font-size="13" font-weight="700" fill="#b91c1c">循环机制里课件没写、但必须自己补的三件事</text>
+  <text x="56" y="352" font-size="12.5" fill="#7f1d1d">① 停止条件（最大轮次 / 达成判据 / 超时）——没有它，Agent 的失败模式是"永远在努力"</text>
+  <text x="56" y="372" font-size="12.5" fill="#7f1d1d">② 状态可见（当前第几轮、在等什么）　③ 人工确认节点（改变真实世界的行动必须卡在这里）</text>
+</svg>
