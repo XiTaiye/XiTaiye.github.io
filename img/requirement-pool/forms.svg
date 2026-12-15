@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="330" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">需求的三种形式，决定你下一步该做什么</text>
+
+  <rect x="36" y="56" width="270" height="180" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="84" font-size="15" font-weight="700" fill="#166534">① 提问题</text>
+  <text x="56" y="110" font-size="12.5" fill="#4b5569">说不清要什么，</text>
+  <text x="56" y="129" font-size="12.5" fill="#4b5569">只描述遇到的麻烦</text>
+  <text x="56" y="158" font-size="12.5" font-weight="700" fill="#166534">风险：低</text>
+  <text x="56" y="180" font-size="12.5" fill="#4b5569">分析空间完整保留，</text>
+  <text x="56" y="199" font-size="12.5" fill="#4b5569">直接进"现状→痛点→方案"追问</text>
+
+  <rect x="315" y="56" width="270" height="180" rx="12" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+  <text x="335" y="84" font-size="15" font-weight="700" fill="#92500c">② 提目的</text>
+  <text x="335" y="110" font-size="12.5" fill="#6b7280">知道要达到什么，</text>
+  <text x="335" y="129" font-size="12.5" fill="#6b7280">不知道怎么实现</text>
+  <text x="335" y="158" font-size="12.5" font-weight="700" fill="#92500c">风险：中</text>
+  <text x="335" y="180" font-size="12.5" fill="#6b7280">先确认目的是不是真目的</text>
+  <text x="335" y="199" font-size="12.5" fill="#6b7280">（它可能只是另一个手段）</text>
+
+  <rect x="594" y="56" width="270" height="180" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="614" y="84" font-size="15" font-weight="700" fill="#b91c1c">③ 提方案</text>
+  <text x="614" y="110" font-size="12.5" fill="#7f1d1d">连解决方案都想好了：</text>
+  <text x="614" y="129" font-size="12.5" fill="#7f1d1d">"给我加个导出按钮"</text>
+  <text x="614" y="158" font-size="12.5" font-weight="700" fill="#b91c1c">风险：高</text>
+  <text x="614" y="180" font-size="12.5" fill="#7f1d1d">真实痛点被藏在方案后面；</text>
+  <text x="614" y="199" font-size="12.5" fill="#7f1d1d">照做往往做出没用的功能</text>
+
+  <rect x="36" y="250" width="828" height="64" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="276" font-size="13.5" font-weight="700" fill="#334155">工作规则：需求进池时先标形式，"提方案"类必须走一遍还原（抽象 → 概念化 → 重构问题）再排期。</text>
+  <text x="56" y="300" font-size="12.5" fill="#475569">现实里绝大多数内部需求属于第三种 —— 而它恰恰是最不该直接实现的一种。</text>
+</svg>

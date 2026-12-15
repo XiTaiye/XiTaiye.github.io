@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="390" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">需求池：通用字段之外，AI 需求还要多五列</text>
+
+  <rect x="36" y="56" width="400" height="200" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="56" y="82" font-size="14" font-weight="700" fill="#334155">通用字段（谁在何时提了什么）</text>
+  <g font-size="12.5" fill="#475569">
+    <text x="56" y="108">提交时间 · 提交人 · 需求来源 · 需求提出人</text>
+    <text x="56" y="130">产品模块 · 需求描述（记原文，不改写）</text>
+    <text x="56" y="152">需求类型（新增 / 修改）· 优先级 · 状态 · 备注</text>
+  </g>
+  <text x="56" y="180" font-size="12.5" font-weight="700" fill="#334155">状态机：待确认 → 已确认 → 规划中 → 已完成（或已拒绝）</text>
+  <text x="56" y="204" font-size="12.5" fill="#475569">原则：宽进严出（都收，不全做）· 有进有出（限期处理完）</text>
+  <text x="56" y="230" font-size="12" fill="#b91c1c">注意：需求描述记原始表述，还原后的问题另存一列，别覆盖</text>
+
+  <rect x="452" y="56" width="412" height="200" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="472" y="82" font-size="14" font-weight="700" fill="#1e40af">AI 需求额外五列</text>
+  <g font-size="12.5">
+    <text x="472" y="110" fill="#1e40af"><tspan font-weight="700">1 需求形式</tspan>　提问题 / 提目的 / 提方案</text>
+    <text x="472" y="134" fill="#1e40af"><tspan font-weight="700">2 AI 适配度</tspan>　纯规则 / 需检索 / 需工具 / 需生成</text>
+    <text x="472" y="158" fill="#1e40af"><tspan font-weight="700">3 依据来源</tspan>　模型参数 / 知识库 / 业务接口</text>
+    <text x="472" y="182" fill="#1e40af"><tspan font-weight="700">4 验收口径</tspan>　指标 + 金标样例集 ID（空则不许排期）</text>
+    <text x="472" y="206" fill="#1e40af"><tspan font-weight="700">5 失败与写操作</tspan>　降级方案；是否需执行前确认</text>
+  </g>
+  <text x="472" y="238" font-size="12" font-weight="700" fill="#b91c1c">第 4 列填不出来的需求，说明还没想清楚怎么做</text>
+
+  <rect x="36" y="270" width="828" height="104" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="296" font-size="14" font-weight="700" fill="#166534">这五列的实际收益（比"多记点信息"重要）</text>
+  <text x="56" y="322" font-size="12.5" fill="#4b5569">· 第 2 列会立刻暴露一批"根本不该做成 AI 功能"的需求——它们本该是规则、报表或流程配置</text>
+  <text x="56" y="344" font-size="12.5" fill="#4b5569">· 第 4 列把评测要求前移到需求阶段，而不是上线后才发现没人定义过"什么叫答对"</text>
+  <text x="56" y="366" font-size="12.5" fill="#4b5569">· 第 5 列让合规与权限在评审桌上被讨论，而不是在事故复盘时</text>
+</svg>
