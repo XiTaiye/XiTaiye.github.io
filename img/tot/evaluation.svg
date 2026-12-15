@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="360" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">ToT 的评估环节：模型给自己打的分，有多少是真信息</text>
+
+  <rect x="36" y="56" width="828" height="128" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="82" font-size="13.5" font-weight="700" fill="#b91c1c">常见写法（危险）：四个维度全部让模型 1~5 分自评</text>
+  <g font-size="12.5" fill="#7f1d1d">
+    <text x="56" y="108">· 用户接受度 —— 需要真实反馈数据，模型没有</text>
+    <text x="56" y="130">· 成本影响 —— 需要报价/工时/单价，模型没有</text>
+    <text x="56" y="152">· 成交成功率 —— 需要历史转化，模型没有</text>
+    <text x="470" y="108">· 潜在风险 —— 定性可评，但依赖你给约束</text>
+    <text x="470" y="130">结果：表格整齐、语气笃定，</text>
+    <text x="470" y="152">但分数是<b>编出来的</b>，只是编得很像</text>
+  </g>
+
+  <rect x="36" y="198" width="410" height="146" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="224" font-size="13.5" font-weight="700" fill="#166534">改法一：维度按"谁能评"分栏</text>
+  <text x="56" y="248" font-size="12.5" fill="#4b5569"><tspan font-weight="700">模型可评</tspan>：实现复杂度、对现有流程</text>
+  <text x="56" y="266" font-size="12.5" fill="#4b5569">的侵入性、风险类型、依赖外部条件数</text>
+  <text x="56" y="292" font-size="12.5" fill="#4b5569"><tspan font-weight="700">必须查数据/接口</tspan>：成本、耗时、</text>
+  <text x="56" y="310" font-size="12.5" fill="#4b5569">成功率、库存与产能余量</text>
+  <text x="56" y="334" font-size="12" font-weight="700" fill="#166534">评估标准从目标和限制出发设定，不是从好用出发</text>
+
+  <rect x="454" y="198" width="410" height="146" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="474" y="224" font-size="13.5" font-weight="700" fill="#1e40af">改法二：别在 DFS / BFS 里二选一</text>
+  <text x="474" y="248" font-size="12.5" fill="#4b5569">每层保留 <tspan font-weight="700">top-2</tspan> 继续下探（束搜索思路）：</text>
+  <text x="474" y="268" font-size="12.5" fill="#4b5569">既不至于第一层判错就锁死，</text>
+  <text x="474" y="288" font-size="12.5" fill="#4b5569">也不至于分支组合爆炸。</text>
+  <text x="474" y="312" font-size="12" fill="#1e40af">代价：调用量介于两种极端之间，可预估</text>
+  <text x="474" y="334" font-size="12" font-weight="700" fill="#b91c1c">层级别超 5 —— 误差逐层累积 + 长上下文漏读</text>
+</svg>

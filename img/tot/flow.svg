@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="340" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">ToT 三阶段：生成 → 评估 → 扩展，两种走法成本差一个量级</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="58" width="256" height="76" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="54" y="84" font-size="13.5" font-weight="700" fill="#1e40af">① 生成 Branching</text>
+    <text x="54" y="106" fill="#4b5569">对同一问题产出多个思路分支</text>
+    <text x="54" y="125" fill="#6b7280">第一层给方向约束，防发散失控</text>
+
+    <rect x="318" y="58" width="256" height="76" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="336" y="84" font-size="13.5" font-weight="700" fill="#92500c">② 评估 Evaluation</text>
+    <text x="336" y="106" fill="#6b7280">按标准打分、筛选、丢弃</text>
+    <text x="336" y="125" fill="#b91c1c">最脆弱的一环：见下图</text>
+
+    <rect x="600" y="58" width="264" height="76" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="618" y="84" font-size="13.5" font-weight="700" fill="#166534">③ 扩展 Expansion</text>
+    <text x="618" y="106" fill="#4b5569">对高分分支继续下探一层</text>
+    <text x="618" y="125" fill="#4b5569">循环到叶子节点形成完整方案</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M292 96 L318 96" marker-end="url(#a)"/>
+    <path d="M574 96 L600 96" marker-end="url(#a)"/>
+    <path d="M732 134 L732 158 L160 158 L160 134" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+  <text x="380" y="152" font-size="11.5" fill="#64748b" text-anchor="middle">循环，层级一般不过 5</text>
+
+  <rect x="36" y="176" width="412" height="130" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="202" font-size="13.5" font-weight="700" fill="#334155">深度优先 DFS</text>
+  <text x="56" y="224" font-size="12.5" fill="#475569">每层只留最高分节点继续下探</text>
+  <text x="56" y="244" font-size="12.5" fill="#475569">便宜、快，适合"只要一条最优路径"</text>
+  <text x="56" y="268" font-size="12.5" font-weight="700" fill="#b91c1c">风险：本质是贪心，第一层方向判错就一路锁死</text>
+  <text x="56" y="290" font-size="12" fill="#64748b">调用量 ≈ 分支数 + 层数（线性）</text>
+
+  <rect x="452" y="176" width="412" height="130" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="472" y="202" font-size="13.5" font-weight="700" fill="#334155">广度优先 BFS</text>
+  <text x="472" y="224" font-size="12.5" fill="#475569">每层多分支并行，后续可跨方向组合</text>
+  <text x="472" y="244" font-size="12.5" fill="#475569">全面，适合"要综合各层最优、找组合"</text>
+  <text x="472" y="268" font-size="12.5" font-weight="700" fill="#b91c1c">风险：token 与延迟爆炸，且组合数容易失控</text>
+  <text x="472" y="290" font-size="12" fill="#64748b">调用量 ≈ 分支数 × 层数（乘性）</text>
+</svg>
