@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f9fb"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">平台端内容管理：一张内容表 + 三个基础词库</text>
+
+  <!-- 内容管理 -->
+  <rect x="40" y="70" width="920" height="140" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="70" y="104" font-size="17" font-weight="bold" fill="#1f6feb">内容管理（内容列表）</text>
+  <text x="70" y="136" font-size="13.5" fill="#1f2d3d" font-weight="bold">要点① 区分发布者：</text>
+  <text x="245" y="136" font-size="13.5" fill="#5b6b7b">普通用户发布 vs 自媒体发布（来源不同，审核与处置路径不同）</text>
+  <text x="70" y="166" font-size="13.5" fill="#1f2d3d" font-weight="bold">要点② 状态与操作联动：</text>
+  <text x="278" y="166" font-size="13.5" fill="#5b6b7b">待审核 / 已发布 / 已下架 / 已驳回 —— 状态决定可执行的操作集合</text>
+  <text x="70" y="196" font-size="13" fill="#5b6b7b">承接用户端疑问：普通用户的内容也要过这套状态机，文本靠敏感词自动过滤，重内容进人工队列</text>
+
+  <!-- 三个词库 -->
+  <rect x="40" y="250" width="293" height="220" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="186" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#d6791f">敏感词管理</text>
+  <text x="186" y="316" text-anchor="middle" font-size="13" fill="#1f2d3d">后台建词库，前台匹配过滤</text>
+  <text x="186" y="348" text-anchor="middle" font-size="13" fill="#1f2d3d" font-weight="bold">上线状态的词才生效</text>
+  <text x="186" y="392" text-anchor="middle" font-size="12.5" fill="#5b6b7b">作用于：用户端详情页</text>
+  <text x="186" y="416" text-anchor="middle" font-size="12.5" fill="#5b6b7b">敏感字过滤(显示为*)</text>
+
+  <rect x="353" y="250" width="293" height="220" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="499" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e9e5b">分类管理（频道）</text>
+  <text x="499" y="316" text-anchor="middle" font-size="13" fill="#1f2d3d">自媒体发布时可选的分类</text>
+  <text x="499" y="348" text-anchor="middle" font-size="13" fill="#1f2d3d" font-weight="bold">启用状态才能被使用</text>
+  <text x="499" y="392" text-anchor="middle" font-size="12.5" fill="#5b6b7b">作用于：发布页选项、</text>
+  <text x="499" y="416" text-anchor="middle" font-size="12.5" fill="#5b6b7b">列表频道导航</text>
+
+  <rect x="666" y="250" width="294" height="220" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="813" y="284" text-anchor="middle" font-size="16" font-weight="bold" fill="#7c5cd6">标签管理</text>
+  <text x="813" y="316" text-anchor="middle" font-size="13" fill="#1f2d3d">回答"内容标签从哪来"</text>
+  <text x="813" y="348" text-anchor="middle" font-size="13" fill="#1f2d3d" font-weight="bold">上下线 + 按业务分层级</text>
+  <text x="813" y="392" text-anchor="middle" font-size="12.5" fill="#5b6b7b">作用于：算法分发的</text>
+  <text x="813" y="416" text-anchor="middle" font-size="12.5" fill="#5b6b7b">内容画像贴标签</text>
+
+  <g stroke="#5b6b7b" stroke-width="2.5">
+    <line x1="186" y1="210" x2="186" y2="250" marker-end="url(#ar4)"/>
+    <line x1="499" y1="210" x2="499" y2="250" marker-end="url(#ar4)"/>
+    <line x1="813" y1="210" x2="813" y2="250" marker-end="url(#ar4)"/>
+  </g>
+
+  <text x="500" y="516" text-anchor="middle" font-size="14" fill="#5b6b7b">共同基因：一切配置都有「状态开关」—— 生效与不生效之间，隔着一个平台可以随时收回的权力</text>
+</svg>

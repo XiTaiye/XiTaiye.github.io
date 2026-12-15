@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>23｜平台端内容管理：一张内容表四个状态，三个词库一个开关 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="阶段二第五篇，平台端第二课。内容管理拆成一张内容表加三个基础词库：内容列表要区分普通用户发布还是自媒体发布，并让状态与操作联动（待审核、已发布、已下架、已驳回）；敏感词管理在后台建库、前台匹配过滤，只有上线状态的词生效；分类管理供给发布页选择与频道导航，启用才能被使用；标签管理回答了前面遗留的问题——算法分发的内容标签正是从这来的，注意上下线与类目层级。四个模块共享同一个设计基因：一切配置都有状态">
+<meta property="og:type" content="article">
+<meta property="og:title" content="23｜平台端内容管理：一张内容表四个状态，三个词库一个开关">
+<meta property="og:url" content="http://xitaiye.github.io.git/2026/12/15/23-%E5%B9%B3%E5%8F%B0%E7%AB%AF%E5%86%85%E5%AE%B9%E7%AE%A1%E7%90%86-%E7%8A%B6%E6%80%81%E5%BC%80%E5%85%B3%E4%B8%8E%E4%B8%89%E4%B8%AA%E8%AF%8D%E5%BA%93/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="阶段二第五篇，平台端第二课。内容管理拆成一张内容表加三个基础词库：内容列表要区分普通用户发布还是自媒体发布，并让状态与操作联动（待审核、已发布、已下架、已驳回）；敏感词管理在后台建库、前台匹配过滤，只有上线状态的词生效；分类管理供给发布页选择与频道导航，启用才能被使用；标签管理回答了前面遗留的问题——算法分发的内容标签正是从这来的，注意上下线与类目层级。四个模块共享同一个设计基因：一切配置都有状态">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/platform-content/structure.svg">
+<meta property="article:published_time" content="2026-12-15T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="内容产品">
+<meta property="article:tag" content="产品设计">
+<meta property="article:tag" content="平台运营">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/platform-content/structure.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2026/12/15/23-%E5%B9%B3%E5%8F%B0%E7%AB%AF%E5%86%85%E5%AE%B9%E7%AE%A1%E7%90%86-%E7%8A%B6%E6%80%81%E5%BC%80%E5%85%B3%E4%B8%8E%E4%B8%89%E4%B8%AA%E8%AF%8D%E5%BA%93/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '23｜平台端内容管理：一张内容表四个状态，三个词库一个开关',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-15 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">179</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">131</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">23｜平台端内容管理：一张内容表四个状态，三个词库一个开关</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-15T00:00:00.000Z" title="发表于 2026-12-15 08:00:00">2026-12-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-15T00:00:00.000Z" title="更新于 2026-12-15 08:00:00">2026-12-15</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="23｜平台端内容管理：一张内容表四个状态，三个词库一个开关"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>系列第二十三篇，平台端第二课：<strong>内容管理</strong>。<br>前两篇留了两个没有答案的问题悬在半空：自媒体发布内容时能选的<strong>分类</strong>从哪来？算法分发要用的内容<strong>标签</strong>从哪来？这一课全部回收——答案都在平台端的”词库”里。</p>
+</blockquote>
+<h2 id="一、内容管理：一张内容表"><a href="#一、内容管理：一张内容表" class="headerlink" title="一、内容管理：一张内容表"></a>一、内容管理：一张内容表</h2><p>前面各端已经满足了外部用户的内容生产（用户端发布、自媒体端管理），但平台还需要一个总入口来管所有内容。内容列表的设计要点就两条：</p>
+<p><img src="/img/platform-content/structure.svg" alt="平台端内容管理结构"></p>
+<p><strong>要点一：区分发布者</strong>。同一张列表里，内容要明确标出是<strong>普通用户发布</strong>还是<strong>自媒体发布</strong>——来源不同，管控路径不同：自媒体内容多走过认证准入，普通用户内容则主要依赖后置过滤。</p>
+<p><strong>要点二：状态与操作联动</strong>。内容表的核心是状态机，常见状态：<strong>待审核 → 已发布 &#x2F; 已驳回，已发布 ↔ 已下架</strong>。操作集合必须跟着状态走：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>可执行操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待审核</td>
+<td>通过 &#x2F; 驳回</td>
+</tr>
+<tr>
+<td>已发布</td>
+<td>下架、查看</td>
+</tr>
+<tr>
+<td>已驳回</td>
+<td>查看（引导重新提交）</td>
+</tr>
+<tr>
+<td>已下架</td>
+<td>重新上架、查看</td>
+</tr>
+</tbody></table>
+<p>反过来给普通用户内容的问题兜底（上一篇结尾的疑问：普通用户的内容要不要审核？）：要，但方式不同——<strong>文本走敏感词自动过滤，重的进人工审核队列</strong>，这正是下面两个模块的存在理由。</p>
+<h2 id="二、敏感词管理：后台建库，前台过滤"><a href="#二、敏感词管理：后台建库，前台过滤" class="headerlink" title="二、敏感词管理：后台建库，前台过滤"></a>二、敏感词管理：后台建库，前台过滤</h2><p>回答”文本内容怎么自动审核”：在平台端后台建立一个<strong>敏感词库</strong>，前台（用户端、自媒体端）发布与展示时做匹配过滤——命中显示为 <code>*</code> 或拦截提交。</p>
+<p>设计要点只有一条，但很关键：<strong>敏感词要设置上下线状态，只有上线状态的词才生效</strong>。</p>
+<p>为什么要做开关而不是增删？因为词库是活的：热点事件会临时需要屏蔽一批词，事件过去又要放开。上下线状态让运营”停用”一个词时不丢历史记录，随时可以恢复——<strong>配置类功能普遍适用这个模式</strong>。</p>
+<h2 id="三、分类管理：发布选项的源头"><a href="#三、分类管理：发布选项的源头" class="headerlink" title="三、分类管理：发布选项的源头"></a>三、分类管理：发布选项的源头</h2><p>自媒体发布内容时能选择的分类（也叫<strong>频道</strong>），全部来自平台端的分类管理。列表维护频道名称、排序等基础信息。</p>
+<p>设计要点：<strong>区分启用状态，只有启用的分类才能被使用</strong>——和敏感词同一个状态开关基因。禁用一个分类，发布页选项和前台频道导航同时消失，但历史内容仍保留归属，不会被误删。</p>
+<h2 id="四、标签管理：算法分发的原料库"><a href="#四、标签管理：算法分发的原料库" class="headerlink" title="四、标签管理：算法分发的原料库"></a>四、标签管理：算法分发的原料库</h2><p>用户端那篇讲算法分发时提过：要给内容贴标签，运营贴的标签从哪来？答案就是平台端的<strong>标签管理</strong>。</p>
+<p>设计要点两条：</p>
+<ol>
+<li><strong>区分上下线状态</strong>（同样的开关基因）；</li>
+<li><strong>如有必要，对标签进行分类，类目层级数量根据业务需要确定</strong>——小平台一层扁平标签够用，内容品类多了再拆两级三级，不要一上来就建深树。</li>
+</ol>
+<p>标签和分类常被混淆，边界其实清晰：<strong>分类是发布时的单选归属（频道导航用），标签是发布后可多贴的特征（算法匹配用）</strong>——一个管”放在哪个架子”，一个管”像什么东西”。</p>
+<h2 id="五、本篇小结"><a href="#五、本篇小结" class="headerlink" title="五、本篇小结"></a>五、本篇小结</h2><ol>
+<li>内容管理：一张表区分发布者（普通用户&#x2F;自媒体），状态与操作联动成机；</li>
+<li>敏感词管理：后台建库前台过滤，<strong>上线才生效</strong>；</li>
+<li>分类管理：发布选项与频道导航的源头，<strong>启用才可用</strong>；</li>
+<li>标签管理：算法分发的内容标签来源，上下线 + 按业务定层级；</li>
+<li>四个模块一个基因：<strong>一切配置都有状态开关</strong>——生效与否的权力留在平台手里，随时可收回，而历史数据不丢。</li>
+</ol>
+<p>至此三端六个模块的用户&#x2F;内容管理都齐了，平台端还剩最后一课<strong>运营管理</strong>（banner、活动位这些流量调配工具），之后就是全章的重头戏：基于大模型接入智能创作内容。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%86%85%E5%AE%B9%E4%BA%A7%E5%93%81/">内容产品</a><a class="post-meta__tags" href="/tags/%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1/">产品设计</a><a class="post-meta__tags" href="/tags/%E5%B9%B3%E5%8F%B0%E8%BF%90%E8%90%A5/">平台运营</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/15/22-%E5%B9%B3%E5%8F%B0%E7%AB%AF%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86-%E7%9C%9F%E7%94%A8%E6%88%B7%E7%AE%A1%E7%8A%B6%E6%80%81%E9%A9%AC%E7%94%B2%E7%AE%A1%E5%BD%92%E5%B1%9E/" title="22｜平台端用户管理：真用户管状态、入驻管准入、马甲管归属"><img class="cover" src="/img/platform-user/structure.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">22｜平台端用户管理：真用户管状态、入驻管准入、马甲管归属</div></div></a></div><div class="next-post pull-right"><a href="/2026/12/14/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E5%87%BA%E9%94%99-%E4%BB%8E%E8%AE%AD%E7%BB%83%E5%88%B0%E7%94%9F%E6%88%90%E7%9A%84%E4%BA%A7%E5%93%81%E8%A7%86%E8%A7%92/" title="01｜大模型为什么会出错：从训练到生成的产品视角"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">01｜大模型为什么会出错：从训练到生成的产品视角</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/12/15/22-%E5%B9%B3%E5%8F%B0%E7%AB%AF%E7%94%A8%E6%88%B7%E7%AE%A1%E7%90%86-%E7%9C%9F%E7%94%A8%E6%88%B7%E7%AE%A1%E7%8A%B6%E6%80%81%E9%A9%AC%E7%94%B2%E7%AE%A1%E5%BD%92%E5%B1%9E/" title="22｜平台端用户管理：真用户管状态、入驻管准入、马甲管归属"><img class="cover" src="/img/platform-user/structure.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="title">22｜平台端用户管理：真用户管状态、入驻管准入、马甲管归属</div></div></a></div><div><a href="/2026/12/15/20-%E7%94%A8%E6%88%B7%E7%AB%AF%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1-%E4%BA%94%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E4%B8%8E%E4%B8%89%E7%A7%8D%E5%88%86%E5%8F%91%E8%A7%84%E5%88%99/" title="20｜用户端产品设计：一条推导链拆出五大功能，三种分发规则落到推送细节"><img class="cover" src="/img/user-app/dispatch.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="title">20｜用户端产品设计：一条推导链拆出五大功能，三种分发规则落到推送细节</div></div></a></div><div><a href="/2026/12/15/21-%E8%87%AA%E5%AA%92%E4%BD%93%E7%AB%AF%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1-%E4%B8%89%E4%B8%AA%E8%BF%BD%E9%97%AE%E6%8E%A8%E5%87%BA%E7%BB%8F%E8%90%A5%E9%97%AD%E7%8E%AF/" title="21｜自媒体端产品设计：三个追问把编辑器逼成经营台，入驻-内容-粉丝三块闭环"><img class="cover" src="/img/author-app/derive.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="title">21｜自媒体端产品设计：三个追问把编辑器逼成经营台，入驻-内容-粉丝三块闭环</div></div></a></div><div><a href="/2026/12/15/19-%E5%86%85%E5%AE%B9%E4%BA%A7%E5%93%81%E6%A8%A1%E5%9E%8B-%E4%B8%89%E8%A7%92%E8%89%B2%E4%B8%89%E7%AB%AF%E4%B8%8E%E5%9B%9B%E6%AE%B5%E9%93%BE%E6%9D%A1/" title="19｜内容产品模型：三角色三端架构，与生产-审核-分发-消费四段链条"><img class="cover" src="/img/content-model/chain.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-15</div><div class="title">19｜内容产品模型：三角色三端架构，与生产-审核-分发-消费四段链条</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">179</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">131</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%86%85%E5%AE%B9%E7%AE%A1%E7%90%86%EF%BC%9A%E4%B8%80%E5%BC%A0%E5%86%85%E5%AE%B9%E8%A1%A8"><span class="toc-number">1.</span> <span class="toc-text">一、内容管理：一张内容表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%95%8F%E6%84%9F%E8%AF%8D%E7%AE%A1%E7%90%86%EF%BC%9A%E5%90%8E%E5%8F%B0%E5%BB%BA%E5%BA%93%EF%BC%8C%E5%89%8D%E5%8F%B0%E8%BF%87%E6%BB%A4"><span class="toc-number">2.</span> <span class="toc-text">二、敏感词管理：后台建库，前台过滤</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E5%88%86%E7%B1%BB%E7%AE%A1%E7%90%86%EF%BC%9A%E5%8F%91%E5%B8%83%E9%80%89%E9%A1%B9%E7%9A%84%E6%BA%90%E5%A4%B4"><span class="toc-number">3.</span> <span class="toc-text">三、分类管理：发布选项的源头</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%A0%87%E7%AD%BE%E7%AE%A1%E7%90%86%EF%BC%9A%E7%AE%97%E6%B3%95%E5%88%86%E5%8F%91%E7%9A%84%E5%8E%9F%E6%96%99%E5%BA%93"><span class="toc-number">4.</span> <span class="toc-text">四、标签管理：算法分发的原料库</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%9C%AC%E7%AF%87%E5%B0%8F%E7%BB%93"><span class="toc-number">5.</span> <span class="toc-text">五、本篇小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/15/04-%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%92%B0%E5%86%99-%E5%9B%9B%E6%9D%A1%E5%8E%9F%E5%88%99%E7%BB%B4%E5%BA%A6%E6%B1%A0%E4%B8%8E%E4%BB%8E%E9%9C%80%E6%B1%82%E5%88%B0Prompt%E4%BA%94%E6%AD%A5%E6%B3%95/" title="04｜提示词撰写：四条原则、维度池，以及从需求到 Prompt 的五步法"><img src="/img/prompt-basics/method.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="04｜提示词撰写：四条原则、维度池，以及从需求到 Prompt 的五步法"/></a><div class="content"><a class="title" href="/2026/12/15/04-%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%92%B0%E5%86%99-%E5%9B%9B%E6%9D%A1%E5%8E%9F%E5%88%99%E7%BB%B4%E5%BA%A6%E6%B1%A0%E4%B8%8E%E4%BB%8E%E9%9C%80%E6%B1%82%E5%88%B0Prompt%E4%BA%94%E6%AD%A5%E6%B3%95/" title="04｜提示词撰写：四条原则、维度池，以及从需求到 Prompt 的五步法">04｜提示词撰写：四条原则、维度池，以及从需求到 Prompt 的五步法</a><time datetime="2026-12-15T00:00:00.000Z" title="发表于 2026-12-15 08:00:00">2026-12-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/15/05-CoT%E6%80%9D%E7%BB%B4%E9%93%BE-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E8%AE%A9%E6%A8%A1%E5%9E%8B%E5%85%88%E6%83%B3/" title="05｜CoT 思维链：什么时候值得让模型先想，以及 few-shot 的隐藏代价"><img src="/img/cot/choice.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="05｜CoT 思维链：什么时候值得让模型先想，以及 few-shot 的隐藏代价"/></a><div class="content"><a class="title" href="/2026/12/15/05-CoT%E6%80%9D%E7%BB%B4%E9%93%BE-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97%E8%AE%A9%E6%A8%A1%E5%9E%8B%E5%85%88%E6%83%B3/" title="05｜CoT 思维链：什么时候值得让模型先想，以及 few-shot 的隐藏代价">05｜CoT 思维链：什么时候值得让模型先想，以及 few-shot 的隐藏代价</a><time datetime="2026-12-15T00:00:00.000Z" title="发表于 2026-12-15 08:00:00">2026-12-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/15/06-ToT%E6%80%9D%E7%BB%B4%E6%A0%91-%E5%A4%9A%E8%B7%AF%E6%8E%A2%E7%B4%A2%E7%9A%84%E9%80%82%E7%94%A8%E5%88%A4%E6%8D%AE%E4%B8%8E%E4%B8%89%E7%AC%94%E4%BB%A3%E4%BB%B7/" title="06｜ToT 思维树：什么时候值得让模型多路探索，以及它要付的三笔代价"><img src="/img/tot/flow.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="06｜ToT 思维树：什么时候值得让模型多路探索，以及它要付的三笔代价"/></a><div class="content"><a class="title" href="/2026/12/15/06-ToT%E6%80%9D%E7%BB%B4%E6%A0%91-%E5%A4%9A%E8%B7%AF%E6%8E%A2%E7%B4%A2%E7%9A%84%E9%80%82%E7%94%A8%E5%88%A4%E6%8D%AE%E4%B8%8E%E4%B8%89%E7%AC%94%E4%BB%A3%E4%BB%B7/" title="06｜ToT 思维树：什么时候值得让模型多路探索，以及它要付的三笔代价">06｜ToT 思维树：什么时候值得让模型多路探索，以及它要付的三笔代价</a><time datetime="2026-12-15T00:00:00.000Z" title="发表于 2026-12-15 08:00:00">2026-12-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/15/07-StepBack%E5%90%8E%E9%80%80%E4%B8%80%E6%AD%A5-%E5%85%88%E8%BF%98%E5%8E%9F%E9%97%AE%E9%A2%98%E6%9C%AC%E8%B4%A8%E5%86%8D%E8%A7%A3%E5%86%B3/" title="07｜Step-Back 后退一步：先还原问题本质，但别让抽象变得不可证伪"><img src="/img/step-back/flow.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="07｜Step-Back 后退一步：先还原问题本质，但别让抽象变得不可证伪"/></a><div class="content"><a class="title" href="/2026/12/15/07-StepBack%E5%90%8E%E9%80%80%E4%B8%80%E6%AD%A5-%E5%85%88%E8%BF%98%E5%8E%9F%E9%97%AE%E9%A2%98%E6%9C%AC%E8%B4%A8%E5%86%8D%E8%A7%A3%E5%86%B3/" title="07｜Step-Back 后退一步：先还原问题本质，但别让抽象变得不可证伪">07｜Step-Back 后退一步：先还原问题本质，但别让抽象变得不可证伪</a><time datetime="2026-12-15T00:00:00.000Z" title="发表于 2026-12-15 08:00:00">2026-12-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/15/08-%E5%86%B3%E7%AD%96%E4%B8%93%E5%AE%B6-%E6%8A%8A%E4%B8%89%E7%A7%8D%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%8A%80%E6%9C%AF%E4%B8%B2%E6%88%90%E5%8F%AF%E5%A4%8D%E7%9B%98%E7%9A%84%E5%86%B3%E7%AD%96%E9%93%BE/" title="08｜决策专家：把 Step-Back、CoT、ToT 串成一条可复盘的决策链"><img src="/img/decision-chain/chain.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="08｜决策专家：把 Step-Back、CoT、ToT 串成一条可复盘的决策链"/></a><div class="content"><a class="title" href="/2026/12/15/08-%E5%86%B3%E7%AD%96%E4%B8%93%E5%AE%B6-%E6%8A%8A%E4%B8%89%E7%A7%8D%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%8A%80%E6%9C%AF%E4%B8%B2%E6%88%90%E5%8F%AF%E5%A4%8D%E7%9B%98%E7%9A%84%E5%86%B3%E7%AD%96%E9%93%BE/" title="08｜决策专家：把 Step-Back、CoT、ToT 串成一条可复盘的决策链">08｜决策专家：把 Step-Back、CoT、ToT 串成一条可复盘的决策链</a><time datetime="2026-12-15T00:00:00.000Z" title="发表于 2026-12-15 08:00:00">2026-12-15</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
