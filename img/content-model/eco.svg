@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e5b"/>
+    </marker>
+    <marker id="arO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d6791f"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#f7f9fb"/>
+  <text x="480" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">内容产品生态：内容驱动的双循环</text>
+
+  <!-- 平台 -->
+  <rect x="330" y="210" width="300" height="120" rx="14" fill="#1f6feb" opacity="0.95"/>
+  <text x="480" y="258" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff">内容平台</text>
+  <text x="480" y="288" text-anchor="middle" font-size="14" fill="#dbe7ff">视频 · 电商 · 资讯 · 图文 · 社交 · 音频 · 垂直领域</text>
+
+  <!-- 生产者 -->
+  <rect x="60" y="90" width="220" height="110" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="170" y="126" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">内容生产者</text>
+  <text x="170" y="152" text-anchor="middle" font-size="13" fill="#5b6b7b">PGC / UGC · 自媒体</text>
+  <text x="170" y="174" text-anchor="middle" font-size="13" fill="#5b6b7b">普通用户 / 重度用户</text>
+
+  <!-- 消费者 -->
+  <rect x="680" y="90" width="220" height="110" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="790" y="126" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">用户（消费者）</text>
+  <text x="790" y="152" text-anchor="middle" font-size="13" fill="#5b6b7b">内容消费需求</text>
+  <text x="790" y="174" text-anchor="middle" font-size="13" fill="#5b6b7b">流量与注意力的来源</text>
+
+  <!-- 广告主 -->
+  <rect x="680" y="400" width="220" height="100" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="790" y="434" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">广告主 / 金主</text>
+  <text x="790" y="460" text-anchor="middle" font-size="13" fill="#5b6b7b">品牌推广 · 电商导流</text>
+  <text x="790" y="480" text-anchor="middle" font-size="13" fill="#5b6b7b">知识付费 / 知识变现</text>
+
+  <!-- 流量反哺 -->
+  <rect x="60" y="400" width="220" height="100" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="170" y="440" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">流量反哺</text>
+  <text x="170" y="468" text-anchor="middle" font-size="13" fill="#5b6b7b">现金流养创作者</text>
+  <text x="170" y="488" text-anchor="middle" font-size="13" fill="#5b6b7b">吸引更多内容与用户</text>
+
+  <!-- arrows -->
+  <line x1="280" y1="145" x2="330" y2="230" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="266" y="205" font-size="14" fill="#1f6feb" font-weight="bold">内容供应</text>
+  <line x1="630" y1="230" x2="680" y2="145" stroke="#2e9e5b" stroke-width="2.5" marker-end="url(#arG)"/>
+  <text x="662" y="205" font-size="14" fill="#2e9e5b" font-weight="bold">内容提供</text>
+  <line x1="790" y1="200" x2="790" y2="400" stroke="#2e9e5b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arG)"/>
+  <text x="802" y="300" font-size="14" fill="#5b6b7b">注意力 / 消费数据</text>
+  <line x1="680" y1="450" x2="630" y2="330" stroke="#d6791f" stroke-width="2.5" marker-end="url(#arO)"/>
+  <text x="592" y="392" font-size="14" fill="#d6791f" font-weight="bold">现金流 · 营销服务</text>
+  <line x1="330" y1="330" x2="280" y2="420" stroke="#7c5cd6" stroke-width="2.5" marker-end="url(#ar)" stroke-dasharray="6 4"/>
+  <text x="196" y="360" font-size="14" fill="#7c5cd6" font-weight="bold">分成 / 激励 / 资源支持</text>
+  <line x1="170" y1="400" x2="170" y2="200" stroke="#7c5cd6" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+  <text x="70" y="300" font-size="14" fill="#5b6b7b">更多生产</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="1000" height="620" fill="#f7f9fb"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">内容产品设计模型：四段链条</text>
+
+  <!-- 四段框 -->
+  <g>
+    <rect x="40" y="80" width="200" height="90" rx="12" fill="#1f6feb"/>
+    <text x="140" y="118" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">① 内容生产</text>
+    <text x="140" y="146" text-anchor="middle" font-size="13" fill="#dbe7ff">谁来生产？</text>
+    <rect x="270" y="80" width="200" height="90" rx="12" fill="#d6791f"/>
+    <text x="370" y="118" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">② 内容审核</text>
+    <text x="370" y="146" text-anchor="middle" font-size="13" fill="#fdeedd">合规吗？</text>
+    <rect x="500" y="80" width="200" height="90" rx="12" fill="#2e9e5b"/>
+    <text x="600" y="118" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">③ 内容分发</text>
+    <text x="600" y="146" text-anchor="middle" font-size="13" fill="#e0f5e9">怎么被看到？</text>
+    <rect x="730" y="80" width="200" height="90" rx="12" fill="#7c5cd6"/>
+    <text x="830" y="118" text-anchor="middle" font-size="19" font-weight="bold" fill="#fff">④ 内容消费</text>
+    <text x="830" y="146" text-anchor="middle" font-size="13" fill="#ece6fb">怎么变现？</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2.5">
+    <line x1="240" y1="125" x2="270" y2="125"/>
+    <line x1="470" y1="125" x2="500" y2="125"/>
+    <line x1="700" y1="125" x2="730" y2="125"/>
+  </g>
+
+  <!-- 生产细节 -->
+  <rect x="40" y="200" width="200" height="120" rx="10" fill="#e8f1ff" stroke="#1f6feb"/>
+  <text x="140" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">PGC 专业生产</text>
+  <text x="140" y="256" text-anchor="middle" font-size="12.5" fill="#5b6b7b">质优 · 量少</text>
+  <text x="140" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">UGC 用户生产</text>
+  <text x="140" y="312" text-anchor="middle" font-size="12.5" fill="#5b6b7b">量大 · 质杂</text>
+
+  <!-- 审核细节 -->
+  <rect x="270" y="200" width="200" height="120" rx="10" fill="#fdf1e3" stroke="#d6791f"/>
+  <text x="370" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">文本：自动审核</text>
+  <text x="370" y="256" text-anchor="middle" font-size="12.5" fill="#5b6b7b">敏感词库 + 扫描替换(*)</text>
+  <text x="370" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">图/音/视频：第三方</text>
+  <text x="370" y="312" text-anchor="middle" font-size="12.5" fill="#5b6b7b">识别服务，付费接入</text>
+
+  <!-- 分发细节 -->
+  <rect x="500" y="200" width="200" height="120" rx="10" fill="#e9f9ef" stroke="#2e9e5b"/>
+  <text x="600" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">编辑 · 订阅</text>
+  <text x="600" y="250" text-anchor="middle" font-size="12.5" fill="#5b6b7b">给什么看什么 / 选什么看什么</text>
+  <text x="600" y="282" text-anchor="middle" font-size="14" font-weight="bold" fill="#1f2d3d">社交 · 算法</text>
+  <text x="600" y="304" text-anchor="middle" font-size="12.5" fill="#5b6b7b">关系链裂变 / 画像精准投放</text>
+
+  <!-- 消费细节 -->
+  <rect x="730" y="200" width="200" height="120" rx="10" fill="#f0ecfb" stroke="#7c5cd6"/>
+  <text x="830" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">免费模式</text>
+  <text x="830" y="256" text-anchor="middle" font-size="12.5" fill="#5b6b7b">聚流量，导向付费</text>
+  <text x="830" y="290" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f2d3d">付费模式</text>
+  <text x="830" y="312" text-anchor="middle" font-size="12.5" fill="#5b6b7b">即时·专业·个性·唯一</text>
+
+  <!-- 三端 -->
+  <text x="500" y="382" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2d3d">承载四段链条的三端架构</text>
+  <rect x="100" y="410" width="240" height="110" rx="12" fill="#ffffff" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="220" y="444" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">用户端</text>
+  <text x="220" y="470" text-anchor="middle" font-size="13" fill="#5b6b7b">角色：内容消费者</text>
+  <text x="220" y="494" text-anchor="middle" font-size="13" fill="#5b6b7b">作用：内容展示（消费）</text>
+  <rect x="380" y="410" width="240" height="110" rx="12" fill="#ffffff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="500" y="444" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">自媒体端</text>
+  <text x="500" y="470" text-anchor="middle" font-size="13" fill="#5b6b7b">角色：内容生产者</text>
+  <text x="500" y="494" text-anchor="middle" font-size="13" fill="#5b6b7b">作用：内容发布与管理（生产）</text>
+  <rect x="660" y="410" width="240" height="110" rx="12" fill="#ffffff" stroke="#d6791f" stroke-width="2"/>
+  <text x="780" y="444" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f2d3d">平台端</text>
+  <text x="780" y="470" text-anchor="middle" font-size="13" fill="#5b6b7b">角色：平台管理方</text>
+  <text x="780" y="494" text-anchor="middle" font-size="13" fill="#5b6b7b">作用：管用户与内容（审核·分发）</text>
+
+  <text x="500" y="580" text-anchor="middle" font-size="14" fill="#5b6b7b">核心：内容驱使所有角色运转 —— 链条自上而下，任何一段断掉，生态就转不动</text>
+</svg>
