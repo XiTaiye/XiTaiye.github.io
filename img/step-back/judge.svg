@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">先用四个信号判断该不该退，再从六个维度里挑</text>
+
+  <rect x="36" y="56" width="410" height="150" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="82" font-size="14" font-weight="700" fill="#166534">命中这些信号 → 用 Step-Back</text>
+  <g font-size="12.5" fill="#4b5569">
+    <text x="56" y="108">· 问题被解决方案绑架（"老板让做 X 功能"）</text>
+    <text x="56" y="130">· 问题太小太具体，容易在细节里打转</text>
+    <text x="56" y="152">· 回答容易停留表面、脱离方向</text>
+    <text x="56" y="174">· 问题带隐含错误假设（需要先质疑前提）</text>
+    <text x="56" y="196">· 背后还藏着更大的决策（做/不做/延期）</text>
+  </g>
+
+  <rect x="454" y="56" width="410" height="150" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="82" font-size="14" font-weight="700" fill="#b91c1c">这些情况别用</text>
+  <g font-size="12.5" fill="#7f1d1d">
+    <text x="474" y="108">· 明确执行类任务：写 SQL、按模板生成、</text>
+    <text x="492" y="126">格式转换 —— 退一步只会把答案注水</text>
+    <text x="474" y="150">· 目标与口径已澄清完毕，只差执行</text>
+    <text x="474" y="172">· 时间敏感的小问题（一句话能定的）</text>
+    <text x="474" y="194">· 你其实要的是数据，不是重述问题</text>
+  </g>
+
+  <rect x="36" y="222" width="828" height="128" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="248" font-size="14" font-weight="700" fill="#334155">六个维度（按目标挑，不要六个全上）</text>
+  <g font-size="12.5">
+    <rect x="56" y="262" width="252" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="70" y="284" fill="#1e40af"><tspan font-weight="700">抽象</tspan>　提炼本质，跳出细节</text>
+    <rect x="316" y="262" width="252" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="330" y="284" fill="#1e40af"><tspan font-weight="700">概念化</tspan>　找关键要素与逻辑线</text>
+    <rect x="576" y="262" width="272" height="34" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="590" y="284" fill="#1e40af"><tspan font-weight="700">原理层分析</tspan>　要底层规律与通用机制</text>
+    <rect x="56" y="304" width="252" height="34" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="70" y="326" fill="#92500c"><tspan font-weight="700">框架/类比</tspan>　套优先级、漏斗等框架</text>
+    <rect x="316" y="304" width="252" height="34" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="330" y="326" fill="#92500c"><tspan font-weight="700">重构问题</tspan>　怀疑问法，换个前提重问</text>
+    <rect x="576" y="304" width="272" height="34" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="590" y="326" fill="#166534"><tspan font-weight="700">再落地</tspan>　把洞察转成可执行方案</text>
+  </g>
+</svg>
