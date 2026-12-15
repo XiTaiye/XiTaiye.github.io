@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">从需求到 Prompt：框架不是模板，是维度池</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="58" width="164" height="76" rx="10" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="54" y="82" font-size="13.5" font-weight="700" fill="#1e40af">① 梳理场景问题</text>
+    <text x="54" y="103" fill="#4b5569">明确具体场景</text>
+    <text x="54" y="121" fill="#94a3b8">定角色 / 任务 / 业务目标</text>
+
+    <rect x="212" y="58" width="164" height="76" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="230" y="82" font-size="13.5" font-weight="700" fill="#166534">② Know-how 拆解</text>
+    <text x="230" y="103" fill="#4b5569">角色能力 / 关键价值 /</text>
+    <text x="230" y="121" fill="#4b5569">工作流程</text>
+
+    <rect x="388" y="58" width="164" height="76" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="406" y="82" font-size="13.5" font-weight="700" fill="#92500c">③ 选维度</text>
+    <text x="406" y="103" fill="#6b7280">只挑本任务需要的，</text>
+    <text x="406" y="121" fill="#6b7280">不套满</text>
+
+    <rect x="564" y="58" width="164" height="76" rx="10" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="582" y="82" font-size="13.5" font-weight="700" fill="#92500c">④ 结构与格式</text>
+    <text x="582" y="103" fill="#6b7280">分隔符、分级标题、</text>
+    <text x="582" y="121" fill="#6b7280">输出字段定义</text>
+
+    <rect x="740" y="58" width="124" height="76" rx="10" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+    <text x="758" y="82" font-size="13.5" font-weight="700" fill="#9d2350">⑤ 跑与调</text>
+    <text x="758" y="103" fill="#6b7280">优先改角色 /</text>
+    <text x="758" y="121" fill="#6b7280">格式 / 限制项</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M200 96 L212 96" marker-end="url(#a)"/>
+    <path d="M376 96 L388 96" marker-end="url(#a)"/>
+    <path d="M552 96 L564 96" marker-end="url(#a)"/>
+    <path d="M728 96 L740 96" marker-end="url(#a)"/>
+  </g>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="36" y="156" width="828" height="150" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="182" font-size="14" font-weight="700" fill="#334155">第 ③ 步的原料：一组常见维度（各框架只是给它们起了不同的名字并排成不同顺序）</text>
+  <g font-size="11.5" fill="#334155">
+    <rect x="56" y="196" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="117" y="215" text-anchor="middle">角色 / 能力</text>
+    <rect x="186" y="196" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="247" y="215" text-anchor="middle">背景 / 上下文</text>
+    <rect x="316" y="196" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="377" y="215" text-anchor="middle">输入 / 资料</text>
+    <rect x="446" y="196" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="507" y="215" text-anchor="middle">任务 / 指令</text>
+    <rect x="576" y="196" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="637" y="215" text-anchor="middle">目标 / 意图</text>
+    <rect x="706" y="196" width="142" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="777" y="215" text-anchor="middle">期望结果 / 输出</text>
+    <rect x="56" y="234" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="117" y="253" text-anchor="middle">步骤 / 工作流</text>
+    <rect x="186" y="234" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="247" y="253" text-anchor="middle">场景</text>
+    <rect x="316" y="234" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="377" y="253" text-anchor="middle">示例</text>
+    <rect x="446" y="234" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="507" y="253" text-anchor="middle">限制 / 要求</text>
+    <rect x="576" y="234" width="122" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="637" y="253" text-anchor="middle">风格 / 个性</text>
+    <rect x="706" y="234" width="142" height="30" rx="6" fill="#ffffff" stroke="#94a3b8"/><text x="777" y="253" text-anchor="middle">多版本 / 实验</text>
+  </g>
+  <text x="56" y="288" font-size="12.5" font-weight="700" fill="#b91c1c">APE / RISE / TRACE / ROSES / BROKE / CARE / ICIO … 十几个缩写，拆到底都是上面这些格子的不同排列。</text>
+
+  <rect x="36" y="318" width="828" height="64" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="344" font-size="13.5" font-weight="700" fill="#166534">使用原则三条：按需求选择维度　·　运用但不死套框架　·　按任务自由组合结构</text>
+  <text x="56" y="368" font-size="12.5" fill="#4b5569">框架满足不了你的任务时，不是任务错了 —— 回到第 ① 步重新梳理场景，而不是硬找一个框架往里填。</text>
+</svg>

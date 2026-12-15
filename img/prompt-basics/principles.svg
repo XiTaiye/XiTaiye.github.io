@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="380" fill="#ffffff"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">四条撰写原则：差别不在礼貌程度，在信息量</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="56" width="270" height="70" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="54" y="80" font-size="13.5" font-weight="700" fill="#166534">① 直接</text>
+    <text x="54" y="100" fill="#4b5569">"根据我提供的产品背景，生成 B 端</text>
+    <text x="54" y="118" fill="#4b5569">数据看板核心功能列表，用表格输出"</text>
+
+    <rect x="322" y="56" width="270" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="340" y="80" font-size="13.5" font-weight="700" fill="#b91c1c">反例</text>
+    <text x="340" y="100" fill="#7f1d1d">"我最近做个项目，涉及数据、用户行</text>
+    <text x="340" y="118" fill="#7f1d1d">为分析，你看这方向怎么弄？"</text>
+
+    <rect x="608" y="56" width="256" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="626" y="80" font-size="13" font-weight="700" fill="#334155">缺什么</text>
+    <text x="626" y="100" fill="#475569">任务对象、输出格式、</text>
+    <text x="626" y="118" fill="#475569">范围边界全部缺失</text>
+
+    <rect x="36" y="138" width="270" height="70" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="54" y="162" font-size="13.5" font-weight="700" fill="#166534">② 明确具体</text>
+    <text x="54" y="182" fill="#4b5569">按【用户痛点 → 场景 → 功能 →</text>
+    <text x="54" y="200" fill="#4b5569">价值】四步输出需求拆解</text>
+
+    <rect x="322" y="138" width="270" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="340" y="162" font-size="13.5" font-weight="700" fill="#b91c1c">反例</text>
+    <text x="340" y="182" fill="#7f1d1d">"帮我分析一下这个需求吧。"</text>
+    <text x="340" y="200" fill="#7f1d1d">→ 拆解颗粒度由模型决定</text>
+
+    <rect x="608" y="138" width="256" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="626" y="162" font-size="13" font-weight="700" fill="#334155">本质</text>
+    <text x="626" y="182" fill="#475569">不给结构，模型就用最</text>
+    <text x="626" y="200" fill="#475569">省事的通用结构答你</text>
+
+    <rect x="36" y="220" width="270" height="70" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="54" y="244" font-size="13.5" font-weight="700" fill="#166534">③ 说明重要程度</text>
+    <text x="54" y="264" fill="#4b5569">"这是给公司高层看的方案，逻辑严</text>
+    <text x="54" y="282" fill="#4b5569">谨、突出降本增效"</text>
+
+    <rect x="322" y="220" width="270" height="70" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="340" y="244" font-size="13.5" font-weight="700" fill="#b91c1c">反例</text>
+    <text x="340" y="264" fill="#7f1d1d">"随便帮我写写这个方案。"</text>
+
+    <rect x="608" y="220" width="256" height="70" rx="10" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="626" y="244" font-size="13" font-weight="700" fill="#334155">作用</text>
+    <text x="626" y="264" fill="#475569">等于给了权重与受众，</text>
+    <text x="626" y="282" fill="#475569">模型据此分配严谨度</text>
+
+    <rect x="36" y="302" width="270" height="62" rx="10" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="54" y="326" font-size="13.5" font-weight="700" fill="#166534">④ 先思考后输出</text>
+    <text x="54" y="348" fill="#4b5569">先复述需求 → 梳理关键信息 → 定结构 → 再生成</text>
+
+    <rect x="322" y="302" width="270" height="62" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <text x="340" y="326" font-size="13.5" font-weight="700" fill="#b91c1c">反例</text>
+    <text x="340" y="348" fill="#7f1d1d">"给我一个提示词。"</text>
+
+    <rect x="608" y="302" width="256" height="62" rx="10" fill="#fdf3e0" stroke="#d7921f"/>
+    <text x="626" y="326" font-size="13" font-weight="700" fill="#92500c">注意</text>
+    <text x="626" y="348" fill="#6b7280">它是方法，不是万能咒语</text>
+  </g>
+</svg>
