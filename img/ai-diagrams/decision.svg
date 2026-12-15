@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="360" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">判定节点一旦是"模型判断"，就必须多三条出口</text>
+
+  <rect x="36" y="56" width="400" height="130" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="56" y="82" font-size="14" font-weight="700" fill="#334155">传统判定（人写规则）</text>
+  <rect x="180" y="94" width="120" height="40" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="240" y="119" font-size="12.5" fill="#334155" text-anchor="middle">条件成立？</text>
+  <rect x="66" y="146" width="150" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="141" y="166" font-size="12" fill="#166534" text-anchor="middle">是 → 走 A</text>
+  <rect x="264" y="146" width="150" height="30" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="339" y="166" font-size="12" fill="#b91c1c" text-anchor="middle">否 → 走 B</text>
+  <g stroke="#94a3b8" stroke-width="2" fill="none"><path d="M200 134 L141 146" /><path d="M280 134 L339 146"/></g>
+  <text x="56" y="180" font-size="12" fill="#64748b">规则是确定的，两支就闭合了</text>
+
+  <rect x="454" y="56" width="410" height="130" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="474" y="82" font-size="14" font-weight="700" fill="#1e40af">AI 判定（模型输出）</text>
+  <rect x="586" y="94" width="146" height="40" rx="6" fill="#ffffff" stroke="#3b6fd4"/>
+  <text x="659" y="119" font-size="12.5" fill="#1e40af" text-anchor="middle">模型判定结果？</text>
+  <rect x="474" y="146" width="120" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="534" y="166" font-size="11.5" fill="#166534" text-anchor="middle">高置信 → 通过</text>
+  <rect x="602" y="146" width="120" height="30" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="662" y="166" font-size="11.5" fill="#b91c1c" text-anchor="middle">低置信 → 兜底</text>
+  <rect x="730" y="146" width="120" height="30" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="790" y="166" font-size="11.5" fill="#92500c" text-anchor="middle">无依据 → 拒答</text>
+  <g stroke="#94a3b8" stroke-width="2" fill="none"><path d="M620 134 L534 146"/><path d="M659 134 L662 146"/><path d="M700 134 L790 146"/></g>
+  <text x="474" y="180" font-size="12" fill="#1e40af">必须留"不确定"这条出口，否则流程不闭合</text>
+
+  <rect x="36" y="200" width="828" height="120" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="56" y="228" font-size="14" font-weight="700" fill="#9d2350">AI 流程图要补的三条出口</text>
+  <text x="56" y="254" font-size="12.5" fill="#6b7280">① <tspan font-weight="700" fill="#9d2350">置信度不足分支</tspan>　低于阈值走哪条：追问补信息、转人工，还是只给候选原文</text>
+  <text x="56" y="276" font-size="12.5" fill="#6b7280">② <tspan font-weight="700" fill="#9d2350">拒答 / 兜底路径</tspan>　检索不到或判不出来时给什么 —— 注意不是"让模型自己编一个"</text>
+  <text x="56" y="298" font-size="12.5" fill="#6b7280">③ <tspan font-weight="700" fill="#9d2350">人工确认节点</tspan>　凡改变真实世界的动作（提交、退款、删除），卡在执行前，且由系统校验权限</text>
+  <text x="56" y="316" font-size="12.5" font-weight="700" fill="#b91c1c">只画"对/错"两支的 AI 流程图，等于假设模型永远正确。</text>
+</svg>

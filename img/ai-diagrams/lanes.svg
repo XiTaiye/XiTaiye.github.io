@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">泳道图要加两条常没人认领的泳道，结构图要接进 AI 设计</text>
+
+  <rect x="36" y="54" width="828" height="150" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="78" font-size="14" font-weight="700" fill="#334155">跨职能流程：传统泳道 vs AI 项目实际需要的泳道</text>
+  <g font-size="12">
+    <rect x="56" y="90" width="180" height="30" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="146" y="110" text-anchor="middle" fill="#1e40af">申请人 / 使用者</text>
+    <rect x="244" y="90" width="180" height="30" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="334" y="110" text-anchor="middle" fill="#1e40af">业务审批角色</text>
+    <rect x="432" y="90" width="180" height="30" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="522" y="110" text-anchor="middle" fill="#1e40af">业务系统 / 接口</text>
+    <rect x="620" y="90" width="226" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="733" y="110" text-anchor="middle" fill="#166534">AI 服务（模型 + 知识库）</text>
+
+    <rect x="56" y="128" width="378" height="30" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="245" y="148" text-anchor="middle" fill="#92500c">＋ 数据 / 知识运营：谁维护资料、多久更新、旧版谁下线</text>
+    <rect x="442" y="128" width="404" height="30" rx="6" fill="#fbe8ef" stroke="#c2417c"/><text x="644" y="148" text-anchor="middle" fill="#9d2350">＋ 评测与监控：谁看指标、掉了谁处理、反馈工单谁接</text>
+  </g>
+  <text x="56" y="180" font-size="12.5" font-weight="700" fill="#b91c1c">AI 功能上线后失效，多数死在这两条泳道是空的 —— 不是模型不行，是没人对资料质量与效果负责。</text>
+  <text x="56" y="196" font-size="12" fill="#64748b">画泳道图时把责任人和时限一并写进节点，否则它只是一张好看的图。</text>
+
+  <rect x="36" y="218" width="270" height="150" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="244" font-size="14" font-weight="700" fill="#1e40af">功能结构图</text>
+  <text x="56" y="268" font-size="12.5" fill="#4b5569">功能模块拆分归类，</text>
+  <text x="56" y="287" font-size="12.5" fill="#4b5569">相当于产品骨架</text>
+  <text x="56" y="316" font-size="12.5" font-weight="700" fill="#1e40af">AI 用法：每个节点标注</text>
+  <text x="56" y="335" font-size="12.5" fill="#1e40af">依赖 模型 / 知识库 / 工具 / 规则</text>
+  <text x="56" y="356" font-size="11.5" fill="#6b7280">＝ 需求池"AI 适配度"列的图形化</text>
+
+  <rect x="315" y="218" width="270" height="150" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="335" y="244" font-size="14" font-weight="700" fill="#166534">信息结构图</text>
+  <text x="335" y="268" font-size="12.5" fill="#4b5569">梳理信息字段并归类，</text>
+  <text x="335" y="287" font-size="12.5" fill="#4b5569">传统用途是给研发建表</text>
+  <text x="335" y="316" font-size="12.5" font-weight="700" fill="#166534">AI 用法：同时是 RAG 分段</text>
+  <text x="335" y="335" font-size="12.5" fill="#166534">与元数据设计的输入</text>
+  <text x="335" y="356" font-size="11.5" fill="#4b5569">章节号、生效日期、密级标签、父级标题链</text>
+
+  <rect x="594" y="218" width="270" height="150" rx="12" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+  <text x="614" y="244" font-size="14" font-weight="700" fill="#92500c">产品结构图</text>
+  <text x="614" y="268" font-size="12.5" fill="#6b7280">功能 + 信息的综合，</text>
+  <text x="614" y="287" font-size="12.5" fill="#6b7280">是原型绘制的结构雏形</text>
+  <text x="614" y="316" font-size="12.5" font-weight="700" fill="#92500c">AI 用法：标出哪些节点</text>
+  <text x="614" y="335" font-size="12.5" fill="#92500c">允许 AI 生成、哪些必须人工</text>
+  <text x="614" y="356" font-size="11.5" fill="#6b7280">写操作节点一律要求显式确认</text>
+
+  <text x="36" y="398" font-size="13" fill="#374151">一句判断：画得好看的边际价值在降（AI 已能从需求描述生成图），但<tspan font-weight="700" fill="#b91c1c">图作为"可评审的结构契约"的价值在升</tspan>——</text>
+  <text x="36" y="416" font-size="13" fill="#374151">你要让 AI 生成流程定义或代码，图就是它必须满足的约束与验收对象；没有规范，产物只能靠人肉看图对不对。</text>
+</svg>
