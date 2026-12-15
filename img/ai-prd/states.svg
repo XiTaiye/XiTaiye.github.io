@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="400" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">控件说明的两条主线，加上 AI 必须补的两个状态</text>
+
+  <rect x="36" y="54" width="410" height="150" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="56" y="80" font-size="14" font-weight="700" fill="#334155">通用说明方向</text>
+  <text x="56" y="108" font-size="12.5" font-weight="700" fill="#334155">交互动作</text>
+  <text x="72" y="128" font-size="12.5" fill="#475569">行为（点击 / 滑动）· 条件（有无数据、</text>
+  <text x="72" y="146" font-size="12.5" fill="#475569">是否有权限）· 反馈（跳转、弹提示）</text>
+  <text x="56" y="174" font-size="12.5" font-weight="700" fill="#334155">字段信息</text>
+  <text x="72" y="194" font-size="12.5" fill="#475569">显示（默认文案）· 规则（长度、格式、量级）</text>
+
+  <rect x="454" y="54" width="410" height="150" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="474" y="80" font-size="14" font-weight="700" fill="#9d2350">AI 功能要补的两个状态</text>
+  <text x="474" y="108" font-size="12.5" font-weight="700" fill="#9d2350">生成中</text>
+  <text x="474" y="127" font-size="12.5" fill="#6b7280">流式输出、可中断、可取消、超时如何收尾</text>
+  <text x="474" y="154" font-size="12.5" font-weight="700" fill="#9d2350">不确定</text>
+  <text x="474" y="173" font-size="12.5" fill="#6b7280">低置信提示、引用可点击溯源、结果反馈入口</text>
+  <text x="474" y="194" font-size="12" font-weight="700" fill="#b91c1c">传统交互没有"结果本身可能是错的"这一维</text>
+
+  <rect x="36" y="218" width="828" height="80" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="244" font-size="14" font-weight="700" fill="#b91c1c">一条可当场使用的评审判据：数异常分支</text>
+  <text x="56" y="268" font-size="12.5" fill="#7f1d1d">课件套路是"先静后动、先正常后异常"。但 AI 功能的主体工作量在异常态 —— 正常回答往往只有一种，</text>
+  <text x="56" y="288" font-size="12.5" fill="#7f1d1d">而拒答、低置信、超时、检索为空、引用校验失败、越权过滤各有分支。<tspan font-weight="700">异常分支数少于正常分支数的 PRD，基本没写透。</tspan></text>
+
+  <rect x="36" y="312" width="828" height="74" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="338" font-size="14" font-weight="700" fill="#166534">撰写顺序：课件说"不要边画原型边写说明"，AI 功能还要再往前一步</text>
+  <text x="56" y="362" font-size="12.5" fill="#4b5569">先跑通 demo（确认可行性与效果水位）→ 再定方案与说明。否则写下来的是想象中的模型行为，</text>
+  <text x="56" y="380" font-size="12.5" fill="#4b5569">而模型实际能力边界一旦和文档不符，返工成本比改一张原型高一个量级。</text>
+</svg>
