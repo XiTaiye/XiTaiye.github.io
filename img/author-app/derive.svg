@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f9fb"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">自媒体端设计思路：需求不止于"发布+管理"</text>
+
+  <!-- 直觉方案 -->
+  <rect x="60" y="70" width="400" height="120" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="260" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#d6791f">直觉：给发布 + 管理就够了？</text>
+  <text x="260" y="132" text-anchor="middle" font-size="13.5" fill="#1f2d3d">自媒体是专业内容提供者</text>
+  <text x="260" y="156" text-anchor="middle" font-size="13.5" fill="#1f2d3d">需要编辑发布渠道 + 管理自己的内容</text>
+
+  <!-- 追问 -->
+  <rect x="540" y="70" width="400" height="120" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="740" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f6feb">三个追问（与用户的互动回路）</text>
+  <text x="740" y="130" text-anchor="middle" font-size="13" fill="#1f2d3d">多少人关注了我？→ 粉丝</text>
+  <text x="740" y="152" text-anchor="middle" font-size="13" fill="#1f2d3d">用户说了什么？→ 评论</text>
+  <text x="740" y="174" text-anchor="middle" font-size="13" fill="#1f2d3d">内容受欢迎吗？→ 数据</text>
+
+  <line x1="460" y1="130" x2="540" y2="130" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#ar3)"/>
+  <line x1="500" y1="190" x2="500" y2="230" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#ar3)"/>
+
+  <!-- 三大功能 -->
+  <g text-anchor="middle">
+    <rect x="80" y="234" width="260" height="120" rx="12" fill="#ffffff" stroke="#2e9e5b" stroke-width="2.5"/>
+    <text x="210" y="270" font-size="18" font-weight="bold" fill="#1f2d3d">入驻登录</text>
+    <text x="210" y="300" font-size="13" fill="#5b6b7b">注册账号 → 实名认证</text>
+    <text x="210" y="324" font-size="13" fill="#5b6b7b">身份门槛高于普通用户</text>
+    <rect x="370" y="234" width="260" height="120" rx="12" fill="#ffffff" stroke="#1f6feb" stroke-width="2.5"/>
+    <text x="500" y="270" font-size="18" font-weight="bold" fill="#1f2d3d">内容管理</text>
+    <text x="500" y="300" font-size="13" fill="#5b6b7b">内容列表 · 内容数据</text>
+    <text x="500" y="324" font-size="13" fill="#5b6b7b">评论管理（过滤/筛选/回复）</text>
+    <rect x="660" y="234" width="260" height="120" rx="12" fill="#ffffff" stroke="#7c5cd6" stroke-width="2.5"/>
+    <text x="790" y="270" font-size="18" font-weight="bold" fill="#1f2d3d">粉丝管理</text>
+    <text x="790" y="300" font-size="13" fill="#5b6b7b">粉丝概况 · 粉丝列表</text>
+    <text x="790" y="324" font-size="13" fill="#5b6b7b">粉丝画像（性别/年龄/终端/偏好）</text>
+  </g>
+
+  <!-- 底部闭环 -->
+  <rect x="80" y="400" width="840" height="120" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="500" y="436" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e9e5b">三块功能拼出创作者的"经营闭环"</text>
+  <text x="500" y="468" text-anchor="middle" font-size="13.5" fill="#1f2d3d">粉丝画像 → 判断取材方向 → 发布内容 → 互动数据回流 → 调整下一次创作</text>
+  <text x="500" y="498" text-anchor="middle" font-size="13" fill="#5b6b7b">没有数据与粉丝视角，自媒体端只是编辑器；有了它们，才谈得上运营</text>
+</svg>

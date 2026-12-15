@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="620" fill="#f7f9fb"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">用户端设计思路：从需求到五大核心功能</text>
+
+  <!-- 需求 -->
+  <rect x="60" y="70" width="880" height="96" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="100" y="102" font-size="16" font-weight="bold" fill="#1f6feb">① 版本需求（图文类内容产品）</text>
+  <text x="120" y="130" font-size="13.5" fill="#1f2d3d">生产：PGC + UGC　　审核：自动 + 人工　　分发：算法 + 订阅　　消费：先免费</text>
+  <text x="120" y="154" font-size="12.5" fill="#5b6b7b">每一段的设计选择，都会向下传导为用户端的具体功能点</text>
+
+  <line x1="500" y1="166" x2="500" y2="196" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 角色 -->
+  <rect x="60" y="200" width="880" height="80" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="100" y="232" font-size="16" font-weight="bold" fill="#d6791f">② 提炼角色</text>
+  <rect x="240" y="216" width="140" height="48" rx="8" fill="#fff" stroke="#d6791f"/>
+  <text x="310" y="246" text-anchor="middle" font-size="14" fill="#1f2d3d">普通用户</text>
+  <rect x="420" y="216" width="140" height="48" rx="8" fill="#fff" stroke="#d6791f"/>
+  <text x="490" y="246" text-anchor="middle" font-size="14" fill="#1f2d3d">自媒体</text>
+  <rect x="600" y="216" width="140" height="48" rx="8" fill="#fff" stroke="#d6791f"/>
+  <text x="670" y="246" text-anchor="middle" font-size="14" fill="#1f2d3d">平台</text>
+
+  <line x1="500" y1="280" x2="500" y2="310" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 场景 -->
+  <rect x="60" y="314" width="880" height="110" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="100" y="346" font-size="16" font-weight="bold" fill="#2e9e5b">③ 用户场景（普通用户视角）</text>
+  <text x="120" y="376" font-size="13.5" fill="#1f2d3d">获取身份 —— 需要注册登录才能使用产品</text>
+  <text x="120" y="400" font-size="13.5" fill="#1f2d3d">发布内容 —— 用户也是内容贡献者，有表达诉求　｜　浏览&amp;互动 —— 找内容、看内容、表达喜好</text>
+  <text x="560" y="400" font-size="13.5" fill="#1f2d3d">个人中心 —— 记录与信息资产的集成</text>
+
+  <line x1="500" y1="424" x2="500" y2="454" stroke="#5b6b7b" stroke-width="2.5" marker-end="url(#ar)"/>
+
+  <!-- 五大功能 -->
+  <rect x="60" y="458" width="880" height="120" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="100" y="490" font-size="16" font-weight="bold" fill="#7c5cd6">④ 用户端五大核心功能</text>
+  <g font-size="14" fill="#1f2d3d" text-anchor="middle">
+    <rect x="100" y="508" width="140" height="46" rx="10" fill="#fff" stroke="#7c5cd6"/>
+    <text x="170" y="536">注册登录</text>
+    <rect x="264" y="508" width="140" height="46" rx="10" fill="#fff" stroke="#7c5cd6"/>
+    <text x="334" y="536">内容发布</text>
+    <rect x="428" y="508" width="140" height="46" rx="10" fill="#fff" stroke="#7c5cd6"/>
+    <text x="498" y="536">内容列表</text>
+    <rect x="592" y="508" width="140" height="46" rx="10" fill="#fff" stroke="#7c5cd6"/>
+    <text x="662" y="536">内容详情</text>
+    <rect x="756" y="508" width="140" height="46" rx="10" fill="#fff" stroke="#7c5cd6"/>
+    <text x="826" y="536">个人中心</text>
+  </g>
+</svg>

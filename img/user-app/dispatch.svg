@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#f7f9fb"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">内容分发的三种用户端落地规则</text>
+
+  <!-- 算法分发 -->
+  <rect x="40" y="70" width="920" height="150" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="70" y="102" font-size="17" font-weight="bold" fill="#1f6feb">算法分发 —— 标签匹配，千人千面</text>
+  <g font-size="13.5" text-anchor="middle" fill="#1f2d3d">
+    <rect x="70" y="122" width="180" height="44" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="160" y="142">设置行为权重</text>
+    <text x="160" y="159" font-size="12" fill="#5b6b7b">采集用户行为数据</text>
+    <rect x="295" y="122" width="180" height="44" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="385" y="142">贴标签</text>
+    <text x="385" y="159" font-size="12" fill="#5b6b7b">用户画像 × 内容画像</text>
+    <rect x="520" y="122" width="180" height="44" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="610" y="142">标签匹配推荐</text>
+    <text x="610" y="159" font-size="12" fill="#5b6b7b">匹配 TOP5 标签内容</text>
+    <rect x="745" y="122" width="180" height="44" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="835" y="142">排序规则</text>
+    <text x="835" y="159" font-size="12" fill="#5b6b7b">已推不重推 / 分页刷新</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2">
+    <line x1="250" y1="144" x2="295" y2="144" marker-end="url(#ar2)"/>
+    <line x1="475" y1="144" x2="520" y2="144" marker-end="url(#ar2)"/>
+    <line x1="700" y1="144" x2="745" y2="144" marker-end="url(#ar2)"/>
+  </g>
+  <text x="70" y="198" font-size="13" fill="#5b6b7b">三要素：用户画像（基本/社会/行为/消费属性，静态标签 + 动态标签） · 内容标签从哪来 → 运营与算法共建</text>
+
+  <!-- 热度排序 -->
+  <rect x="40" y="245" width="920" height="190" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="70" y="277" font-size="17" font-weight="bold" fill="#2e9e5b">热度排序 —— 筛出优质内容，避免推荐池固化</text>
+  <text x="70" y="305" font-size="13.5" fill="#1f2d3d">评分示例：S = 分享A×2 + 点赞B×1 + 评论C×2 + 收藏D×1</text>
+  <text x="70" y="333" font-size="13.5" fill="#1f2d3d">圈池规则：24h 内新内容全部入围（按时间排） + 24~72h 内 S≥30 的内容（按分值排）</text>
+  <text x="70" y="361" font-size="13.5" fill="#1f2d3d">推送规则：每页 8 条 = 两池各 4 条，不足由其他内容填满；下拉刷新按分值从高到低</text>
+  <text x="70" y="396" font-size="13" fill="#5b6b7b">核心逻辑：梳理维度 → 权重设置 → 标准计算 → 排序（注意避免固化）</text>
+
+  <!-- 订阅分发 -->
+  <rect x="40" y="460" width="920" height="140" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="70" y="492" font-size="17" font-weight="bold" fill="#7c5cd6">订阅分发 —— 关注即分发，私域闭环</text>
+  <g font-size="13.5" text-anchor="middle" fill="#1f2d3d">
+    <rect x="80" y="512" width="200" height="44" rx="8" fill="#fff" stroke="#7c5cd6"/>
+    <text x="180" y="532">连接</text>
+    <text x="180" y="549" font-size="12" fill="#5b6b7b">个人主页 + 关注功能</text>
+    <rect x="330" y="512" width="240" height="44" rx="8" fill="#fff" stroke="#7c5cd6"/>
+    <text x="450" y="532">推荐内容</text>
+    <text x="450" y="549" font-size="12" fill="#5b6b7b">被关注者发布 / 点赞 / 收藏</text>
+    <rect x="620" y="512" width="200" height="44" rx="8" fill="#fff" stroke="#7c5cd6"/>
+    <text x="720" y="532">排序</text>
+    <text x="720" y="549" font-size="12" fill="#5b6b7b">通常按行为时间</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2">
+    <line x1="280" y1="534" x2="330" y2="534" marker-end="url(#ar2)"/>
+    <line x1="570" y1="534" x2="620" y2="534" marker-end="url(#ar2)"/>
+  </g>
+  <text x="70" y="586" font-size="13" fill="#5b6b7b">关键功能设计：订阅/关注按钮 —— 用户与自媒体之间的连接点</text>
+</svg>
