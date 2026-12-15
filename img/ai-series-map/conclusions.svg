@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="430" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">十句话带走：每条都能当场用</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="54" width="410" height="30" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="50" y="74" fill="#1e40af"><tspan font-weight="700">1</tspan>　生成合理 ≠ 事实正确，重要输出必须验证</text>
+    <rect x="36" y="90" width="410" height="30" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="50" y="110" fill="#1e40af"><tspan font-weight="700">2</tspan>　结果质量是乘法：模型×输入×上下文×配置×验证</text>
+    <rect x="36" y="126" width="410" height="30" rx="6" fill="#eef4ff" stroke="#3b6fd4"/><text x="50" y="146" fill="#1e40af"><tspan font-weight="700">3</tspan>　先判任务缺什么能力，再选工具，别为技术而技术</text>
+    <rect x="36" y="162" width="410" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="50" y="182" fill="#166534"><tspan font-weight="700">4</tspan>　框架是维度池的排列组合，按需求选维度不死套</text>
+    <rect x="36" y="198" width="410" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="50" y="218" fill="#166534"><tspan font-weight="700">5</tspan>　判断题用 CoT，选择题才用 ToT，问题问错了用 Step-Back</text>
+    <rect x="36" y="234" width="410" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="50" y="254" fill="#166534"><tspan font-weight="700">6</tspan>　提示词当代码管：版本化、金标回归、换模型全量重跑</text>
+    <rect x="36" y="270" width="410" height="30" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="50" y="290" fill="#92500c"><tspan font-weight="700">7</tspan>　Agent 的优势都带代价：先数异常分支，再谈自主规划</text>
+    <rect x="36" y="306" width="410" height="30" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="50" y="326" fill="#92500c"><tspan font-weight="700">8</tspan>　需求分三形式，"提方案"最危险，必须先还原成问题</text>
+    <rect x="36" y="342" width="410" height="30" rx="6" fill="#fbe8ef" stroke="#c2417c"/><text x="50" y="362" fill="#9d2350"><tspan font-weight="700">9</tspan>　AI 判定节点必须画出"不确定"出口；回滚要回三件套</text>
+    <rect x="36" y="378" width="410" height="30" rx="6" fill="#fbe8ef" stroke="#c2417c"/><text x="50" y="398" fill="#9d2350"><tspan font-weight="700">10</tspan>　协作改变任务分配，不改变责任归属；AI 没有决策权</text>
+  </g>
+
+  <rect x="454" y="54" width="410" height="150" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="474" y="80" font-size="14" font-weight="700" fill="#334155">这套笔记沉淀出的三份资产</text>
+  <text x="474" y="108" font-size="12.5" fill="#475569"><tspan font-weight="700">① AI 功能 PRD</tspan>　七问拆解、指标阈值、降级策略、上线节奏</text>
+  <text x="474" y="132" font-size="12.5" fill="#475569"><tspan font-weight="700">② 金标样例 30 条</tspan>　六类配平 + 七类失败归因 + 指标换算</text>
+  <text x="474" y="156" font-size="12.5" fill="#475569"><tspan font-weight="700">③ 提示词模板库</tspan>　模块 / 技术 / 场景三层 + 九字段规范</text>
+  <text x="474" y="184" font-size="12.5" font-weight="700" fill="#b91c1c">三份共同的缺口：实测数据为 0，全是目标值</text>
+
+  <rect x="454" y="216" width="410" height="192" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="474" y="242" font-size="14" font-weight="700" fill="#b91c1c">这套课程没教的四块（需要自己补）</text>
+  <text x="474" y="270" font-size="12.5" fill="#7f1d1d"><tspan font-weight="700">① 效果评测与幻觉治理</tspan>　只有原则，没有方法</text>
+  <text x="474" y="292" font-size="12.5" fill="#7f1d1d"><tspan font-weight="700">② 模型与 API 集成</tspan>　成本、延迟、上下文管理</text>
+  <text x="474" y="314" font-size="12.5" fill="#7f1d1d"><tspan font-weight="700">③ 私有化与国产化约束</tspan>　选型时的硬边界</text>
+  <text x="474" y="336" font-size="12.5" fill="#7f1d1d"><tspan font-weight="700">④ 数据飞轮与持续迭代</tspan>　上线后怎么变好</text>
+  <text x="474" y="368" font-size="12.5" fill="#7f1d1d">另：低代码编排平台本身正在被 Agent 规划</text>
+  <text x="474" y="388" font-size="12.5" font-weight="700" fill="#b91c1c">与 AI Coding 挤压，学判据而非学界面</text>
+</svg>
