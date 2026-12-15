@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="390" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">提示词为什么必须被维护：四条认识 + 六条局限 + 三项成本</text>
+
+  <rect x="36" y="56" width="410" height="130" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="56" y="82" font-size="14" font-weight="700" fill="#9d2350">四条基本认识</text>
+  <g font-size="12.5" fill="#6b7280">
+    <text x="56" y="106">· 好提示词 ≠ 好答案</text>
+    <text x="56" y="126">· 好提示词不决定大模型本身的好坏</text>
+    <text x="56" y="146">· 提示词不具备通用性（跨模型效果不同）</text>
+    <text x="56" y="166">· 提示词无法长期保持不变</text>
+  </g>
+
+  <rect x="454" y="56" width="410" height="130" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="474" y="82" font-size="14" font-weight="700" fill="#1e40af">提示词自身的六条局限</text>
+  <g font-size="12.5" fill="#4b5569">
+    <text x="474" y="104">① 受模型能力上限约束　② 不同模型执行同一提示词有差异</text>
+    <text x="474" y="124">③ 对信息维度的齐全性与准确性高度敏感</text>
+    <text x="474" y="144">④ 提示词越长，稳定性越差</text>
+    <text x="474" y="164">⑤ 执行本质仍是概率行为　⑥ 有三项成本</text>
+    <text x="474" y="182" font-weight="700" fill="#b91c1c">　→ 时间 / token / 维护</text>
+  </g>
+
+  <rect x="36" y="200" width="828" height="94" rx="12" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+  <text x="56" y="226" font-size="14" font-weight="700" fill="#92500c">四个会让旧提示词失效的触发条件（所以不可能"一次写完"）</text>
+  <g font-size="12.5" fill="#6b7280">
+    <text x="56" y="252">· 模型升级：原本靠某模型特性奏效的写法，升级后反而干扰输出</text>
+    <text x="56" y="272">· 需求变化：口径、字段、受众变了，旧约束不再对应对错标准</text>
+  </g>
+  <g font-size="12.5" fill="#6b7280">
+    <text x="470" y="252">· 输出波动：同输入结果漂移，需要重新校准约束强度</text>
+    <text x="470" y="272">· 上下文变长 / 任务变重：适配性下降，中段信息更易被漏用</text>
+  </g>
+
+  <rect x="36" y="308" width="828" height="70" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="334" font-size="13.5" font-weight="700" fill="#b91c1c">最容易被忽略的一条：第 ④ 与第 ⑥ 是相互放大的</text>
+  <text x="56" y="356" font-size="12.5" fill="#7f1d1d">为了稳定性不断加约束 → 提示词变长 → 稳定性反而下降、成本同步上升。解法不是继续加句子，是拆成模块并设长度上限。</text>
+  <text x="56" y="374" font-size="12.5" fill="#7f1d1d">　　第 ⑤ 条决定了另一件事：任何"这次跑对了"都不算证据，成批样例回归才算。</text>
+</svg>
