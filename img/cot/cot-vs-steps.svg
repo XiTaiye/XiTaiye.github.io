@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="300" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">CoT 引导"怎么想"，steps 规定"做什么"</text>
+
+  <rect x="36" y="58" width="410" height="180" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+  <text x="56" y="86" font-size="15" font-weight="700" fill="#1e40af">CoT　思维链</text>
+  <text x="56" y="112" font-size="12.5" fill="#4b5569">关注<b>推理过程本身</b>：要求模型显式展示</text>
+  <text x="56" y="132" font-size="12.5" fill="#4b5569">依据、中间判断，再给结论。</text>
+  <text x="56" y="160" font-size="12.5" font-weight="700" fill="#1e40af">输出：可审计的推理链 + 结论</text>
+  <text x="56" y="184" font-size="12.5" fill="#4b5569">用途：判断、归因、需要解释"凭什么"</text>
+  <text x="56" y="208" font-size="12" fill="#6b7280">典型措辞："不要直接给结论，逐步说明每一步依据"</text>
+
+  <rect x="454" y="58" width="410" height="180" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="474" y="86" font-size="15" font-weight="700" fill="#166534">workflow / steps　流程步骤</text>
+  <text x="474" y="112" font-size="12.5" fill="#4b5569">关注<b>动作顺序</b>：路径已定，模型在节点里</text>
+  <text x="474" y="132" font-size="12.5" fill="#4b5569">照做即可，不需要展示心路历程。</text>
+  <text x="474" y="160" font-size="12.5" font-weight="700" fill="#166534">输出：结构化结果，供程序消费</text>
+  <text x="474" y="184" font-size="12.5" fill="#4b5569">用途：抽取、分类、转换、固定格式落库</text>
+  <text x="474" y="208" font-size="12" fill="#4b5569">典型措辞："按 1/2/3 执行，只输出 JSON，不附加说明"</text>
+
+  <rect x="36" y="248" width="828" height="40" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="56" y="274" font-size="13" font-weight="700" fill="#b91c1c">混用的后果：既要"展示思考"又要"只输出 JSON" —— 中间推理挤进结构化字段，解析失败率上升，还白付一遍 token。</text>
+</svg>
