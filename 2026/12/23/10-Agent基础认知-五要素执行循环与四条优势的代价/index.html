@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Agent 的意义是从回答问题走到完成任务：感知、推理、决策、行动的闭环，配合工具与知识库补出模型自身没有的能力。本文梳理模型 API 的六条边界、五要素构成与执行循环，指出最容易被忽略的记忆与环境两项，并把 Agent 相对固定流程的四条优势逐条翻译成代价与评审问句，最后给出 Function Call 四要素、MCP 的适用判据与平台选型的现实约束。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单">
+<meta property="og:url" content="http://xitaiye.github.io.git/2026/12/23/10-Agent%E5%9F%BA%E7%A1%80%E8%AE%A4%E7%9F%A5-%E4%BA%94%E8%A6%81%E7%B4%A0%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%9B%E6%9D%A1%E4%BC%98%E5%8A%BF%E7%9A%84%E4%BB%A3%E4%BB%B7/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="Agent 的意义是从回答问题走到完成任务：感知、推理、决策、行动的闭环，配合工具与知识库补出模型自身没有的能力。本文梳理模型 API 的六条边界、五要素构成与执行循环，指出最容易被忽略的记忆与环境两项，并把 Agent 相对固定流程的四条优势逐条翻译成代价与评审问句，最后给出 Function Call 四要素、MCP 的适用判据与平台选型的现实约束。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/agent-basics/parts.svg">
+<meta property="article:published_time" content="2026-12-23T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="RAG">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="Function Call">
+<meta property="article:tag" content="MCP">
+<meta property="article:tag" content="AI应用架构">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/agent-basics/parts.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2026/12/23/10-Agent%E5%9F%BA%E7%A1%80%E8%AE%A4%E7%9F%A5-%E4%BA%94%E8%A6%81%E7%B4%A0%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%9B%E6%9D%A1%E4%BC%98%E5%8A%BF%E7%9A%84%E4%BB%A3%E4%BB%B7/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-12-23 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">137</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-23T00:00:00.000Z" title="发表于 2026-12-23 08:00:00">2026-12-23</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-23T00:00:00.000Z" title="更新于 2026-12-23 08:00:00">2026-12-23</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>系列第十篇，进入智能体部分。这一篇只讲与平台无关的那一半——<strong>组成、循环、能力边界、选型判据</strong>。<br>具体某个平台的界面怎么拖节点，半衰期太短，本文不涉及；而且 2026 年下半年起，国内多家智能体平台已经陆续收缩或停服，把知识押在界面上不划算。</p>
+</blockquote>
+<h2 id="一、为什么光有模型-API-不够"><a href="#一、为什么光有模型-API-不够" class="headerlink" title="一、为什么光有模型 API 不够"></a>一、为什么光有模型 API 不够</h2><p>大模型 API 的能力边界很清晰：<strong>文本 → 文本</strong>，并且</p>
+<ul>
+<li>无长期记忆</li>
+<li>无法访问外部系统</li>
+<li>无法执行动作（查询、写入、计算）</li>
+<li>业务逻辑必须写死在后端</li>
+<li>无法自行拆解复杂任务</li>
+</ul>
+<p>而真实业务要的恰好是这五样：多数据源整合、条件判断与决策、执行动作（建工单、调服务）、多步骤任务、长期状态管理。</p>
+<p>Agent 出现的意义就是补这段差距：**从”回答问题”进化为”完成任务”**，具备感知 → 推理 → 决策 → 行动的闭环，能动态调整执行路径，并通过调用工具突破自身边界。</p>
+<p>一句话概括它的核心能力：理解任务目标 → 拆解与规划 → 整合知识库与工具结果 → 自动选择工具 → 输出可执行结果。</p>
+<h2 id="二、五要素，其中两个最被低估"><a href="#二、五要素，其中两个最被低估" class="headerlink" title="二、五要素，其中两个最被低估"></a>二、五要素，其中两个最被低估</h2><p><img src="/img/agent-basics/parts.svg" alt="五要素与执行循环"></p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>作用</th>
+<th>工程真相</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>大脑 LLM</td>
+<td>理解、推理、规划、决定下一步</td>
+<td><strong>只做决定，不做执行</strong></td>
+</tr>
+<tr>
+<td>工具 Tools</td>
+<td>与外部系统交互，查询 &#x2F; 写入 &#x2F; 计算</td>
+<td>真实动作发生在这里，风险也在这里</td>
+</tr>
+<tr>
+<td>记忆 Memory</td>
+<td>保留过往信息支撑后续决策</td>
+<td><strong>被低估</strong>：短期只是上下文，长期要靠产品机制；更难的是失效策略——什么时候该忘</td>
+</tr>
+<tr>
+<td>知识库 Knowledge</td>
+<td>决策的信息依据（常以 RAG 接入）</td>
+<td>质量决定上限，不是接了就准</td>
+</tr>
+<tr>
+<td>环境 Environment</td>
+<td>任务发生的场景与条件</td>
+<td><strong>同样被低估</strong>：租户、身份、权限、数据可见范围——这些不在模型里，全在你的系统里</td>
+</tr>
+</tbody></table>
+<p>多数讨论把注意力放在”大脑”和”工具”上，但企业落地时真正卡住的往往是<strong>环境</strong>：同一个 Agent，换个登录态、换个密级，能看的数据、能调的接口就该完全不同。这件事无法靠 prompt 实现。</p>
+<h2 id="三、执行循环，以及三件必须自己补的事"><a href="#三、执行循环，以及三件必须自己补的事" class="headerlink" title="三、执行循环，以及三件必须自己补的事"></a>三、执行循环，以及三件必须自己补的事</h2><p>循环本身不复杂：感知 → 推理 → 选择行动 → 执行 → 再感知反馈 → 总结判断是否完成，未完成则进入下一轮。</p>
+<p>但很多材料讲到这儿就停了。要上生产，<strong>必须自己补三件事</strong>：</p>
+<ol>
+<li><strong>停止条件</strong>——最大轮次、达成判据、超时。没有它，Agent 的典型失败模式不是报错，而是”永远在努力”：不断调用工具、不断修正，token 和延迟一路累加，最后给你一个半成品的自信答案。</li>
+<li><strong>状态可见</strong>——当前第几轮、正在等什么、已经做了什么。用户看不见过程，就会把”慢”理解成”坏”。</li>
+<li><strong>人工确认节点</strong>——凡改变真实世界的动作（提交、删除、退款、写入），必须卡在执行前。这是产品设计的底线，不是可选项。</li>
+</ol>
+<h2 id="四、把四条优势翻译成风险清单"><a href="#四、把四条优势翻译成风险清单" class="headerlink" title="四、把四条优势翻译成风险清单"></a>四、把四条优势翻译成风险清单</h2><p>Agent 与固定规则流程的对比，通常被写成一边倒的优点表：动态决策、具备推理、自动适应、易于扩展。<strong>这四条都成立，但每条都有对偶的代价</strong>——评审时真正该说的是右边那栏。</p>
+<p><img src="/img/agent-basics/tradeoff.svg" alt="优势与代价对照"></p>
+<table>
+<thead>
+<tr>
+<th>优势</th>
+<th>代价</th>
+<th>评审必问</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>动态决策，按实时情况调整路径</td>
+<td>路径不可预测，测试集无法穷举，同输入不同输出</td>
+<td>这条流程能否预先画全？能就别上 Agent</td>
+</tr>
+<tr>
+<td>具备推理，可分析推导</td>
+<td>推理链是生成的文本，可自信地错</td>
+<td>结论里哪些数字来自模型之外？</td>
+</tr>
+<tr>
+<td>环境变化时自动适应，变更成本低</td>
+<td>变更不走评审与发版，等于把生产环境控制权交给 prompt</td>
+<td>改动能不能版本化、能不能回滚？</td>
+</tr>
+<tr>
+<td>加新工具即可扩展</td>
+<td>工具越多，越权与误操作面越大，选择正确率还会下降</td>
+<td>每个工具是否有权限边界与写操作确认？</td>
+</tr>
+</tbody></table>
+<p>结论和第 03 课的阶梯一致：<strong>阶梯越高，复杂度、成本与风险同步上升</strong>；能用固定工作流覆盖的，不必 Agent 化。</p>
+<h2 id="五、工具调用的四要素与流程"><a href="#五、工具调用的四要素与流程" class="headerlink" title="五、工具调用的四要素与流程"></a>五、工具调用的四要素与流程</h2><p>一次 Function Call 的定义由四部分组成：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>工具标识</td>
+<td>稳定、可读</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>说明用途与何时使用</td>
+<td><strong>这是给模型看的接口文档，不是代码注释</strong>——模型选不选得对，主要靠这句话写得好不好</td>
+</tr>
+<tr>
+<td><code>parameters</code></td>
+<td>入参（JSON Schema）</td>
+<td>类型、枚举、必填、范围越明确越好</td>
+</tr>
+<tr>
+<td><code>response</code></td>
+<td>返回的结构化结果</td>
+<td>返回可读的错误信息，否则模型只能瞎猜下一步</td>
+</tr>
+</tbody></table>
+<p>执行流程四步：<strong>判断是否需要工具 → 模型生成参数 → 执行工具 → 返回结果并继续推理</strong>。</p>
+<p>其中最关键的一步不在模型侧：<strong>校验身份、权限与参数格式必须发生在执行之前，且由系统完成，不能依赖模型自觉</strong>。同理，”工具已执行”的凭证是接口返回的 ID 与状态，不是模型说的那句”已为您创建”。</p>
+<h2 id="六、MCP-什么时候值得"><a href="#六、MCP-什么时候值得" class="headerlink" title="六、MCP 什么时候值得"></a>六、MCP 什么时候值得</h2><p>MCP 的价值有四条：标准化工具接入方式、降低模型差异带来的适配成本、简化权限与接口管理、把复杂系统包装成可调用能力。</p>
+<p>但要按场景判断，别为协议而协议：</p>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>多个模型 &#x2F; 多个应用要复用同一批工具，或需要私有化部署、统一权限治理</td>
+<td><strong>值得</strong>——省下的正是重复适配与权限散落的成本</td>
+</tr>
+<tr>
+<td>单一应用、单一模型、两三个内部接口</td>
+<td>直接 Function Call 就够，加一层协议只是多一个故障点</td>
+</tr>
+<tr>
+<td>工具需要跨组织共享、有版本与审计要求</td>
+<td>值得，且要把工具清单与权限一并版本化</td>
+</tr>
+</tbody></table>
+<h2 id="七、RAG-在-Agent-里的位置"><a href="#七、RAG-在-Agent-里的位置" class="headerlink" title="七、RAG 在 Agent 里的位置"></a>七、RAG 在 Agent 里的位置</h2><p>RAG 的基础链路六步：<strong>文档切分 → 向量化 → 入库 → 检索 → 注入 Prompt → 生成回答</strong>。</p>
+<p>它在 Agent 中扮演的角色不是”每次都先检索一遍”，而是四种用法：</p>
+<ol>
+<li><strong>作为一个知识工具</strong>——由模型判断何时调用，这才是 Agent 语境下的正确接法</li>
+<li>降低幻觉（有依据可引）</li>
+<li>增强决策与执行（判断规则来自制度而非模型记忆）</li>
+<li>支撑复杂任务执行（多步骤中按需取知识）</li>
+</ol>
+<p>第 1 点很关键：<strong>把 RAG 设成无条件前置步骤，会让简单问题也付检索成本，还会把不相关片段塞进上下文反而带偏答案</strong>。触发时机本身就是一个产品决策。</p>
+<h2 id="八、平台选型的现实约束"><a href="#八、平台选型的现实约束" class="headerlink" title="八、平台选型的现实约束"></a>八、平台选型的现实约束</h2><p>智能体平台这一层在 2026 年发生了明显收缩：多家产品的企业版停止新售并公布分阶段下线时间表，模型下架还带来一种特殊故障——<strong>绑定的模型静默下线，线上服务直接不响应，没有业务层告警</strong>。</p>
+<p>由此得出三条判据，比”哪个平台功能多”重要得多：</p>
+<ol>
+<li><strong>能不能私有化</strong>——数据不出内网是硬约束时，多数 SaaS 平台直接出局。</li>
+<li><strong>有没有退出预案</strong>——流程定义、知识库、提示词能否导出成可读、可迁移的形态。只能在画布里存在的东西，等于押注厂商不倒。</li>
+<li><strong>能不能审计与回放</strong>——trace、版本、灰度、权限边界。企业级交付少一条都过不了验收。</li>
+</ol>
+<p>顺带一个判断：<strong>低代码编排正在被”Agent 自主规划 + AI Coding”挤压</strong>。早先手工拖出的节点，本质是在为模型的不足买单；模型能自己拆任务之后，很多编排会退化成代码或提示词。但<strong>编排思想不会过时</strong>——什么时候该固定路径、什么时候留人工节点、异常往哪走，这套判断换个载体照样成立。</p>
+<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><ul>
+<li>Agent &#x3D; 大脑 + 工具 + 记忆 + 知识库 + 环境；<strong>记忆与环境是最常被漏掉的两项</strong>。</li>
+<li>循环必须自带停止条件、状态可见与人工确认节点，否则失败模式是”永远在努力”。</li>
+<li>动态决策、自动适应、易扩展这三条优势，各自对应不可测、不可回滚、越权面扩大——<strong>评审时只谈左边那栏等于没评审</strong>。</li>
+<li>Function Call 的 <code>description</code> 是给模型看的接口文档；MCP 只在多模型复用与私有化治理场景下才划算；RAG 应该作为<strong>工具</strong>被按需调用，而不是无条件前置。</li>
+</ul>
+<p>下一篇讲知识库问答助手的工程细节：分片策略、召回参数与阈值怎么定。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/RAG/">RAG</a><a class="post-meta__tags" href="/tags/Agent/">Agent</a><a class="post-meta__tags" href="/tags/Function-Call/">Function Call</a><a class="post-meta__tags" href="/tags/MCP/">MCP</a><a class="post-meta__tags" href="/tags/AI%E5%BA%94%E7%94%A8%E6%9E%B6%E6%9E%84/">AI应用架构</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2026/12/24/11-%E9%9C%80%E6%B1%82%E6%94%B6%E9%9B%86%E4%B8%8E%E7%AE%A1%E7%90%86-%E4%B8%89%E7%A7%8D%E5%BD%A2%E5%BC%8F%E4%B8%89%E9%97%AE%E9%AA%A8%E6%9E%B6%E4%B8%8EAI%E9%9C%80%E6%B1%82%E6%B1%A0%E4%BA%94%E5%88%97/" title="11｜需求收集与管理：三种形式、三问骨架，和给 AI 需求加的五列"><img class="cover" src="/img/requirement-pool/forms.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">11｜需求收集与管理：三种形式、三问骨架，和给 AI 需求加的五列</div></div></a></div><div class="next-post pull-right"><a href="/2026/12/22/09-%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%9A%84%E7%BB%B4%E6%8A%A4-%E5%9B%9B%E6%9D%A1%E5%B1%80%E9%99%90%E4%BA%94%E6%AD%A5%E8%B0%83%E8%AF%95%E4%B8%8E%E4%B8%89%E5%B1%82%E6%A8%A1%E6%9D%BF%E5%BA%93/" title="09｜提示词的维护：四条局限、五步调试，以及把模板当代码管的九字段结构"><img class="cover" src="/img/prompt-ops/library.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">09｜提示词的维护：四条局限、五步调试，以及把模板当代码管的九字段结构</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/12/14/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E6%80%8E%E4%B9%88%E9%80%89%E5%9E%8B-%E4%B8%89%E5%B1%82%E7%BB%93%E6%9E%84%E8%83%BD%E5%8A%9B%E9%98%B6%E6%A2%AF%E4%B8%8E%E4%BA%94%E4%B8%AA%E5%86%B3%E7%AD%96%E9%97%AE%E9%A2%98/" title="03｜大模型应用怎么选型：三层结构、能力阶梯与五个决策问题"><img class="cover" src="/img/llm-ladder/arch.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="title">03｜大模型应用怎么选型：三层结构、能力阶梯与五个决策问题</div></div></a></div><div><a href="/2026/12/11/AI%E5%8A%A9%E6%89%8B%E4%B8%A4%E5%A5%97%E6%8A%80%E6%9C%AF%E8%B7%AF%E7%BA%BF-Dify%E6%89%98%E7%AE%A1%E5%A3%B3%E4%B8%8E%E8%87%AA%E7%A0%94%E5%BC%95%E6%93%8E/" title="两套 AI 助手的技术路线：Dify 托管壳与自研引擎的取舍"><img class="cover" src="/img/airoute/route-compare.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-11</div><div class="title">两套 AI 助手的技术路线：Dify 托管壳与自研引擎的取舍</div></div></a></div><div><a href="/2026/12/07/RAG%E6%A3%80%E7%B4%A2%E9%93%BE%E8%B7%AF-%E5%90%91%E9%87%8F%E5%85%B3%E9%94%AE%E8%AF%8D%E4%B8%8E%E5%9B%BE%E8%B0%B1%E7%9A%84%E4%B8%89%E8%B7%AF%E5%8F%AC%E5%9B%9E/" title="RAG 检索链路：向量、关键词与图谱的三路召回"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-recall.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="title">RAG 检索链路：向量、关键词与图谱的三路召回</div></div></a></div><div><a href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%9B%BE%E8%B0%B1%E8%90%BD%E5%9C%B0-LLM%E6%8A%BD%E5%8F%96%E5%AE%9E%E4%BD%93%E5%AF%B9%E9%BD%90%E4%B8%8E%E5%8F%8C%E5%AD%98%E5%82%A8/" title="知识图谱落地：LLM 抽取、实体对齐与双存储"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-graph-build.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="title">知识图谱落地：LLM 抽取、实体对齐与双存储</div></div></a></div><div><a href="/2026/12/07/%E7%9F%A5%E8%AF%86%E5%BA%93%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%90%91%E9%87%8F%E5%BA%93-%E4%B8%80%E5%A5%97%E6%96%87%E6%A1%A3%E4%B8%A4%E6%9D%A1%E7%B4%A2%E5%BC%95/" title="知识库不只是向量库：一套文档、两条索引的整体架构"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb2-architecture.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-07</div><div class="title">知识库不只是向量库：一套文档、两条索引的整体架构</div></div></a></div><div><a href="/2026/05/03/%E7%9F%A5%E8%AF%86%E5%BA%93%E6%96%87%E6%A1%A3%E4%B8%8A%E4%BC%A0%E4%B8%8E%E5%88%86%E6%AE%B5%E6%8A%80%E6%9C%AF%E8%B7%AF%E5%BE%84/" title="知识库文档上传与分段：六种分段方式的技术路线"><img class="cover" src="https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/kb-pipeline.png" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-05-03</div><div class="title">知识库文档上传与分段：六种分段方式的技术路线</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">137</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%89%E6%9C%89%E6%A8%A1%E5%9E%8B-API-%E4%B8%8D%E5%A4%9F"><span class="toc-number">1.</span> <span class="toc-text">一、为什么光有模型 API 不够</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E4%BA%94%E8%A6%81%E7%B4%A0%EF%BC%8C%E5%85%B6%E4%B8%AD%E4%B8%A4%E4%B8%AA%E6%9C%80%E8%A2%AB%E4%BD%8E%E4%BC%B0"><span class="toc-number">2.</span> <span class="toc-text">二、五要素，其中两个最被低估</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF%EF%BC%8C%E4%BB%A5%E5%8F%8A%E4%B8%89%E4%BB%B6%E5%BF%85%E9%A1%BB%E8%87%AA%E5%B7%B1%E8%A1%A5%E7%9A%84%E4%BA%8B"><span class="toc-number">3.</span> <span class="toc-text">三、执行循环，以及三件必须自己补的事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%8A%8A%E5%9B%9B%E6%9D%A1%E4%BC%98%E5%8A%BF%E7%BF%BB%E8%AF%91%E6%88%90%E9%A3%8E%E9%99%A9%E6%B8%85%E5%8D%95"><span class="toc-number">4.</span> <span class="toc-text">四、把四条优势翻译成风险清单</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8%E7%9A%84%E5%9B%9B%E8%A6%81%E7%B4%A0%E4%B8%8E%E6%B5%81%E7%A8%8B"><span class="toc-number">5.</span> <span class="toc-text">五、工具调用的四要素与流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81MCP-%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E5%80%BC%E5%BE%97"><span class="toc-number">6.</span> <span class="toc-text">六、MCP 什么时候值得</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%83%E3%80%81RAG-%E5%9C%A8-Agent-%E9%87%8C%E7%9A%84%E4%BD%8D%E7%BD%AE"><span class="toc-number">7.</span> <span class="toc-text">七、RAG 在 Agent 里的位置</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AB%E3%80%81%E5%B9%B3%E5%8F%B0%E9%80%89%E5%9E%8B%E7%9A%84%E7%8E%B0%E5%AE%9E%E7%BA%A6%E6%9D%9F"><span class="toc-number">8.</span> <span class="toc-text">八、平台选型的现实约束</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-number">9.</span> <span class="toc-text">写在最后</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"><img src="/img/aivtest/accept.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"/></a><div class="content"><a class="title" href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点">29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点</a><time datetime="2027-01-11T00:00:00.000Z" title="发表于 2027-01-11 08:00:00">2027-01-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"><img src="/img/aidemo/pipeline.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"/></a><div class="content"><a class="title" href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文">28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文</a><time datetime="2027-01-10T00:00:00.000Z" title="发表于 2027-01-10 08:00:00">2027-01-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"><img src="/img/aichain/chain.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"/></a><div class="content"><a class="title" href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计">27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计</a><time datetime="2027-01-09T00:00:00.000Z" title="发表于 2027-01-09 08:00:00">2027-01-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"><img src="/img/aitest/matrix.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"/></a><div class="content"><a class="title" href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据">26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据</a><time datetime="2027-01-08T00:00:00.000Z" title="发表于 2027-01-08 08:00:00">2027-01-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"><img src="/img/aidiagnose/classify.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"/></a><div class="content"><a class="title" href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的">25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的</a><time datetime="2027-01-07T00:00:00.000Z" title="发表于 2027-01-07 08:00:00">2027-01-07</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

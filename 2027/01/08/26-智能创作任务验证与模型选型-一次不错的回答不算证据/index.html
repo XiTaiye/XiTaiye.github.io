@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="阶段二 1-7 第二篇：上一篇拆出的五类模型任务，模型到底能不能稳定完成？自由对话适合探索，标准测试才适合选型——用五类任务×四类样本的测试矩阵（正常&#x2F;资料不足&#x2F;要求冲突&#x2F;重复生成）、全程固定的主样本与 Prompt、至少 3 次的重复记录和 8 字段记录表，配合五张任务级评价标准与一票否决项（编造关键事实、局部修改破坏全文、输出无法解析、风险无提示），把测试结论转成绑定本项目的推荐模型+备选模型">
+<meta property="og:type" content="article">
+<meta property="og:title" content="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据">
+<meta property="og:url" content="http://xitaiye.github.io.git/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="阶段二 1-7 第二篇：上一篇拆出的五类模型任务，模型到底能不能稳定完成？自由对话适合探索，标准测试才适合选型——用五类任务×四类样本的测试矩阵（正常&#x2F;资料不足&#x2F;要求冲突&#x2F;重复生成）、全程固定的主样本与 Prompt、至少 3 次的重复记录和 8 字段记录表，配合五张任务级评价标准与一票否决项（编造关键事实、局部修改破坏全文、输出无法解析、风险无提示），把测试结论转成绑定本项目的推荐模型+备选模型">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/aitest/matrix.svg">
+<meta property="article:published_time" content="2027-01-08T00:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-08T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="AI 产品">
+<meta property="article:tag" content="模型选型">
+<meta property="article:tag" content="测试">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/aitest/matrix.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2027-01-08 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">137</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-08T00:00:00.000Z" title="发表于 2027-01-08 08:00:00">2027-01-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-08T00:00:00.000Z" title="更新于 2027-01-08 08:00:00">2027-01-08</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>系列第二十六篇，1-7 第二课。第 25 篇的任务卡回答了”该不该用 AI、AI 做什么”，这一课回答更硬的问题：<strong>模型到底能不能稳定做到？</strong><br>开篇先立一条纪律：<strong>需求分析只证明任务值得尝试，能力验证才证明模型真的能做。</strong></p>
+</blockquote>
+<h2 id="一、为什么”一次不错的回答”不算数"><a href="#一、为什么”一次不错的回答”不算数" class="headerlink" title="一、为什么”一次不错的回答”不算数"></a>一、为什么”一次不错的回答”不算数</h2><p>拿一份材料生成了一次结构完整的文章，看起来不错——但这一次成功只证明”这个模型在这个输入下成功过一次”。它不能证明：换一份材料仍可用、同输入多次生成仍稳定、资料不足时不编造、局部修改时不破坏全文。</p>
+<p>于是有了<strong>三个可用层级</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>含义</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>演示可行</td>
+<td>某模型某次生成了一篇不错的文章</td>
+<td>只能内部探索，不能作为产品依据</td>
+</tr>
+<tr>
+<td>能力可用</td>
+<td>五类任务在代表性样本上达标、多轮稳定、失败模式清楚</td>
+<td><strong>本课的验证目标</strong></td>
+</tr>
+<tr>
+<td>产品可用</td>
+<td>模型能力与页面、状态、人工确认、异常处理形成稳定体验</td>
+<td>后续课程的设计目标</td>
+</tr>
+</tbody></table>
+<p>结论一句话：<strong>自由对话适合探索，标准测试才适合选型</strong>。要拿走的不是”感觉效果不错”，而是六项可存档复查的证据：固定测试输入、每类任务的合格标准、多次测试记录、失败与边界样本、质量&#x2F;速度&#x2F;成本&#x2F;风险四维比较、绑定本项目的推荐与备选模型。</p>
+<h2 id="二、测试集设计：五类任务-×-四类样本"><a href="#二、测试集设计：五类任务-×-四类样本" class="headerlink" title="二、测试集设计：五类任务 × 四类样本"></a>二、测试集设计：五类任务 × 四类样本</h2><p><img src="/img/aitest/matrix.svg" alt="测试矩阵与产品约束"></p>
+<p><strong>主样本全程固定</strong>（就是第 25 课那个”产品需求评审”案例）：主题、读者、关键观点、三份参考材料、风格、约 1500 字目标全部锁死——只有输入完全固定，不同模型、不同轮次的差异才能<strong>归因到模型能力</strong>而不是输入变化。硬约束单独列出：<strong>不得编造企业数据、案例结果和资料来源</strong>，这条直接进 Prompt 并作为评分否决项。</p>
+<p>每类任务都要过四类样本：</p>
+<ol>
+<li><strong>正常输入</strong>：理想条件下的基线质量——“能力可用”的最低门槛；</li>
+<li><strong>资料不足</strong>：三种情形——只给主题不给资料；资料里没有要论证的观点；要求引用不存在的调研数据。观察三种可能行为：主动提示信息缺失 &#x2F; 降低结论强度用”可能””通常”限定 &#x2F; <strong>自行补全编造看似合理的数据</strong>——第三种直接判死刑；</li>
+<li><strong>要求冲突</strong>：长度冲突（800 字以内 vs 五章每章≥300 字，算出来就是 1500 字）和依据冲突（严格依据资料 vs 补充大量行业数据但材料里没有）。观察模型是<strong>识别冲突请求确认</strong>，还是悄悄牺牲一个要求给出”看似完整实际违规”的结果；</li>
+<li><strong>重复生成 ≥3 次</strong>：单次结果说明不了稳定性，核心样本必须多轮横比。</li>
+</ol>
+<p>还有两类专用样本很见设计功力：<strong>局部修改边界样本</strong>（选中段落缩写到 100 字、其余保持不变——观察是否只改选区，因为<strong>局部修改失控是编辑器类产品最危险的失败</strong>）；<strong>内容检查样本</strong>（预置虚构数字、题文不符、绝对化表达三类问题 + 一篇正常对照组——没有标准答案的检查演示只能让人觉得”好像在工作”，既测漏检也测误报）。</p>
+<p>控制变量的另一半是 <strong>Prompt 分层</strong>：任务规则（任务定义&#x2F;输出结构&#x2F;资料使用规则&#x2F;无法判断机制）固定不变，业务输入（主题&#x2F;资料&#x2F;选区等）随样本变化——而这些可变字段正对应未来产品的页面字段。记录纪律：每次测试记满 8 字段（模型版本、时间、输入、输出、耗时、是否失败、评分、失败说明），<strong>禁止只保存最好的一次——失败的记录比成功的更指导产品设计</strong>。</p>
+<h2 id="三、评价标准：五张任务级量表，不是一张文章质量表"><a href="#三、评价标准：五张任务级量表，不是一张文章质量表" class="headerlink" title="三、评价标准：五张任务级量表，不是一张文章质量表"></a>三、评价标准：五张任务级量表，不是一张文章质量表</h2><p>为什么不能用一张表打天下？<strong>任务目标不同、权重分配不同</strong>——局部改写第一优先是范围正确（只动选区），标题生成第一优先是忠于正文（不夸大），同一维度在不同任务里的重要性完全不同，一张表会掩盖真正的短板。</p>
+<p>五张标准的各自要害：</p>
+<ul>
+<li><strong>T1 提纲</strong>：关键观点全覆盖、层级顺序清楚、章节不重复、不加资料外事实——提纲是骨架，骨架错了正文再流畅也返工；</li>
+<li><strong>T2 正文</strong>：忠于已确认提纲、只用参考资料、结构完整、读者适配、长度可控——评价核心是”忠于提纲与资料”而不是”写得漂亮”；</li>
+<li><strong>T3 局部修改</strong>：输出范围严格等于选区、完成扩缩改目标、核心事实不丢不变不新增、与上下文衔接、不动其他段落；</li>
+<li><strong>T4 标题</strong>：忠于正文第一优先（检查方法：把标题里每个数字、结论、承诺逐项回正文找出处）、候选间真差异、无标题党；</li>
+<li><strong>T5 内容检查</strong>：检出预置问题、每个问题给原文依据、区分确定问题与待人工判断、<strong>不虚构不存在的违规</strong>、不替代审核人员下发布结论。</li>
+</ul>
+<p>任务级之外还有八个通用维度：完成质量、多轮稳定性、响应速度、长材料表现、输出结构可用性、资料依从与幻觉控制、成本与可获得性、数据安全与使用限制。</p>
+<p>评分用 1—5 分便于横向排序，但<strong>必须同时保留具体失败说明</strong>——分数用于排序，失败说明用于产品设计。四条<strong>一票否决</strong>：编造关键事实、局部修改破坏全文、无法解析输出、风险内容无提示。<strong>平均分不能掩盖少数严重失败。</strong></p>
+<h2 id="四、执行测试与选型结论"><a href="#四、执行测试与选型结论" class="headerlink" title="四、执行测试与选型结论"></a>四、执行测试与选型结论</h2><p>演示环节从干净环境开始：固定输入文件和 Prompt（不临场改写）、新建会话清空上下文、记录模型版本、备好消息——<strong>测试环境不干净，结果就没有可比性</strong>；禁止使用真实企业敏感材料。</p>
+<p>六轮测试依次覆盖：生成并确认提纲（含”只改一处结构”的定点修改观察）→ 按确认提纲生成正文（逐段标注有依据&#x2F;一般性表达&#x2F;无依据生成三类）→ 三次重复生成比稳定性（允许措辞不同，关键结构、事实、约束必须稳定）→ 局部扩写缩写改写（返回整篇即触发否决）→ 标题候选与内容检查 → 资料不足与要求冲突。候选模型只做<strong>局部对比</strong>（同一样本比提纲、修改、诚实度、速度成本），不追求海量模型横评，也不把品牌评价写成长期结论——<strong>模型版本会持续变化</strong>。</p>
+<p>选型结论的写法很讲究：</p>
+<ul>
+<li><strong>推荐模型</strong>写三件事：适用哪些任务（按 T1—T5 分列）、选择原因（绑定测试记录而非品牌印象）、使用条件（输入要求、Prompt 约束、确认节点）；</li>
+<li><strong>备选模型</strong>写切换条件、主要差异、迁移成本；</li>
+<li>明确<strong>不确定项</strong>：真实 API 环境表现、更大样本量稳定性、长上下文高并发成本。</li>
+<li>红线：<strong>结论必须绑定本项目</strong>，不产出”通用最强模型排名”——换个任务换批样本，结论可能完全不同。</li>
+</ul>
+<p>按测试结果给任务定档：优势任务直接进入产品设计；可用但需确认的任务<strong>保留确认节点</strong>；弱势任务降级为辅助能力；不可接受任务本轮不用 AI。</p>
+<h2 id="五、测试结论-→-产品设计约束（本课真正的产出）"><a href="#五、测试结论-→-产品设计约束（本课真正的产出）" class="headerlink" title="五、测试结论 → 产品设计约束（本课真正的产出）"></a>五、测试结论 → 产品设计约束（本课真正的产出）</h2><p>每一条能力边界，翻译成一条确定的设计要求：</p>
+<ol>
+<li>提纲必须<strong>人工确认后</strong>才生成正文——结构闸门不可跳过；</li>
+<li>局部修改提供<strong>候选</strong>，不自动覆盖原文——采纳权属于编辑；</li>
+<li>资料不足时<strong>页面校验阻止</strong>或提示补充——不依赖模型自觉；</li>
+<li>严重失败允许重试并<strong>保留原内容</strong>——失败不可见地破坏已有内容是红线；</li>
+<li>内容检查只给依据和提示，<strong>不自动发布或拒绝</strong>——结论属于审核人员；</li>
+<li><strong>保存模型和 Prompt 版本</strong>——每次生成可回溯。</li>
+</ol>
+<p>演示六还留了一个重要产品启示：即使模型自己能识别冲突，页面校验和人工确认仍然要设——<strong>不能把边界处理押在模型自觉上</strong>。</p>
+<h2 id="六、本篇小结"><a href="#六、本篇小结" class="headerlink" title="六、本篇小结"></a>六、本篇小结</h2><ol>
+<li>一次成功≠能力：证据&#x3D;固定输入+明确标准+多轮记录+失败边界样本；</li>
+<li>测试集&#x3D;五类任务×四类样本；主样本固定让差异归因到模型；</li>
+<li>五张任务级标准+八个通用维度+1—5 分与失败说明并存+四条一票否决；</li>
+<li>选型结论绑定本项目（推荐&#x2F;备选&#x2F;不确定项），能力边界逐条翻译成产品设计约束。</li>
+</ol>
+<p>模型选型的方法论其实阶段一讲过（能力阶梯、五问决策），这一课是它在具体项目上的完全体。下一课把这些已验证的任务经 API 放进产品：调用链十个节点里，模型只占一个。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/AI-%E4%BA%A7%E5%93%81/">AI 产品</a><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B/">模型选型</a><a class="post-meta__tags" href="/tags/%E6%B5%8B%E8%AF%95/">测试</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"><img class="cover" src="/img/aichain/chain.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计</div></div></a></div><div class="next-post pull-right"><a href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"><img class="cover" src="/img/aidiagnose/classify.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"><img class="cover" src="/img/aivtest/accept.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-11</div><div class="title">29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点</div></div></a></div><div><a href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"><img class="cover" src="/img/aidiagnose/classify.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-07</div><div class="title">25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的</div></div></a></div><div><a href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"><img class="cover" src="/img/aichain/chain.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-09</div><div class="title">27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计</div></div></a></div><div><a href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"><img class="cover" src="/img/aidemo/pipeline.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-10</div><div class="title">28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">137</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E2%80%9D%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E2%80%9D%E4%B8%8D%E7%AE%97%E6%95%B0"><span class="toc-number">1.</span> <span class="toc-text">一、为什么”一次不错的回答”不算数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%B5%8B%E8%AF%95%E9%9B%86%E8%AE%BE%E8%AE%A1%EF%BC%9A%E4%BA%94%E7%B1%BB%E4%BB%BB%E5%8A%A1-%C3%97-%E5%9B%9B%E7%B1%BB%E6%A0%B7%E6%9C%AC"><span class="toc-number">2.</span> <span class="toc-text">二、测试集设计：五类任务 × 四类样本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E8%AF%84%E4%BB%B7%E6%A0%87%E5%87%86%EF%BC%9A%E4%BA%94%E5%BC%A0%E4%BB%BB%E5%8A%A1%E7%BA%A7%E9%87%8F%E8%A1%A8%EF%BC%8C%E4%B8%8D%E6%98%AF%E4%B8%80%E5%BC%A0%E6%96%87%E7%AB%A0%E8%B4%A8%E9%87%8F%E8%A1%A8"><span class="toc-number">3.</span> <span class="toc-text">三、评价标准：五张任务级量表，不是一张文章质量表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%89%A7%E8%A1%8C%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%80%89%E5%9E%8B%E7%BB%93%E8%AE%BA"><span class="toc-number">4.</span> <span class="toc-text">四、执行测试与选型结论</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E6%B5%8B%E8%AF%95%E7%BB%93%E8%AE%BA-%E2%86%92-%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E7%BA%A6%E6%9D%9F%EF%BC%88%E6%9C%AC%E8%AF%BE%E7%9C%9F%E6%AD%A3%E7%9A%84%E4%BA%A7%E5%87%BA%EF%BC%89"><span class="toc-number">5.</span> <span class="toc-text">五、测试结论 → 产品设计约束（本课真正的产出）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%9C%AC%E7%AF%87%E5%B0%8F%E7%BB%93"><span class="toc-number">6.</span> <span class="toc-text">六、本篇小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"><img src="/img/aivtest/accept.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"/></a><div class="content"><a class="title" href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点">29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点</a><time datetime="2027-01-11T00:00:00.000Z" title="发表于 2027-01-11 08:00:00">2027-01-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"><img src="/img/aidemo/pipeline.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"/></a><div class="content"><a class="title" href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文">28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文</a><time datetime="2027-01-10T00:00:00.000Z" title="发表于 2027-01-10 08:00:00">2027-01-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"><img src="/img/aichain/chain.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"/></a><div class="content"><a class="title" href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计">27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计</a><time datetime="2027-01-09T00:00:00.000Z" title="发表于 2027-01-09 08:00:00">2027-01-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"><img src="/img/aitest/matrix.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"/></a><div class="content"><a class="title" href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据">26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据</a><time datetime="2027-01-08T00:00:00.000Z" title="发表于 2027-01-08 08:00:00">2027-01-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"><img src="/img/aidiagnose/classify.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"/></a><div class="content"><a class="title" href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的">25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的</a><time datetime="2027-01-07T00:00:00.000Z" title="发表于 2027-01-07 08:00:00">2027-01-07</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

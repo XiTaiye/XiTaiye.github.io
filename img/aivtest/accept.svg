@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="1000" height="540" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">AI 产品测试验收：六个核心问题 → 边界地图 → 持续优化</text>
+
+  <rect x="30" y="64" width="460" height="210" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="260" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1f6feb">测试要回答的六个问题（四大维度展开）</text>
+  <g font-size="12.8">
+    <text x="60" y="126" fill="#1f2d3d">① 内容是否可用 —— 主题一致/准确/逻辑/风格/可读/引用</text>
+    <text x="60" y="152" fill="#1f2d3d">② 输出结构是否稳定 —— 小节数/引言总结完整/字数区间</text>
+    <text x="60" y="178" fill="#1f2d3d">③ 多轮表现是否一致 —— 风格漂移/随机变化/偶发堆砌</text>
+    <text x="60" y="204" fill="#1f2d3d">④ 风险是否被约束 —— 幻觉/价值观/漂移/敏感/绝对化承诺</text>
+    <text x="60" y="230" fill="#1f2d3d">⑤ 能力边界是否清晰 —— 见右侧四档地图</text>
+    <text x="60" y="256" fill="#1f2d3d">⑥ 调用链是否顺畅 —— 见下方端到端五项</text>
+  </g>
+
+  <rect x="510" y="64" width="460" height="210" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="740" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e9e5b">能力边界地图（Capability Map）四档</text>
+  <g font-size="13">
+    <rect x="536" y="112" width="408" height="34" rx="7" fill="#fff" stroke="#2e9e5b"/><text x="548" y="134" fill="#1f2d3d">优势场景：稳定、高质量、低风险 → 放开用</text>
+    <rect x="536" y="154" width="408" height="34" rx="7" fill="#fff" stroke="#1f6feb"/><text x="548" y="176" fill="#1f2d3d">可用场景：可控但需人工审核 → 加闸门用</text>
+    <rect x="536" y="196" width="408" height="34" rx="7" fill="#fff" stroke="#d6791f"/><text x="548" y="218" fill="#1f2d3d">弱势场景：易幻觉、结构不稳 → 降级或不用</text>
+    <rect x="536" y="238" width="408" height="28" rx="7" fill="#fdeaea" stroke="#c0392b"/><text x="548" y="257" fill="#c0392b" font-weight="bold">禁止场景：医学诊断、专业法律建议 → 不可生成</text>
+  </g>
+  <text x="740" y="292" text-anchor="middle" font-size="12.5" fill="#5b6b7b">多场景=主题多样性×指令清晰度×输入深度（丰富/中等/极简）</text>
+
+  <rect x="30" y="298" width="460" height="116" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="260" y="328" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#d6791f">Prompt 执行力 · 参数 · 调用链</text>
+  <text x="260" y="356" text-anchor="middle" font-size="12.8" fill="#1f2d3d">执行力5查：限制生效/引用变量/不编造/守风格/按结构</text>
+  <text x="260" y="380" text-anchor="middle" font-size="12.8" fill="#1f2d3d">temperature 低稳高活 · max_tokens 截断 · stream 渲染</text>
+  <text x="260" y="404" text-anchor="middle" font-size="12.5" fill="#5b6b7b">调优对号入座：结构乱→强化结构化指令，幻觉升→加资料依赖</text>
+
+  <rect x="510" y="298" width="460" height="116" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="740" y="328" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#7c5cd6">端到端五项（字段进得来、结果出得去）</text>
+  <text x="740" y="356" text-anchor="middle" font-size="12.8" fill="#1f2d3d">字段→Prompt 映射 · 输入→模型→呈现 · 输出可解析</text>
+  <text x="740" y="380" text-anchor="middle" font-size="12.8" fill="#1f2d3d">异常触发（风险提示/格式兜底） · 超时与重试机制</text>
+  <text x="740" y="404" text-anchor="middle" font-size="12.5" fill="#5b6b7b">空结果是否触发重试、敏感输出是否触发提示</text>
+
+  <rect x="30" y="438" width="940" height="80" rx="12" fill="#fff" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="500" y="468" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e9e5b">验收四条线：内容质量 · 输出结构 · 模型性能 · 场景能力</text>
+  <text x="500" y="498" text-anchor="middle" font-size="13" fill="#1f2d3d">上线后六机制：持续监控 · 失败样本优化 Prompt · 更新能力边界说明 · 定期抽样回归 · 调参数 · 收用户反馈</text>
+</svg>

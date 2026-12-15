@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="540" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">先产品设计，后上下文，再多轮生成：一句话需求是反面教材</text>
+
+  <!-- 四份材料 -->
+  <rect x="30" y="64" width="300" height="190" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="180" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1f6feb">四份开发上下文材料</text>
+  <text x="180" y="124" text-anchor="middle" font-size="12.8" fill="#1f2d3d">① 项目背景与目标（25 课）</text>
+  <text x="180" y="148" text-anchor="middle" font-size="12.8" fill="#1f2d3d">② 功能结构·流程·页面清单</text>
+  <text x="180" y="172" text-anchor="middle" font-size="12.8" fill="#1f2d3d">③ 字段·操作·状态·规则（27 课）</text>
+  <text x="180" y="196" text-anchor="middle" font-size="12.8" fill="#1f2d3d">④ Mock 数据·运行要求·验收清单</text>
+  <text x="180" y="234" text-anchor="middle" font-size="12.5" fill="#5b6b7b">全部来自产品设计，不由模型凭空决定</text>
+
+  <!-- 六页面 -->
+  <rect x="350" y="64" width="300" height="190" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="500" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e9e5b">六个核心页面 · 两条链路</text>
+  <text x="500" y="124" text-anchor="middle" font-size="12.8" fill="#1f2d3d">P1 文章管理 → P2 创作配置 → P3 提纲确认</text>
+  <text x="500" y="148" text-anchor="middle" font-size="12.8" fill="#1f2d3d">→ P4 正文编辑 → P5 检查提交 → P6 平台审核</text>
+  <text x="500" y="178" text-anchor="middle" font-size="12.5" fill="#5b6b7b">创作链路的终点（提交审核）＝审核链路的起点</text>
+  <text x="500" y="202" text-anchor="middle" font-size="12.5" fill="#5b6b7b">沿用底座+新增 AI 模块：改造不是重建</text>
+  <text x="500" y="234" text-anchor="middle" font-size="12.5" fill="#d6791f">角色切换必须可见；单 HTML 模拟切换即可</text>
+
+  <!-- 开发说明 -->
+  <rect x="670" y="64" width="300" height="190" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="820" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#d6791f">开发说明八节</text>
+  <text x="820" y="122" text-anchor="middle" font-size="12.5" fill="#1f2d3d">目标 · 技术边界(不连后端不用真Key)</text>
+  <text x="820" y="146" text-anchor="middle" font-size="12.5" fill="#1f2d3d">页面导航 · 交互状态 · Mock · 视觉</text>
+  <text x="820" y="170" text-anchor="middle" font-size="12.5" fill="#1f2d3d">必演链路</text>
+  <text x="820" y="198" text-anchor="middle" font-size="12.8" font-weight="bold" fill="#d6791f">＋禁止扩展清单</text>
+  <text x="820" y="226" text-anchor="middle" font-size="12.5" fill="#5b6b7b">登录/数据库/热点/RAG/Agent 不许多做</text>
+
+  <line x1="330" y1="159" x2="350" y2="159" stroke="#5b6b7b" stroke-width="2" marker-end="url(#ar7)"/>
+  <line x1="650" y1="159" x2="670" y2="159" stroke="#5b6b7b" stroke-width="2" marker-end="url(#ar7)"/>
+
+  <!-- 十轮流程 -->
+  <rect x="30" y="278" width="940" height="220" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="500" y="308" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#7c5cd6">多轮对话生成：十步，按任务完成度推进而非一个超长提示词</text>
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="54" y="326" width="160" height="42" rx="8" fill="#fff" stroke="#7c5cd6"/><text x="134" y="344" fill="#1f2d3d">01 导入上下文</text><text x="134" y="361" fill="#5b6b7b">02 模型复述理解</text>
+    <rect x="234" y="326" width="160" height="42" rx="8" fill="#fff" stroke="#7c5cd6"/><text x="314" y="344" fill="#1f2d3d">03 补充纠偏</text><text x="314" y="361" fill="#5b6b7b">04 确认开发计划(不写码)</text>
+    <rect x="414" y="326" width="160" height="42" rx="8" fill="#fff" stroke="#7c5cd6"/><text x="494" y="344" fill="#1f2d3d">05 生成骨架</text><text x="494" y="361" fill="#5b6b7b">06 本地运行四查</text>
+    <rect x="594" y="326" width="160" height="42" rx="8" fill="#fff" stroke="#7c5cd6"/><text x="674" y="344" fill="#1f2d3d">07 逐页完善</text><text x="674" y="361" fill="#5b6b7b">配置→提纲→正文</text>
+    <rect x="774" y="326" width="170" height="42" rx="8" fill="#fff" stroke="#7c5cd6"/><text x="859" y="344" fill="#1f2d3d">08 状态+Mock</text><text x="859" y="361" fill="#5b6b7b">09 完整检查 10 存 V1</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2">
+    <line x1="214" y1="347" x2="234" y2="347" marker-end="url(#ar7)"/>
+    <line x1="394" y1="347" x2="414" y2="347" marker-end="url(#ar7)"/>
+    <line x1="574" y1="347" x2="594" y2="347" marker-end="url(#ar7)"/>
+    <line x1="754" y1="347" x2="774" y2="347" marker-end="url(#ar7)"/>
+  </g>
+  <text x="500" y="404" text-anchor="middle" font-size="13" fill="#1f2d3d">复述是免费的质检闸门：查定位误解(独立写作工具?)、漏审核角色、误连真实 API、擅自扩范围</text>
+  <text x="500" y="430" text-anchor="middle" font-size="13" fill="#1f2d3d">反馈要带真实现象（白屏/乱码/按钮无反应），不要笼统说"优化一下"——模糊反馈只换来随机改动</text>
+  <text x="500" y="466" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#d6791f">Mock 的是模型和业务数据，不是流程、状态和人工责任</text>
+</svg>

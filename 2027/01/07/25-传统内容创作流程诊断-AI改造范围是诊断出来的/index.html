@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="阶段二 1-7 大模型接入第一篇：在已有内容产品上加 AI，而不是从零做新产品。先还原传统创作的真实任务链——页面只有 4 步，编辑的完整工作有 10 个环节，时间、认知、质量、协作四类成本全部集中在内容产生的过程而非发布页。把问题按环节与性质铺成问题地图，逐项做三分类：规则明确的归普通功能（业务底座），理解生成类的评估大模型，事实与责任的永远留给人。再用调用七问把&#39;AI 创作&#39;拆成 T1 要点提">
+<meta property="og:type" content="article">
+<meta property="og:title" content="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的">
+<meta property="og:url" content="http://xitaiye.github.io.git/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="阶段二 1-7 大模型接入第一篇：在已有内容产品上加 AI，而不是从零做新产品。先还原传统创作的真实任务链——页面只有 4 步，编辑的完整工作有 10 个环节，时间、认知、质量、协作四类成本全部集中在内容产生的过程而非发布页。把问题按环节与性质铺成问题地图，逐项做三分类：规则明确的归普通功能（业务底座），理解生成类的评估大模型，事实与责任的永远留给人。再用调用七问把&#39;AI 创作&#39;拆成 T1 要点提">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/aidiagnose/classify.svg">
+<meta property="article:published_time" content="2027-01-07T00:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-07T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="需求分析">
+<meta property="article:tag" content="内容产品">
+<meta property="article:tag" content="AI 产品">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/aidiagnose/classify.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2027-01-07 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">137</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-07T00:00:00.000Z" title="发表于 2027-01-07 08:00:00">2027-01-07</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-07T00:00:00.000Z" title="更新于 2027-01-07 08:00:00">2027-01-07</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>系列第二十五篇，进入 1-7《基于大模型接入智能创作内容》——阶段二的重头戏。前五课拆完了三端，这一讲开始往里面装 AI。<br>本课的前提很重要：<strong>不是从零设计一款 AI 产品，而是在已有内容平台上增加 AI 能力</strong>。文章发布、内容管理、审核、分类标签这些能力已经存在，AI 改造建立在它们之上。所以第一步不是想”AI 能干什么”，而是诊断”传统流程哪里疼”。</p>
+</blockquote>
+<h2 id="一、从真实业务问题出发：五个必须回答的问题"><a href="#一、从真实业务问题出发：五个必须回答的问题" class="headerlink" title="一、从真实业务问题出发：五个必须回答的问题"></a>一、从真实业务问题出发：五个必须回答的问题</h2><p>项目背景：内容平台需要持续生产职场成长类文章，编辑目前全靠人工完成选题、资料整理、提纲、正文和修改。要回答五个问题：</p>
+<ol>
+<li>编辑完成一篇文章，要经历什么流程？</li>
+<li>哪些节点存在真实问题？</li>
+<li>哪些问题适合 AI，哪些该由普通功能或业务规则解决？</li>
+<li>AI、产品系统和人工分别负责什么？</li>
+<li>后续需要验证哪些具体模型任务？</li>
+</ol>
+<p>先破一个错觉：传统的”发布文章”页能填标题、编正文、选分类、加封面、提交审核——但**页面只是内容的”入口”，不是内容的”来源”**。发布页解决”写完之后怎么办”，编辑的真实痛点发生在”写之前和写之中”。</p>
+<p><img src="/img/aidiagnose/flow.svg" alt="十环节任务链与四类成本"></p>
+<h2 id="二、还原传统流程：页面-4-步-vs-任务链-10-环"><a href="#二、还原传统流程：页面-4-步-vs-任务链-10-环" class="headerlink" title="二、还原传统流程：页面 4 步 vs 任务链 10 环"></a>二、还原传统流程：页面 4 步 vs 任务链 10 环</h2><p>固定主案例（贯穿后续五课）：栏目&#x3D;职场成长，主题&#x3D;「第一次参加产品需求评审，应该准备什么」，读者&#x3D;0—1 年产品新人，参考材料三份，预期产出一篇不编造数据的实用文章。</p>
+<p>沿这个案例观察，真实创作是十个环节：①确定选题 ②明确读者 ③查找资料 ④筛选事实 ⑤整理观点 ⑥设计提纲 ⑦撰写正文 ⑧修改标题 ⑨校对内容 ⑩提交审核——每个环节都有自己的产出物，而<strong>大部分环节发生在页面之外</strong>。</p>
+<p>四类成本随环节铺开：</p>
+<ul>
+<li><strong>时间成本</strong>：资料阅读、提纲设计、初稿和反复修改占掉编辑大部分工作时间；</li>
+<li><strong>认知成本</strong>：从空白开始组织结构，全程还得维持读者定位和栏目风格；</li>
+<li><strong>质量风险</strong>：遗漏关键信息、脱离参考资料、结构混乱、题文不符；</li>
+<li><strong>协作成本</strong>：问题拖到审核阶段才暴露，编辑与审核反复返工。</li>
+</ul>
+<p>结论：<strong>成本集中在”内容怎样产生”的过程里，不在”发布”这个页面上</strong>——诊断做错了位置，后面全是白搭。</p>
+<p>另外一个需求分析的基本功：区分<strong>问题、原因和方案式诉求</strong>。”我想要一个能自动写稿的 AI”是诉求者提出的解法，不是已确认的需求；要还原成问题（创作周期长、初稿质量不稳）和原因（从空白开始、资料分散、风格靠个人经验），再讨论方案。</p>
+<h2 id="三、不是所有问题都该交给-AI：三分类"><a href="#三、不是所有问题都该交给-AI：三分类" class="headerlink" title="三、不是所有问题都该交给 AI：三分类"></a>三、不是所有问题都该交给 AI：三分类</h2><p><img src="/img/aidiagnose/classify.svg" alt="三分类与五类模型任务"></p>
+<p>对问题地图里的每个问题先做一次分类，<strong>分类直接决定解决方案的形态</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>判据</th>
+<th>归属</th>
+<th>案例落点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>规则明确</td>
+<td>输入输出确定、规则可穷举</td>
+<td>普通功能</td>
+<td>必填校验、字数统计、分类标签选择</td>
+</tr>
+<tr>
+<td>理解与生成</td>
+<td>要理解非结构化内容、生成自然语言</td>
+<td>评估大模型</td>
+<td>要点提炼、提纲建议、段落改写</td>
+</tr>
+<tr>
+<td>事实与责任</td>
+<td>涉及事实核查、立场判断、发布责任</td>
+<td>人工</td>
+<td>资料真实性、栏目立场、最终发布</td>
+</tr>
+</tbody></table>
+<p>特别提醒：<strong>普通功能仍然是业务底座</strong>——字段校验、内容模板、分类标签体系、草稿版本管理、审核流转配置，这五样撑起平台的基本盘，AI 建在底座之上而不是替代底座。</p>
+<p>适合 AI 的三站各自有判据和边界：</p>
+<ol>
+<li><strong>资料整理</strong>：输入是既有资料、产出可对照原文验证→适合；但模型可能误读甚至补充资料外信息，所以输出必须<strong>标注出处</strong>，编辑必须回原文核对；</li>
+<li><strong>提纲与初稿</strong>：产出是”可修改的中间产物”、人工确认节点清晰→适合；但初稿不是终稿，<strong>不允许一键生成全文直接发布</strong>；</li>
+<li><strong>局部修改与标题</strong>：任务边界小、产出可比较、人工选择成本低→适合；修改前后要可对照，标题必须与正文一致，由编辑定夺。</li>
+</ol>
+<p>不能交给 AI 的五件事：<strong>观点与立场、资料真实性、栏目策略、风险责任、发布决定</strong>——AI 可以起草、建议、给候选，但立场、核查、决策与责任永远在人这一侧。</p>
+<h2 id="四、调用七问：把”AI-创作”拆成五个模型任务"><a href="#四、调用七问：把”AI-创作”拆成五个模型任务" class="headerlink" title="四、调用七问：把”AI 创作”拆成五个模型任务"></a>四、调用七问：把”AI 创作”拆成五个模型任务</h2><p>一个笼统的”AI 创作”没法验证也没法开发，用七个问题拆开：</p>
+<ul>
+<li><strong>Q1 用户输入</strong>：主题、读者、参考资料必填（必填项决定任务能不能开始）；栏目风格、篇幅走默认（约 1500 字），语气、截稿时间选填——<strong>输入设计就是 Prompt 设计的业务外壳</strong>；</li>
+<li><strong>Q2 系统上下文</strong>：栏目定位、风格规范、历史高表现文章（可选）、参考资料全文、本次会话记录——编辑看不到，但决定产出质量，由系统自动组装；</li>
+<li><strong>Q3 模型任务</strong>：拆成 <strong>T1 要点提炼 &#x2F; T2 提纲建议 &#x2F; T3 段落初稿 &#x2F; T4 局部改写 &#x2F; T5 标题候选</strong>——“AI 创作”不是一次调用，而是五个可独立验证的任务；</li>
+<li><strong>Q4 系统职责</strong>：输入校验、上下文组装、任务编排（T1→T5 前一步确认才进下一步）、结果落库、出处标注、权限状态、失败兜底——<strong>模型只负责理解和生成，剩下的一切都是系统的</strong>；</li>
+<li><strong>Q5 输出物</strong>：每个任务交付可检查的中间产物，并推动业务状态前进一格（资料已整理→提纲已确认→写作中→待提交审核）——让”AI 在干活”变成”流程在前进”；</li>
+<li><strong>Q6 验证方式</strong>：七维检查——忠于资料、覆盖主题、读者匹配、风格一致、结构完整、题文一致、无虚构信息；</li>
+<li><strong>Q7 异常处理</strong>：不合格退回重做或转人工；模型失败、空输出、格式错误、资料不足→重试、补资料或人工处理。</li>
+</ul>
+<h2 id="五、形成改造范围：最小闭环-非范围"><a href="#五、形成改造范围：最小闭环-非范围" class="headerlink" title="五、形成改造范围：最小闭环 + 非范围"></a>五、形成改造范围：最小闭环 + 非范围</h2><p><strong>目标</strong>三条：效率（创作时间明显缩短、初稿不从空白开始）、质量（结构完整风格一致、审核返工下降）、可控（每步可核对可回退、责任边界清晰）。同时<strong>明确不是目标</strong>：不替代编辑、不追求一键成文、本轮不改审核机制——目标错位是 AI 改造失败最常见的原因。</p>
+<p><strong>范围</strong>八项：创作任务发起、要点提炼、提纲确认、段落初稿、局部改写、标题候选、草稿版本管理、提交审核衔接——覆盖”从选题到交稿”完整链路。</p>
+<p><strong>非范围</strong>六项：不做一键生成全文（防跳过人工判断）、不改审核发布机制、不做自动事实核查、不覆盖全部内容类型（突发快讯&#x2F;深度调查&#x2F;强观点评论明确排除）、不做模型选型对比（下一课专干这个）、不做新页面全套设计。</p>
+<p><strong>流程改造前后对比</strong>：改造前”全程靠人扛 + 问题后置”；改造后八段任务链里 AI 承担理解生成，人在<strong>资料核对、提纲确认、成稿定稿、发布决策</strong>四个节点设人工闸门——AI 的产出只有过闸门才能进下一环节。</p>
+<p>最终需求分析的产出物是一张 <strong>AI 改造任务卡</strong>：业务问题、改造目标、用户输入、模型任务、系统职责、人工节点、验证标准、非范围，八栏齐备，直接交付后续设计与开发。</p>
+<h2 id="六、本篇小结"><a href="#六、本篇小结" class="headerlink" title="六、本篇小结"></a>六、本篇小结</h2><ol>
+<li>页面操作≠完整工作流：AI 改造的诊断对象是十环节任务链，四类成本都在”产生内容”的过程里；</li>
+<li>问题、原因、方案式诉求要分开；问题按”规则&#x2F;理解生成&#x2F;事实责任”三分类，先分类再谈方案；</li>
+<li>“AI 创作”经调用七问拆为 T1~T5 五个可独立验证的模型任务，系统职责和上下文组装是产品设计的核心工作；</li>
+<li>范围+非范围构成最小可验证闭环；AI 起草、系统串联、人守四个确认闸门。</li>
+</ol>
+<p>方法一句话可迁移：<strong>AI 改变执行方式，不替代产品经理的专业方法和最终责任</strong>。下一课解决”这些任务模型到底能不能稳定做”——用测试集和评分标准做能力验证与模型选型。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/">需求分析</a><a class="post-meta__tags" href="/tags/%E5%86%85%E5%AE%B9%E4%BA%A7%E5%93%81/">内容产品</a><a class="post-meta__tags" href="/tags/AI-%E4%BA%A7%E5%93%81/">AI 产品</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"><img class="cover" src="/img/aitest/matrix.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据</div></div></a></div><div class="next-post pull-right"><a href="/2027/01/06/24-%E5%B9%B3%E5%8F%B0%E7%AB%AF%E8%BF%90%E8%90%A5%E7%AE%A1%E7%90%86-%E6%B6%88%E6%81%AF%E6%8E%A8%E9%80%81RBAC%E4%B8%8E%E6%97%A5%E5%BF%97%E8%BF%BD%E8%B4%A3/" title="24｜平台端运营管理：消息推送四个指定，权限管理一张 RBAC，日志账号两把锁"><img class="cover" src="/img/platform-ops/structure.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">24｜平台端运营管理：消息推送四个指定，权限管理一张 RBAC，日志账号两把锁</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2026/12/20/07-StepBack%E5%90%8E%E9%80%80%E4%B8%80%E6%AD%A5-%E5%85%88%E8%BF%98%E5%8E%9F%E9%97%AE%E9%A2%98%E6%9C%AC%E8%B4%A8%E5%86%8D%E8%A7%A3%E5%86%B3/" title="07｜Step-Back 后退一步：先还原问题本质，但别让抽象变得不可证伪"><img class="cover" src="/img/step-back/flow.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-20</div><div class="title">07｜Step-Back 后退一步：先还原问题本质，但别让抽象变得不可证伪</div></div></a></div><div><a href="/2026/12/24/11-%E9%9C%80%E6%B1%82%E6%94%B6%E9%9B%86%E4%B8%8E%E7%AE%A1%E7%90%86-%E4%B8%89%E7%A7%8D%E5%BD%A2%E5%BC%8F%E4%B8%89%E9%97%AE%E9%AA%A8%E6%9E%B6%E4%B8%8EAI%E9%9C%80%E6%B1%82%E6%B1%A0%E4%BA%94%E5%88%97/" title="11｜需求收集与管理：三种形式、三问骨架，和给 AI 需求加的五列"><img class="cover" src="/img/requirement-pool/forms.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-24</div><div class="title">11｜需求收集与管理：三种形式、三问骨架，和给 AI 需求加的五列</div></div></a></div><div><a href="/2026/12/25/12-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90-WHY%E6%A0%B8%E5%BF%83%E4%B8%89%E6%9D%A1%E4%BB%B6%E7%AD%9B%E5%AD%90%E4%B8%8EAI%E9%9C%80%E6%B1%82%E6%88%90%E6%9C%AC%E9%87%8D%E7%AE%97/" title="12｜需求分析：WHY 是核心，三条件是筛子，AI 需求的优先级要重算"><img class="cover" src="/img/requirement-analysis/judge.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-25</div><div class="title">12｜需求分析：WHY 是核心，三条件是筛子，AI 需求的优先级要重算</div></div></a></div><div><a href="/2026/12/30/17-%E7%94%A8AI%E5%81%9A%E9%9C%80%E6%B1%82%E6%94%B6%E9%9B%86%E5%88%86%E6%9E%90%E4%B8%8E%E6%96%B9%E6%A1%88%E8%AE%BE%E8%AE%A1-%E4%B8%89%E6%AE%B5%E5%B7%A5%E4%BD%9C%E6%B5%81%E5%85%B1%E7%94%A8%E4%B8%80%E4%B8%AA%E9%AA%A8%E6%9E%B6/" title="17｜用 AI 做需求收集、分析与方案设计：三段工作流共用一个骨架"><img class="cover" src="/img/ai-workflow/skeleton.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-30</div><div class="title">17｜用 AI 做需求收集、分析与方案设计：三段工作流共用一个骨架</div></div></a></div><div><a href="/2027/01/01/19-%E5%86%85%E5%AE%B9%E4%BA%A7%E5%93%81%E6%A8%A1%E5%9E%8B-%E4%B8%89%E8%A7%92%E8%89%B2%E4%B8%89%E7%AB%AF%E4%B8%8E%E5%9B%9B%E6%AE%B5%E9%93%BE%E6%9D%A1/" title="19｜内容产品模型：三角色三端架构，与生产-审核-分发-消费四段链条"><img class="cover" src="/img/content-model/chain.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="title">19｜内容产品模型：三角色三端架构，与生产-审核-分发-消费四段链条</div></div></a></div><div><a href="/2027/01/02/20-%E7%94%A8%E6%88%B7%E7%AB%AF%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1-%E4%BA%94%E5%A4%A7%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD%E4%B8%8E%E4%B8%89%E7%A7%8D%E5%88%86%E5%8F%91%E8%A7%84%E5%88%99/" title="20｜用户端产品设计：一条推导链拆出五大功能，三种分发规则落到推送细节"><img class="cover" src="/img/user-app/dispatch.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-02</div><div class="title">20｜用户端产品设计：一条推导链拆出五大功能，三种分发规则落到推送细节</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">137</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%BB%8E%E7%9C%9F%E5%AE%9E%E4%B8%9A%E5%8A%A1%E9%97%AE%E9%A2%98%E5%87%BA%E5%8F%91%EF%BC%9A%E4%BA%94%E4%B8%AA%E5%BF%85%E9%A1%BB%E5%9B%9E%E7%AD%94%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-number">1.</span> <span class="toc-text">一、从真实业务问题出发：五个必须回答的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E8%BF%98%E5%8E%9F%E4%BC%A0%E7%BB%9F%E6%B5%81%E7%A8%8B%EF%BC%9A%E9%A1%B5%E9%9D%A2-4-%E6%AD%A5-vs-%E4%BB%BB%E5%8A%A1%E9%93%BE-10-%E7%8E%AF"><span class="toc-number">2.</span> <span class="toc-text">二、还原传统流程：页面 4 步 vs 任务链 10 环</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%B8%8D%E6%98%AF%E6%89%80%E6%9C%89%E9%97%AE%E9%A2%98%E9%83%BD%E8%AF%A5%E4%BA%A4%E7%BB%99-AI%EF%BC%9A%E4%B8%89%E5%88%86%E7%B1%BB"><span class="toc-number">3.</span> <span class="toc-text">三、不是所有问题都该交给 AI：三分类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E8%B0%83%E7%94%A8%E4%B8%83%E9%97%AE%EF%BC%9A%E6%8A%8A%E2%80%9DAI-%E5%88%9B%E4%BD%9C%E2%80%9D%E6%8B%86%E6%88%90%E4%BA%94%E4%B8%AA%E6%A8%A1%E5%9E%8B%E4%BB%BB%E5%8A%A1"><span class="toc-number">4.</span> <span class="toc-text">四、调用七问：把”AI 创作”拆成五个模型任务</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%BD%A2%E6%88%90%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%EF%BC%9A%E6%9C%80%E5%B0%8F%E9%97%AD%E7%8E%AF-%E9%9D%9E%E8%8C%83%E5%9B%B4"><span class="toc-number">5.</span> <span class="toc-text">五、形成改造范围：最小闭环 + 非范围</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E6%9C%AC%E7%AF%87%E5%B0%8F%E7%BB%93"><span class="toc-number">6.</span> <span class="toc-text">六、本篇小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"><img src="/img/aivtest/accept.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点"/></a><div class="content"><a class="title" href="/2027/01/11/29-AI%E4%BA%A7%E5%93%81%E6%B5%8B%E8%AF%95%E5%92%8C%E9%AA%8C%E6%94%B6-%E8%BE%B9%E7%95%8C%E5%9C%B0%E5%9B%BE%E5%9B%9B%E6%A1%A3%E4%B8%8E%E4%B8%8A%E7%BA%BF%E5%90%8E%E5%85%AD%E6%9C%BA%E5%88%B6/" title="29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点">29｜AI 产品测试和验收：能力边界地图四档定性，上线不是终点而是监控起点</a><time datetime="2027-01-11T00:00:00.000Z" title="发表于 2027-01-11 08:00:00">2027-01-11</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"><img src="/img/aidemo/pipeline.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文"/></a><div class="content"><a class="title" href="/2027/01/10/28-AI%E4%BA%A7%E5%93%81%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%E4%B8%8EHTMLDemo-%E5%85%88%E8%AE%BE%E8%AE%A1%E5%86%8D%E6%8A%8A%E8%AE%BE%E8%AE%A1%E5%8F%98%E4%B8%8A%E4%B8%8B%E6%96%87/" title="28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文">28｜AI 产品设计文档与 HTML Demo：先完成产品设计，再把它变成开发上下文</a><time datetime="2027-01-10T00:00:00.000Z" title="发表于 2027-01-10 08:00:00">2027-01-10</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"><img src="/img/aichain/chain.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计"/></a><div class="content"><a class="title" href="/2027/01/09/27-%E5%A4%A7%E6%A8%A1%E5%9E%8BAPI%E6%8E%A5%E5%85%A5%E4%B8%8E%E8%B0%83%E7%94%A8%E9%93%BE-%E5%8D%81%E4%B8%AA%E8%8A%82%E7%82%B9%E6%A8%A1%E5%9E%8B%E5%8F%AA%E5%8D%A0%E4%B8%80%E4%B8%AA/" title="27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计">27｜大模型 API 接入与产品调用链：十个节点模型只占一个，其余九个都是产品设计</a><time datetime="2027-01-09T00:00:00.000Z" title="发表于 2027-01-09 08:00:00">2027-01-09</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"><img src="/img/aitest/matrix.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据"/></a><div class="content"><a class="title" href="/2027/01/08/26-%E6%99%BA%E8%83%BD%E5%88%9B%E4%BD%9C%E4%BB%BB%E5%8A%A1%E9%AA%8C%E8%AF%81%E4%B8%8E%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B-%E4%B8%80%E6%AC%A1%E4%B8%8D%E9%94%99%E7%9A%84%E5%9B%9E%E7%AD%94%E4%B8%8D%E7%AE%97%E8%AF%81%E6%8D%AE/" title="26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据">26｜智能创作任务验证与模型选型：一次不错的回答，不构成选型证据</a><time datetime="2027-01-08T00:00:00.000Z" title="发表于 2027-01-08 08:00:00">2027-01-08</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"><img src="/img/aidiagnose/classify.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的"/></a><div class="content"><a class="title" href="/2027/01/07/25-%E4%BC%A0%E7%BB%9F%E5%86%85%E5%AE%B9%E5%88%9B%E4%BD%9C%E6%B5%81%E7%A8%8B%E8%AF%8A%E6%96%AD-AI%E6%94%B9%E9%80%A0%E8%8C%83%E5%9B%B4%E6%98%AF%E8%AF%8A%E6%96%AD%E5%87%BA%E6%9D%A5%E7%9A%84/" title="25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的">25｜传统内容创作流程诊断：页面只是流程的最后一段，AI 改造范围是诊断出来的</a><time datetime="2027-01-07T00:00:00.000Z" title="发表于 2027-01-07 08:00:00">2027-01-07</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

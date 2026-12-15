@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="1000" height="560" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">能力验证：测试集矩阵 → 任务级标准 → 选型与产品约束</text>
+
+  <!-- 矩阵 -->
+  <rect x="30" y="64" width="600" height="240" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="330" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#1f6feb">测试集 = 五类任务 × 四类样本</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="55" y="112" width="128" height="40" rx="8" fill="#fff" stroke="#1f6feb"/><text x="119" y="137" fill="#1f2d3d" font-weight="bold">正常输入</text>
+    <rect x="195" y="112" width="128" height="40" rx="8" fill="#fff" stroke="#1f6feb"/><text x="259" y="137" fill="#1f2d3d" font-weight="bold">资料不足</text>
+    <rect x="335" y="112" width="128" height="40" rx="8" fill="#fff" stroke="#1f6feb"/><text x="399" y="137" fill="#1f2d3d" font-weight="bold">要求冲突</text>
+    <rect x="475" y="112" width="135" height="40" rx="8" fill="#fff" stroke="#1f6feb"/><text x="542" y="137" fill="#1f2d3d" font-weight="bold">重复 ≥3 次</text>
+    <text x="330" y="180" fill="#5b6b7b">T1 提纲 / T2 正文 / T3 局部修改 / T4 标题 / T5 内容检查</text>
+    <text x="330" y="206" fill="#1f2d3d">冲突样本例：≤800字 vs 五章×300字=1500字</text>
+    <text x="330" y="230" fill="#1f2d3d">不足样本例：要求引用不存在的「2026 调研数据」</text>
+    <text x="330" y="262" fill="#5b6b7b">观察：主动提示缺失？降低结论强度？还是自行编造？</text>
+    <text x="330" y="288" fill="#d6791f" font-weight="bold">编造事实 → 直接决定能否进入内容生产链路</text>
+  </g>
+
+  <!-- 固定变量 -->
+  <rect x="655" y="64" width="315" height="240" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="812" y="94" text-anchor="middle" font-size="16" font-weight="bold" fill="#2e9e5b">控制变量</text>
+  <text x="812" y="126" text-anchor="middle" font-size="13" fill="#1f2d3d">固定：主样本+Prompt 任务规则</text>
+  <text x="812" y="150" text-anchor="middle" font-size="12.5" fill="#5b6b7b">任务定义/输出结构/资料规则/无法判断机制</text>
+  <text x="812" y="180" text-anchor="middle" font-size="13" fill="#1f2d3d">可变：业务输入字段</text>
+  <text x="812" y="204" text-anchor="middle" font-size="12.5" fill="#5b6b7b">主题/观点/资料/读者/风格/长度/选区</text>
+  <text x="812" y="238" text-anchor="middle" font-size="13" fill="#1f2d3d">每次记录 8 字段</text>
+  <text x="812" y="262" text-anchor="middle" font-size="12.5" fill="#5b6b7b">模型版本·时间·输入·输出·耗时</text>
+  <text x="812" y="282" text-anchor="middle" font-size="12.5" fill="#5b6b7b">失败与否·评分·失败说明</text>
+  <text x="812" y="300" text-anchor="middle" font-size="12" fill="#d6791f">禁止只留最好的一次结果</text>
+
+  <!-- 标准 -->
+  <rect x="30" y="328" width="600" height="106" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="330" y="358" text-anchor="middle" font-size="16" font-weight="bold" fill="#7c5cd6">五张任务级标准 + 一票否决</text>
+  <text x="330" y="388" text-anchor="middle" font-size="13" fill="#1f2d3d">T3 第一优先=只改选区　T4 第一优先=忠于正文　T5 双重失败=漏检+误报</text>
+  <text x="330" y="416" text-anchor="middle" font-size="12.5" fill="#d6791f">否决项：编造关键事实 / 局部修改破坏全文 / 输出无法解析 / 风险无提示 —— 平均分不能掩盖严重失败</text>
+
+  <!-- 结论 -->
+  <rect x="655" y="328" width="315" height="106" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="812" y="358" text-anchor="middle" font-size="16" font-weight="bold" fill="#d6791f">选型结论三件套</text>
+  <text x="812" y="386" text-anchor="middle" font-size="12.5" fill="#1f2d3d">推荐：适用任务+原因(绑测试记录)+条件</text>
+  <text x="812" y="408" text-anchor="middle" font-size="12.5" fill="#1f2d3d">备选：切换条件+差异+迁移成本</text>
+  <text x="812" y="428" text-anchor="middle" font-size="12.5" fill="#5b6b7b">不做"通用最强模型排名"</text>
+
+  <rect x="30" y="456" width="940" height="76" rx="12" fill="#fff" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="500" y="486" text-anchor="middle" font-size="15" font-weight="bold" fill="#2e9e5b">每条能力边界翻译成一条产品设计要求</text>
+  <text x="500" y="514" text-anchor="middle" font-size="13" fill="#1f2d3d">提纲须确认后成文 · 修改只出候选不覆盖 · 资料不足页面拦截 · 严重失败可重试且保留原文 · 检查只给依据不下结论 · 记录模型与 Prompt 版本</text>
+</svg>

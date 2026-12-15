@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">产品调用链：十个节点，模型只占一个</text>
+
+  <g font-size="12" text-anchor="middle">
+    <rect x="26" y="70" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="101" y="90" fill="#1f2d3d">页面收集输入</text><text x="101" y="108" fill="#1f6feb">系统</text>
+    <rect x="186" y="70" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="261" y="90" fill="#1f2d3d">前端提交请求</text><text x="261" y="108" fill="#1f6feb">系统</text>
+    <rect x="346" y="70" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="421" y="90" fill="#1f2d3d">后端校验整理</text><text x="421" y="108" fill="#1f6feb">系统</text>
+    <rect x="506" y="70" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="581" y="90" fill="#1f2d3d">组装 Prompt</text><text x="581" y="108" fill="#1f6feb">系统</text>
+    <rect x="666" y="70" width="150" height="46" rx="9" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2.5"/><text x="741" y="90" fill="#1f2d3d" font-weight="bold">调用模型 API</text><text x="741" y="108" fill="#2e9e5b">模型 · 唯一节点</text>
+    <rect x="826" y="70" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="901" y="90" fill="#1f2d3d">接收结果</text><text x="901" y="108" fill="#1f6feb">系统</text>
+    <rect x="826" y="140" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="901" y="160" fill="#1f2d3d">解析与校验</text><text x="901" y="178" fill="#1f6feb">系统</text>
+    <rect x="666" y="140" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="741" y="160" fill="#1f2d3d">页面展示</text><text x="741" y="178" fill="#1f6feb">系统</text>
+    <rect x="506" y="140" width="150" height="46" rx="9" fill="#fdf1e3" stroke="#d6791f" stroke-width="2.5"/><text x="581" y="160" fill="#1f2d3d" font-weight="bold">用户确认</text><text x="581" y="178" fill="#d6791f">人工</text>
+    <rect x="346" y="140" width="150" height="46" rx="9" fill="#fff" stroke="#1f6feb" stroke-width="2"/><text x="421" y="160" fill="#1f2d3d">保存业务记录</text><text x="421" y="178" fill="#1f6feb">系统</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2">
+    <line x1="176" y1="93" x2="186" y2="93" marker-end="url(#ar6)"/>
+    <line x1="336" y1="93" x2="346" y2="93" marker-end="url(#ar6)"/>
+    <line x1="496" y1="93" x2="506" y2="93" marker-end="url(#ar6)"/>
+    <line x1="656" y1="93" x2="666" y2="93" marker-end="url(#ar6)"/>
+    <line x1="816" y1="93" x2="826" y2="93" marker-end="url(#ar6)"/>
+    <path d="M901,116 L901,140" fill="none" stroke="#5b6b7b" stroke-width="2" marker-end="url(#ar6)"/>
+    <line x1="826" y1="163" x2="816" y2="163" marker-end="url(#ar6)"/>
+    <line x1="666" y1="163" x2="656" y2="163" marker-end="url(#ar6)"/>
+    <line x1="506" y1="163" x2="496" y2="163" marker-end="url(#ar6)"/>
+  </g>
+
+  <rect x="26" y="212" width="470" height="150" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+  <text x="261" y="242" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1f6feb">一次请求 = URL + Headers + Body</text>
+  <text x="261" y="272" text-anchor="middle" font-size="13" fill="#1f2d3d">API Key＝权限+费用 → 只放受控后端，写前端＝公开</text>
+  <text x="261" y="298" text-anchor="middle" font-size="13" fill="#1f2d3d">system 管长期规则 · user 管本次任务 · 历史有选择地带</text>
+  <text x="261" y="324" text-anchor="middle" font-size="13" fill="#1f2d3d">响应五类：内容/状态/标识/用量/错误 → 都要进产品设计</text>
+  <text x="261" y="350" text-anchor="middle" font-size="12.5" fill="#5b6b7b">给人读用文本(Markdown)，给程序用用结构，结构必须校验</text>
+
+  <rect x="506" y="212" width="468" height="150" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="740" y="242" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#7c5cd6">字段不是 Prompt：三层映射</text>
+  <text x="740" y="272" text-anchor="middle" font-size="13" fill="#1f2d3d">页面字段(topic/资料/读者…) → 业务接口字段 → Prompt 变量</text>
+  <text x="740" y="298" text-anchor="middle" font-size="13" fill="#1f2d3d">creator_id 只进业务记录，不进模型请求</text>
+  <text x="740" y="324" text-anchor="middle" font-size="13" fill="#1f2d3d">缺失字段先由产品拦截：规则能拦的不让模型碰运气</text>
+  <text x="740" y="350" text-anchor="middle" font-size="12.5" fill="#5b6b7b">系统 Prompt 五模块：角色/资料规则/诚实机制/任务区分/边界声明</text>
+
+  <rect x="26" y="386" width="948" height="150" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="500" y="416" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e9e5b">四类业务调用 × 状态与异常</text>
+  <text x="500" y="446" text-anchor="middle" font-size="13" fill="#1f2d3d">提纲：确认后才成文 · 正文：重生成不得覆盖已编辑 · 修改：返回候选限选区 · 检查：给依据不下结论</text>
+  <text x="500" y="474" text-anchor="middle" font-size="13" fill="#1f2d3d">八状态全景：未开始/校验失败/请求中/流式生成/成功待确认/已采用/取消/失败 —— 页面不能只有按钮和结果</text>
+  <text x="500" y="502" text-anchor="middle" font-size="13" fill="#d6791f">三个版本必须留痕：模型原稿 · 人工稿 · 当前采用 —— AI 产物可再生，人的编辑成果不可再生</text>
+</svg>
