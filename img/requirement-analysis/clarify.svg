@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="360" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">需求澄清：WHY 是核心，其余三项是它的投影</text>
+
+  <rect x="300" y="56" width="300" height="86" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="450" y="86" font-size="15" font-weight="700" fill="#9d2350" text-anchor="middle">WHY　为什么会有这个需求</text>
+  <text x="450" y="112" font-size="12.5" fill="#6b7280" text-anchor="middle">澄清的本质就是弄清需求方的动机</text>
+  <text x="450" y="132" font-size="12.5" fill="#b91c1c" text-anchor="middle">答不出 WHY，后面三项都是空转</text>
+
+  <g font-size="12.5">
+    <rect x="36" y="170" width="270" height="104" rx="12" fill="#eef4ff" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="56" y="196" font-size="14" font-weight="700" fill="#1e40af">WHO　谁</text>
+    <text x="56" y="220" fill="#4b5569">使用者是谁 / 谁提的</text>
+    <text x="56" y="242" fill="#4b5569">关键追问：他的角色是否</text>
+    <text x="56" y="262" fill="#4b5569">代表真实受影响的人群</text>
+
+    <rect x="315" y="170" width="270" height="104" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+    <text x="335" y="196" font-size="14" font-weight="700" fill="#166534">WHAT　什么问题</text>
+    <text x="335" y="220" fill="#4b5569">在什么场景下、做什么时</text>
+    <text x="335" y="242" fill="#4b5569">遇到了问题；最常见的是</text>
+    <text x="335" y="262" fill="#166534">这一项"目前不确定"</text>
+
+    <rect x="594" y="170" width="270" height="104" rx="12" fill="#fdf3e0" stroke="#d7921f" stroke-width="2"/>
+    <text x="614" y="196" font-size="14" font-weight="700" fill="#92500c">HOW　现在怎么解决</text>
+    <text x="614" y="220" fill="#6b7280">信息量最大的一项：</text>
+    <text x="614" y="242" fill="#6b7280">对方的土办法就是产品</text>
+    <text x="614" y="262" fill="#92500c">真正要替代的对象</text>
+  </g>
+
+  <g stroke="#94a3b8" stroke-width="2" fill="none">
+    <path d="M330 142 L171 170" marker-end="url(#a)"/>
+    <path d="M450 142 L450 170" marker-end="url(#a)"/>
+    <path d="M570 142 L729 170" marker-end="url(#a)"/>
+  </g>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+
+  <rect x="36" y="288" width="828" height="56" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="312" font-size="13" font-weight="700" fill="#334155">两个时机：收集需求时（面对面，当场追问，其实已在分析）　·　收集需求后（反馈类无法当场问，定期集中处理）</text>
+  <text x="56" y="334" font-size="12.5" fill="#475569">澄清手段就是收集手段：用户访谈、实地调研、竞品分析 —— 澄清与分析不是两个阶段，是同一动作的两次记录。</text>
+</svg>
