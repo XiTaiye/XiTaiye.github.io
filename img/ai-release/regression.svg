@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390" font-family="Microsoft YaHei, PingFang SC, Helvetica, Arial, sans-serif">
+  <rect width="900" height="390" fill="white"/>
+  <text x="36" y="34" font-size="21" font-weight="700" fill="#1f2937">最大的流程缺口：AI 项目里一半的变更根本不碰代码</text>
+
+  <rect x="36" y="54" width="520" height="200" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="80" font-size="14" font-weight="700" fill="#334155">回归测试的定义要扩容</text>
+  <text x="56" y="104" font-size="12.5" fill="#475569">课件原义：修改了旧代码后重新测试，确认没引入新错误</text>
+  <g font-size="12.5">
+    <rect x="56" y="116" width="230" height="30" rx="6" fill="#e3f0e8" stroke="#2f9e5f"/><text x="171" y="136" text-anchor="middle" fill="#166534">改代码　→　传统流程会触发</text>
+    <rect x="296" y="116" width="244" height="30" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="418" y="136" text-anchor="middle" fill="#b91c1c">改 prompt　→　不触发，但效果会变</text>
+    <rect x="56" y="152" width="230" height="30" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="171" y="172" text-anchor="middle" fill="#b91c1c">换模型档位　→　不触发</text>
+    <rect x="296" y="152" width="244" height="30" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="418" y="172" text-anchor="middle" fill="#b91c1c">更新知识库　→　不触发</text>
+    <rect x="56" y="188" width="230" height="30" rx="6" fill="#fef2f2" stroke="#dc2626"/><text x="171" y="208" text-anchor="middle" fill="#b91c1c">调检索阈值 / topK　→　不触发</text>
+    <rect x="296" y="188" width="244" height="30" rx="6" fill="#fdf3e0" stroke="#d7921f"/><text x="418" y="208" text-anchor="middle" fill="#92500c">供应商侧模型下线　→ 无人触发</text>
+  </g>
+  <text x="56" y="242" font-size="12.5" font-weight="700" fill="#b91c1c">结论：把这四类变更纳入与代码同级的回归要求，否则线上效果退化无人发现。</text>
+
+  <rect x="564" y="54" width="300" height="200" rx="12" fill="#fbe8ef" stroke="#c2417c" stroke-width="2"/>
+  <text x="584" y="80" font-size="14" font-weight="700" fill="#9d2350">回滚要回三件套</text>
+  <text x="584" y="110" font-size="12.5" fill="#6b7280">传统回滚 = 回代码版本</text>
+  <text x="584" y="140" font-size="12.5" fill="#9d2350" font-weight="700">AI 功能回滚 =</text>
+  <text x="584" y="162" font-size="12.5" fill="#6b7280">· 代码版本</text>
+  <text x="584" y="182" font-size="12.5" fill="#6b7280">· prompt / 编排模板版本</text>
+  <text x="584" y="202" font-size="12.5" fill="#6b7280">· 知识库与索引快照</text>
+  <text x="584" y="232" font-size="12" fill="#9d2350">三者必须一起记录版本号，</text>
+  <text x="584" y="248" font-size="12" fill="#9d2350">否则回滚后无法复现问题现场</text>
+
+  <rect x="36" y="268" width="828" height="100" rx="12" fill="#e3f0e8" stroke="#2f9e5f" stroke-width="2"/>
+  <text x="56" y="294" font-size="14" font-weight="700" fill="#166534">项目管理的核心，课件说是"时间 + 质量"，AI 项目要加第三轴：效果</text>
+  <text x="56" y="322" font-size="12.5" fill="#4b5569">质量达标 ≠ 效果达标：代码没 bug、接口都通、页面都对，模型照样可能答不准 —— 而"效果"没有明确的完成时，</text>
+  <text x="56" y="342" font-size="12.5" fill="#4b5569">它是一条需要持续盯的曲线。所以排期时要把<tspan font-weight="700" fill="#166534">"效果调优与评测"列为独立任务并留 buffer</tspan>，不要塞进开发工时里，否则一定被砍。</text>
+</svg>
