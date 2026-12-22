@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><title>31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线 | 2026：明伟的学习笔记</title><meta name="author" content="然后"><meta name="copyright" content="然后"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="阶段三第二篇：把 OpenClaw 接到飞书、企业微信、QQ、钉钉和微信（iOS）五个渠道。逐平台看是琐碎点击教程，抽象出来只有一副骨架——平台端建应用拿凭证、本地端 channels 接凭证走长连接、事件端订阅消息并配对放行。飞书体验最完整（官方插件、一次性导入上百条权限 JSON、长连接免公网回调，新版还支持扫码建应用）；企微要先有企业主体且插件单独装；QQ 扫码即建一行 token 命令接完">
+<meta property="og:type" content="article">
+<meta property="og:title" content="31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线">
+<meta property="og:url" content="http://xitaiye.github.io.git/2027/01/13/31-%E4%BA%94%E6%B8%A0%E9%81%93%E6%8E%A5%E5%85%A5-%E5%9B%9B%E4%B8%AAIM%E5%85%B1%E7%94%A8%E4%B8%89%E6%AE%B5%E5%BC%8F%E9%AA%A8%E6%9E%B6/index.html">
+<meta property="og:site_name" content="2026：明伟的学习笔记">
+<meta property="og:description" content="阶段三第二篇：把 OpenClaw 接到飞书、企业微信、QQ、钉钉和微信（iOS）五个渠道。逐平台看是琐碎点击教程，抽象出来只有一副骨架——平台端建应用拿凭证、本地端 channels 接凭证走长连接、事件端订阅消息并配对放行。飞书体验最完整（官方插件、一次性导入上百条权限 JSON、长连接免公网回调，新版还支持扫码建应用）；企微要先有企业主体且插件单独装；QQ 扫码即建一行 token 命令接完">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://xitaiye.github.io.git/img/openclaw-channel/skeleton.svg">
+<meta property="article:published_time" content="2027-01-13T00:00:00.000Z">
+<meta property="article:modified_time" content="2027-01-13T00:00:00.000Z">
+<meta property="article:author" content="然后">
+<meta property="article:tag" content="Agent">
+<meta property="article:tag" content="OpenClaw">
+<meta property="article:tag" content="渠道接入">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://xitaiye.github.io.git/img/openclaw-channel/skeleton.svg"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://xitaiye.github.io.git/2027/01/13/31-%E4%BA%94%E6%B8%A0%E9%81%93%E6%8E%A5%E5%85%A5-%E5%9B%9B%E4%B8%AAIM%E5%85%B1%E7%94%A8%E4%B8%89%E6%AE%B5%E5%BC%8F%E9%AA%A8%E6%9E%B6/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/flickr-justified-gallery/dist/fjGallery.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  }
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2027-01-13 08:00:00'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(win=>{
+    win.saveToLocal = {
+      set: function setWithExpiry(key, value, ttl) {
+        if (ttl === 0) return
+        const now = new Date()
+        const expiryDay = ttl * 86400000
+        const item = {
+          value: value,
+          expiry: now.getTime() + expiryDay,
+        }
+        localStorage.setItem(key, JSON.stringify(item))
+      },
+
+      get: function getWithExpiry(key) {
+        const itemStr = localStorage.getItem(key)
+
+        if (!itemStr) {
+          return undefined
+        }
+        const item = JSON.parse(itemStr)
+        const now = new Date()
+
+        if (now.getTime() > item.expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return item.value
+      }
+    }
+  
+    win.getScript = url => new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = url
+      script.async = true
+      script.onerror = reject
+      script.onload = script.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        script.onload = script.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(script)
+    })
+  
+    win.getCSS = (url,id = false) => new Promise((resolve, reject) => {
+      const link = document.createElement('link')
+      link.rel = 'stylesheet'
+      link.href = url
+      if (id) link.id = id
+      link.onerror = reject
+      link.onload = link.onreadystatechange = function() {
+        const loadState = this.readyState
+        if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+        link.onload = link.onreadystatechange = null
+        resolve()
+      }
+      document.head.appendChild(link)
+    })
+  
+      win.activateDarkMode = function () {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = function () {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+          if (t === 'dark') activateDarkMode()
+          else if (t === 'light') activateLightMode()
+        
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+    const detectApple = () => {
+      if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="/img/avator.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">190</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">142</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url('/./img/java.jpg')"><nav id="nav"><span id="blog-info"><a href="/" title="2026：明伟的学习笔记"><img class="site-icon" src="/img/logo.png"/><span class="site-name">2026：明伟的学习笔记</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-13T00:00:00.000Z" title="发表于 2027-01-13 08:00:00">2027-01-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-13T00:00:00.000Z" title="更新于 2027-01-13 08:00:00">2027-01-13</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI/">AI</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><blockquote>
+<p>系列第三十一篇。龙虾装在电脑上，但你 most 的时间在手机里——这一课解决<strong>离开电脑怎么继续指挥智能体</strong>。<br>课件把飞书、企微、QQ、钉钉、微信五个渠道逐个截图点了数十屏；如果照着抄，这是一篇低价值流水账。但把五个渠道摆在一起看，<strong>它们共用同一副骨架</strong>——这才是值得写下来的东西。</p>
+</blockquote>
+<h2 id="一、三段式骨架：所有渠道都是这三步"><a href="#一、三段式骨架：所有渠道都是这三步" class="headerlink" title="一、三段式骨架：所有渠道都是这三步"></a>一、三段式骨架：所有渠道都是这三步</h2><p><img src="/img/openclaw-channel/skeleton.svg" alt="渠道接入骨架"></p>
+<p><strong>① 平台端建”人设”<strong>：去对应开放平台创建应用&#x2F;机器人，拿到</strong>一对凭证</strong>（飞书&#x2F;QQ 是 App ID+Secret，企微是 BotID+Secret，钉钉是 Client ID+Secret）。飞书和钉钉还需要一步<strong>权限配置</strong>——飞书的做法很聪明：与其在界面上勾选上百个权限来回翻页，不如<strong>准备一段权限 JSON 一次性导入</strong>（消息、通讯录、云文档、知识库全套），为后续”让龙虾直接操作飞书文档”铺路。</p>
+<p><strong>② 本地端接”线”<strong>：<code>openclaw channels add</code>（或 <code>configure</code> 进 Channels 模块），选渠道、下载对应插件、粘贴凭证。连接模式统一选</strong>长连接（WebSocket）</strong>——这意味着<strong>你的电脑不需要公网 IP、不需要域名回调</strong>，本机网关主动连出去，这是个人部署能跑通 IM 机器人的关键技术前提。</p>
+<p><strong>③ 事件端开”闸”<strong>：回平台配事件订阅（还是长连接），添加”接收消息&#x2F;消息已读&#x2F;机器人入群&#x2F;被移出群”四类事件，</strong>发布版本</strong>生效。然后在 IM 里给机器人发第一句话，它会回你一个<strong>配对码</strong>，终端执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">openclaw pairing approve feishu XXXXXXXX</span><br></pre></td></tr></table></figure>
+
+<p>配对成功，这个会话才真正打通。</p>
+<h2 id="二、配对闸门：IM-接入的安全主线"><a href="#二、配对闸门：IM-接入的安全主线" class="headerlink" title="二、配对闸门：IM 接入的安全主线"></a>二、配对闸门：IM 接入的安全主线</h2><p>值得单独说透的是第三步的 pairing。机器人一旦接入 IM，理论上<strong>所有能搜到它的人都可能在指挥你的智能体</strong>——而它手里有你的文件系统和终端。pairing 的回答是：<strong>默认不响应陌生人</strong>，主人亲手 approve 过的会话才放行；群聊默认<strong>被 @ 才响应</strong>（require mention）。</p>
+<p>这就是阶段二 1-4 课”真用户管状态”的 Agent 版：会话也要有准入与状态。配套体验项是流式输出开关（<code>channels.feishu.streaming true</code>），打开后回复逐字上屏，和原生聊天体验对齐。</p>
+<h2 id="三、五渠道的差异化速览"><a href="#三、五渠道的差异化速览" class="headerlink" title="三、五渠道的差异化速览"></a>三、五渠道的差异化速览</h2><table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>特殊点</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>飞书</td>
+<td>官方插件内置、权限 JSON 批量导入、长连接免回调、<strong>新版支持扫码一键建应用</strong></td>
+<td>体验最完整，主推</td>
+</tr>
+<tr>
+<td>企业微信</td>
+<td>需企业主体（个人可先注册一个）、插件要单独 <code>plugins install</code>、可见范围控制谁能用</td>
+<td>完整</td>
+</tr>
+<tr>
+<td>QQ</td>
+<td>开放平台扫码即建机器人，自动给凭证；<code>channels add --channel qqbot --token &quot;ID:Secret&quot;</code> 一行接完；支持富消息类型</td>
+<td>完整，门槛最低</td>
+</tr>
+<tr>
+<td>钉钉</td>
+<td>要建组织；机器人卡片 + 3 项权限（AI 卡片流式&#x2F;写实例&#x2F;机器人群发）；配置写进 <code>openclaw.json</code> 的 channels+gateway 两段</td>
+<td>完整，配置最重</td>
+</tr>
+<tr>
+<td>微信（个人号）</td>
+<td>官方 CLI 适配器 <code>npx ...weixin-cli install</code> + 扫码授权；<strong>仅 iOS 微信 8.0.70 + OpenClaw 2026.3.13 验证过</strong></td>
+<td>尝鲜，版本敏感</td>
+</tr>
+</tbody></table>
+<p>钉钉那步”改配置文件”有两种姿势，都是好素材：<strong>手改</strong>（注意 JSON 逗号、英文标点，追加到已有 gateway 节点下）或<strong>把参考配置段直接发给龙虾让它自己改、改完自己校验</strong>——后者是”让 AI 操作自己配置”的范式初体验，33 篇 OPC 会大量复用。</p>
+<p>微信渠道则是一堂<strong>能力边界</strong>的活教材：课件明确写死”只在该旧版本测试通过，最新版有问题”——想用它就得 <code>--version</code> 钉住旧版（30 篇安装时留的伏笔在这兑现）。这正是阶段一第 03 课”三个可用层级”的日常版：官方演示可行 ≠ 你的环境可用，边界要自己验证并记录。</p>
+<h2 id="四、本篇小结"><a href="#四、本篇小结" class="headerlink" title="四、本篇小结"></a>四、本篇小结</h2><ol>
+<li>五渠道一副骨架：平台建应用拿凭证 → 本地 channels 接长连接 → 事件订阅+发布 → pairing 配对放行；</li>
+<li>长连接是个人部署接入 IM 的命门：免公网 IP、免域名回调；</li>
+<li>配对与@响应是 Agent 的会话准入机制——智能体接进 IM 的那一刻，安全模型就要跟上；</li>
+<li>飞书优先（插件+扫码建应用最顺滑），企微&#x2F;QQ&#x2F;钉钉各有前置条件，微信按版本钉死谨慎尝鲜。</li>
+</ol>
+<p>下一篇进入”养龙虾”案例：五个实战里，提示词就是 PRD，质量标准就是验收条款。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Agent/">Agent</a><a class="post-meta__tags" href="/tags/OpenClaw/">OpenClaw</a><a class="post-meta__tags" href="/tags/%E6%B8%A0%E9%81%93%E6%8E%A5%E5%85%A5/">渠道接入</a></div><div class="post_share"></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/2027/01/14/32-%E5%85%BB%E9%BE%99%E8%99%BE%E4%BA%94%E6%A1%88%E4%BE%8B-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8D%B3PRD%E8%B4%A8%E9%87%8F%E7%BA%BF%E5%8D%B3%E9%AA%8C%E6%94%B6/" title="32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款"><img class="cover" src="/img/openclaw-cases/template.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款</div></div></a></div><div class="next-post pull-right"><a href="/2027/01/12/30-OpenClaw%E9%83%A8%E7%BD%B2%E4%B8%8E%E4%B8%83%E4%B8%AA%E8%BA%AB%E4%BB%BD%E6%96%87%E4%BB%B6-%E8%A3%85%E5%AE%8C%E5%8F%AA%E6%98%AF%E8%83%BD%E5%AF%B9%E8%AF%9D/" title="30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工"><img class="cover" src="/img/openclaw-base/files.svg" onerror="onerror=null;src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工</div></div></a></div></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><div><a href="/2027/01/12/30-OpenClaw%E9%83%A8%E7%BD%B2%E4%B8%8E%E4%B8%83%E4%B8%AA%E8%BA%AB%E4%BB%BD%E6%96%87%E4%BB%B6-%E8%A3%85%E5%AE%8C%E5%8F%AA%E6%98%AF%E8%83%BD%E5%AF%B9%E8%AF%9D/" title="30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工"><img class="cover" src="/img/openclaw-base/files.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-12</div><div class="title">30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工</div></div></a></div><div><a href="/2027/01/14/32-%E5%85%BB%E9%BE%99%E8%99%BE%E4%BA%94%E6%A1%88%E4%BE%8B-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8D%B3PRD%E8%B4%A8%E9%87%8F%E7%BA%BF%E5%8D%B3%E9%AA%8C%E6%94%B6/" title="32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款"><img class="cover" src="/img/openclaw-cases/template.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-14</div><div class="title">32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款</div></div></a></div><div><a href="/2027/01/15/33-%E4%B8%80%E4%BA%BA%E5%85%AC%E5%8F%B8OPC-%E5%9B%9B%E5%9D%97%E9%85%8D%E7%BD%AE%E8%B7%91%E9%80%9A%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/" title="33｜一人公司 OPC：五个 agent 一个飞书群，四块配置跑通多智能体协同"><img class="cover" src="/img/openclaw-opc/configmap.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-15</div><div class="title">33｜一人公司 OPC：五个 agent 一个飞书群，四块配置跑通多智能体协同</div></div></a></div><div><a href="/2027/01/16/34-OpenClaw%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E4%B8%8E%E8%B8%A9%E5%9D%91-doctor%E4%BD%93%E6%A3%80%E4%B8%8E%E4%B8%A4%E9%81%93%E5%AE%89%E5%85%A8%E9%98%80/" title="34｜OpenClaw 命令速查与踩坑集锦：doctor 是体检中心，配对与校验是两道安全阀"><img class="cover" src="/img/openclaw-ops/cheatsheet.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-16</div><div class="title">34｜OpenClaw 命令速查与踩坑集锦：doctor 是体检中心，配对与校验是两道安全阀</div></div></a></div><div><a href="/2026/12/14/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%BA%94%E7%94%A8%E6%80%8E%E4%B9%88%E9%80%89%E5%9E%8B-%E4%B8%89%E5%B1%82%E7%BB%93%E6%9E%84%E8%83%BD%E5%8A%9B%E9%98%B6%E6%A2%AF%E4%B8%8E%E4%BA%94%E4%B8%AA%E5%86%B3%E7%AD%96%E9%97%AE%E9%A2%98/" title="03｜大模型应用怎么选型：三层结构、能力阶梯与五个决策问题"><img class="cover" src="/img/llm-ladder/arch.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-16</div><div class="title">03｜大模型应用怎么选型：三层结构、能力阶梯与五个决策问题</div></div></a></div><div><a href="/2026/12/23/10-Agent%E5%9F%BA%E7%A1%80%E8%AE%A4%E7%9F%A5-%E4%BA%94%E8%A6%81%E7%B4%A0%E6%89%A7%E8%A1%8C%E5%BE%AA%E7%8E%AF%E4%B8%8E%E5%9B%9B%E6%9D%A1%E4%BC%98%E5%8A%BF%E7%9A%84%E4%BB%A3%E4%BB%B7/" title="10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单"><img class="cover" src="/img/agent-basics/parts.svg" alt="cover"><div class="content is-center"><div class="date"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-23</div><div class="title">10｜Agent 基础认知：五要素、执行循环，以及把优势翻译成风险清单</div></div></a></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="/img/avator.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">然后</div><div class="author-info__description">记录一下，防止遗忘</div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">190</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">142</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">16</div></a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E4%B8%89%E6%AE%B5%E5%BC%8F%E9%AA%A8%E6%9E%B6%EF%BC%9A%E6%89%80%E6%9C%89%E6%B8%A0%E9%81%93%E9%83%BD%E6%98%AF%E8%BF%99%E4%B8%89%E6%AD%A5"><span class="toc-number">1.</span> <span class="toc-text">一、三段式骨架：所有渠道都是这三步</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E9%85%8D%E5%AF%B9%E9%97%B8%E9%97%A8%EF%BC%9AIM-%E6%8E%A5%E5%85%A5%E7%9A%84%E5%AE%89%E5%85%A8%E4%B8%BB%E7%BA%BF"><span class="toc-number">2.</span> <span class="toc-text">二、配对闸门：IM 接入的安全主线</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E4%BA%94%E6%B8%A0%E9%81%93%E7%9A%84%E5%B7%AE%E5%BC%82%E5%8C%96%E9%80%9F%E8%A7%88"><span class="toc-number">3.</span> <span class="toc-text">三、五渠道的差异化速览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%9C%AC%E7%AF%87%E5%B0%8F%E7%BB%93"><span class="toc-number">4.</span> <span class="toc-text">四、本篇小结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2027/01/16/34-OpenClaw%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E4%B8%8E%E8%B8%A9%E5%9D%91-doctor%E4%BD%93%E6%A3%80%E4%B8%8E%E4%B8%A4%E9%81%93%E5%AE%89%E5%85%A8%E9%98%80/" title="34｜OpenClaw 命令速查与踩坑集锦：doctor 是体检中心，配对与校验是两道安全阀"><img src="/img/openclaw-ops/cheatsheet.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="34｜OpenClaw 命令速查与踩坑集锦：doctor 是体检中心，配对与校验是两道安全阀"/></a><div class="content"><a class="title" href="/2027/01/16/34-OpenClaw%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5%E4%B8%8E%E8%B8%A9%E5%9D%91-doctor%E4%BD%93%E6%A3%80%E4%B8%8E%E4%B8%A4%E9%81%93%E5%AE%89%E5%85%A8%E9%98%80/" title="34｜OpenClaw 命令速查与踩坑集锦：doctor 是体检中心，配对与校验是两道安全阀">34｜OpenClaw 命令速查与踩坑集锦：doctor 是体检中心，配对与校验是两道安全阀</a><time datetime="2027-01-16T00:00:00.000Z" title="发表于 2027-01-16 08:00:00">2027-01-16</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/15/33-%E4%B8%80%E4%BA%BA%E5%85%AC%E5%8F%B8OPC-%E5%9B%9B%E5%9D%97%E9%85%8D%E7%BD%AE%E8%B7%91%E9%80%9A%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/" title="33｜一人公司 OPC：五个 agent 一个飞书群，四块配置跑通多智能体协同"><img src="/img/openclaw-opc/configmap.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="33｜一人公司 OPC：五个 agent 一个飞书群，四块配置跑通多智能体协同"/></a><div class="content"><a class="title" href="/2027/01/15/33-%E4%B8%80%E4%BA%BA%E5%85%AC%E5%8F%B8OPC-%E5%9B%9B%E5%9D%97%E9%85%8D%E7%BD%AE%E8%B7%91%E9%80%9A%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93/" title="33｜一人公司 OPC：五个 agent 一个飞书群，四块配置跑通多智能体协同">33｜一人公司 OPC：五个 agent 一个飞书群，四块配置跑通多智能体协同</a><time datetime="2027-01-15T00:00:00.000Z" title="发表于 2027-01-15 08:00:00">2027-01-15</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/14/32-%E5%85%BB%E9%BE%99%E8%99%BE%E4%BA%94%E6%A1%88%E4%BE%8B-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8D%B3PRD%E8%B4%A8%E9%87%8F%E7%BA%BF%E5%8D%B3%E9%AA%8C%E6%94%B6/" title="32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款"><img src="/img/openclaw-cases/template.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款"/></a><div class="content"><a class="title" href="/2027/01/14/32-%E5%85%BB%E9%BE%99%E8%99%BE%E4%BA%94%E6%A1%88%E4%BE%8B-%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%8D%B3PRD%E8%B4%A8%E9%87%8F%E7%BA%BF%E5%8D%B3%E9%AA%8C%E6%94%B6/" title="32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款">32｜五个养龙虾案例：提示词就是 PRD，质量标准就是验收条款</a><time datetime="2027-01-14T00:00:00.000Z" title="发表于 2027-01-14 08:00:00">2027-01-14</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/13/31-%E4%BA%94%E6%B8%A0%E9%81%93%E6%8E%A5%E5%85%A5-%E5%9B%9B%E4%B8%AAIM%E5%85%B1%E7%94%A8%E4%B8%89%E6%AE%B5%E5%BC%8F%E9%AA%A8%E6%9E%B6/" title="31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线"><img src="/img/openclaw-channel/skeleton.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线"/></a><div class="content"><a class="title" href="/2027/01/13/31-%E4%BA%94%E6%B8%A0%E9%81%93%E6%8E%A5%E5%85%A5-%E5%9B%9B%E4%B8%AAIM%E5%85%B1%E7%94%A8%E4%B8%89%E6%AE%B5%E5%BC%8F%E9%AA%A8%E6%9E%B6/" title="31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线">31｜手机端控制龙虾：四个 IM 渠道共用一副三段式骨架，配对闸门是安全主线</a><time datetime="2027-01-13T00:00:00.000Z" title="发表于 2027-01-13 08:00:00">2027-01-13</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2027/01/12/30-OpenClaw%E9%83%A8%E7%BD%B2%E4%B8%8E%E4%B8%83%E4%B8%AA%E8%BA%AB%E4%BB%BD%E6%96%87%E4%BB%B6-%E8%A3%85%E5%AE%8C%E5%8F%AA%E6%98%AF%E8%83%BD%E5%AF%B9%E8%AF%9D/" title="30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工"><img src="/img/openclaw-base/files.svg" onerror="this.onerror=null;this.src='https://image-oss-myimages.oss-cn-beijing.aliyuncs.com/%22D:%5Crepos%5Cblogimages%221.jpg'" alt="30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工"/></a><div class="content"><a class="title" href="/2027/01/12/30-OpenClaw%E9%83%A8%E7%BD%B2%E4%B8%8E%E4%B8%83%E4%B8%AA%E8%BA%AB%E4%BB%BD%E6%96%87%E4%BB%B6-%E8%A3%85%E5%AE%8C%E5%8F%AA%E6%98%AF%E8%83%BD%E5%AF%B9%E8%AF%9D/" title="30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工">30｜OpenClaw 部署与七个身份文件：装完只是能对话，配完才是你的数字员工</a><time datetime="2027-01-12T00:00:00.000Z" title="发表于 2027-01-12 08:00:00">2027-01-12</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2016 - 2026 By 然后</div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.min.js"></script><div class="js-pjax"><script>if (!window.MathJax) {
+  window.MathJax = {
+    tex: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"]],
+      tags: 'ams'
+    },
+    chtml: {
+      scale: 1.1
+    },
+    options: {
+      renderActions: {
+        findScript: [10, doc => {
+          for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+            const display = !!node.type.match(/; *mode=display/)
+            const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+            const text = document.createTextNode('')
+            node.parentNode.replaceChild(text, node)
+            math.start = {node: text, delim: '', n: 0}
+            math.end = {node: text, delim: '', n: 0}
+            doc.math.push(math)
+          }
+        }, ''],
+        insertScript: [200, () => {
+          document.querySelectorAll('mjx-container').forEach(node => {
+            if (node.hasAttribute('display')) {
+              btf.wrap(node, 'div', { class: 'mathjax-overflow' })
+            } else {
+              btf.wrap(node, 'span', { class: 'mathjax-overflow' })
+            }
+          });
+        }, '', false]
+      }
+    }
+  }
+  
+  const script = document.createElement('script')
+  script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+  script.id = 'MathJax-script'
+  script.async = true
+  document.head.appendChild(script)
+} else {
+  MathJax.startup.document.state(0)
+  MathJax.texReset()
+  MathJax.typesetPromise()
+}</script></div><canvas class="fireworks" mobile="false"></canvas><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/fireworks.min.js"></script><script defer="defer" id="fluttering_ribbon" mobile="true" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/canvas-fluttering-ribbon.min.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

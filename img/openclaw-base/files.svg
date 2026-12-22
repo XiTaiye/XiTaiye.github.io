@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="1000" height="560" fill="#f7f9fb"/>
+  <text x="500" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">七个身份文件：智能体的"入职档案袋"</text>
+  <text x="500" y="66" text-anchor="middle" font-size="13.5" fill="#5b6b7b">装完只是能对话，这七个文件配完才是"你的"数字员工 —— 三份管它是谁，三份管怎么共事，一份管环境</text>
+
+  <g font-size="13">
+    <!-- 它是谁 -->
+    <rect x="30" y="92" width="306" height="200" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="183" y="122" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1f6feb">它是谁（人格层）</text>
+    <rect x="50" y="140" width="266" height="44" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="62" y="160" font-weight="bold" fill="#1f2d3d">SOUL.md 性格内核</text>
+    <text x="62" y="177" fill="#5b6b7b">价值观与行为方式，含语言铁律</text>
+    <rect x="50" y="194" width="266" height="44" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="62" y="214" font-weight="bold" fill="#1f2d3d">IDENTITY.md 身份卡</text>
+    <text x="62" y="231" fill="#5b6b7b">名字/头像/emoji——SOUL 管怎么说</text>
+    <rect x="50" y="248" width="266" height="36" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="62" y="271" fill="#5b6b7b">IDENTITY 管它是谁——常被搞混的一对</text>
+
+    <!-- 跟谁共事/怎么共事 -->
+    <rect x="347" y="92" width="306" height="200" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+    <text x="500" y="122" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e9e5b">怎么共事（协作层）</text>
+    <rect x="367" y="140" width="266" height="44" rx="8" fill="#fff" stroke="#2e9e5b"/>
+    <text x="379" y="160" font-weight="bold" fill="#1f2d3d">USER.md 关于你</text>
+    <text x="379" y="177" fill="#5b6b7b">称呼/时区/忌讳 + 十条协作规则</text>
+    <rect x="367" y="194" width="266" height="44" rx="8" fill="#fff" stroke="#2e9e5b"/>
+    <text x="379" y="214" font-weight="bold" fill="#1f2d3d">AGENTS.md 工作区手册</text>
+    <text x="379" y="231" fill="#5b6b7b">岗位职责与 SOP——新手不用改</text>
+    <rect x="367" y="248" width="266" height="36" rx="8" fill="#fff" stroke="#2e9e5b"/>
+    <text x="379" y="271" fill="#5b6b7b">高危二次确认 / push 须确认写进规则</text>
+
+    <!-- 记什么 -->
+    <rect x="664" y="92" width="306" height="200" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+    <text x="817" y="122" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#d6791f">记什么（记忆与环境层）</text>
+    <rect x="684" y="140" width="266" height="44" rx="8" fill="#fff" stroke="#d6791f"/>
+    <text x="696" y="160" font-weight="bold" fill="#1f2d3d">MEMORY.md 长期记忆</text>
+    <text x="696" y="177" fill="#5b6b7b">不用手填，对话中自动积累更新</text>
+    <rect x="684" y="194" width="266" height="44" rx="8" fill="#fff" stroke="#d6791f"/>
+    <text x="696" y="214" font-weight="bold" fill="#1f2d3d">HEARTBEAT.md 定时清单</text>
+    <text x="696" y="231" fill="#5b6b7b">查邮件/日程/天气——留空即跳过</text>
+    <rect x="684" y="248" width="266" height="36" rx="8" fill="#fff" stroke="#d6791f"/>
+    <text x="696" y="271" fill="#5b6b7b">TOOLS.md：别名/设备名等环境笔记</text>
+  </g>
+
+  <rect x="30" y="320" width="940" height="94" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+  <text x="500" y="352" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c5cd6">技能（Skill）= 可插拔能力包</text>
+  <text x="500" y="382" text-anchor="middle" font-size="13.5" fill="#1f2d3d">在线：技能社区把链接丢给龙虾自己装 ／ npx clawhub install 名称　　离线：技能就是一个文件夹，压缩包递给它自己装</text>
+  <text x="500" y="404" text-anchor="middle" font-size="13" fill="#5b6b7b">与 MCP 的分工：Skill 给"做法"（流程知识），工具/MCP 给"手感"（接口通道）</text>
+
+  <text x="500" y="452" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1f2d3d">部署三选一：本机脚本一键装（Mac/Win 同流程）→ 云平台托管 → 装完 openclaw onboard 重跑配置向导</text>
+  <text x="500" y="484" text-anchor="middle" font-size="13.5" fill="#5b6b7b">验证只有一条：Web UI 里发"在吗？"有回应 —— 然后才轮到身份文件登场</text>
+  <text x="500" y="524" text-anchor="middle" font-size="13" fill="#d6791f">评审提醒：课件开头写"这 4 个文件"，实际是 7 个——早期版本残留，别照着数</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="580" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">OPC 配置地图：一个网关，四块配置，五名数字员工</text>
+
+  <!-- 中心 -->
+  <rect x="400" y="70" width="200" height="64" rx="12" fill="#1f2d3d"/>
+  <text x="500" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff">openclaw.json</text>
+  <text x="500" y="122" text-anchor="middle" font-size="12.5" fill="#9fb3c8">~/.openclaw/ 唯一真相源</text>
+
+  <!-- 四块 -->
+  <g font-size="12.8">
+    <rect x="40" y="176" width="222" height="150" rx="11" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="151" y="204" text-anchor="middle" font-weight="bold" fill="#1f6feb">agents.list 编制表</text>
+    <text x="151" y="230" text-anchor="middle" fill="#1f2d3d">每行一个 agent：</text>
+    <text x="151" y="252" text-anchor="middle" fill="#5b6b7b">id / name / workspace</text>
+    <text x="151" y="274" text-anchor="middle" fill="#5b6b7b">各自独立工作目录</text>
+    <text x="151" y="302" text-anchor="middle" fill="#5b6b7b">+四件套 md 身份文件</text>
+
+    <rect x="282" y="176" width="222" height="150" rx="11" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+    <text x="393" y="204" text-anchor="middle" font-weight="bold" fill="#2e9e5b">bindings 路由表</text>
+    <text x="393" y="230" text-anchor="middle" fill="#1f2d3d">channel + accountId</text>
+    <text x="393" y="252" text-anchor="middle" fill="#5b6b7b">→ 指定 agentId</text>
+    <text x="393" y="274" text-anchor="middle" fill="#5b6b7b">@谁，谁响应</text>
+    <text x="393" y="302" text-anchor="middle" fill="#5b6b7b">路由失败=一个人替全班发言</text>
+
+    <rect x="524" y="176" width="200" height="150" rx="11" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+    <text x="624" y="204" text-anchor="middle" font-weight="bold" fill="#d6791f">tools 对讲机</text>
+    <text x="624" y="230" text-anchor="middle" fill="#1f2d3d">agentToAgent.enabled</text>
+    <text x="624" y="252" text-anchor="middle" fill="#5b6b7b">allow 白名单互信</text>
+    <text x="624" y="274" text-anchor="middle" fill="#5b6b7b">sessions.visibility=all</text>
+    <text x="624" y="302" text-anchor="middle" fill="#5b6b7b">协同的前提</text>
+
+    <rect x="744" y="176" width="216" height="150" rx="11" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+    <text x="852" y="204" text-anchor="middle" font-weight="bold" fill="#7c5cd6">channels 工牌</text>
+    <text x="852" y="230" text-anchor="middle" fill="#1f2d3d">feishu.accounts 子账号×5</text>
+    <text x="852" y="252" text-anchor="middle" fill="#5b6b7b">各自 AppID/Secret</text>
+    <text x="852" y="274" text-anchor="middle" fill="#5b6b7b">groups 群 ID+requireMention</text>
+    <text x="852" y="302" text-anchor="middle" fill="#5b6b7b">allowlist 只管这个群</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2">
+    <line x1="440" y1="134" x2="151" y2="176" marker-end="url(#ar11)"/>
+    <line x1="480" y1="134" x2="393" y2="176" marker-end="url(#ar11)"/>
+    <line x1="530" y1="134" x2="624" y2="176" marker-end="url(#ar11)"/>
+    <line x1="560" y1="134" x2="852" y2="176" marker-end="url(#ar11)"/>
+  </g>
+
+  <!-- 五员工 -->
+  <g font-size="12.8" text-anchor="middle">
+    <rect x="40" y="350" width="920" height="66" rx="11" fill="#fff" stroke="#1f2d3d" stroke-width="1.5"/>
+    <text x="80" y="378" text-anchor="start" font-weight="bold" fill="#1f2d3d">五人编制</text>
+    <text x="200" y="378" fill="#5b6b75"></text>
+    <text x="80" y="402" text-anchor="start" fill="#5b6b7b">负责人(总协调) · 产品经理(资讯设计) · 营销策划(方案) · UX设计师(海报/视频) · 获客专员(线索)</text>
+    <text x="940" y="378" text-anchor="end" fill="#2e9e5b">对应飞书 5 个自建应用</text>
+  </g>
+
+  <!-- 调试链 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="440" width="286" height="86" rx="11" fill="#e8f1ff" stroke="#1f6feb"/>
+    <text x="183" y="468" font-weight="bold" fill="#1f6feb">拿群聊 ID 的黑科技</text>
+    <text x="183" y="492" fill="#5b6b7b">gateway stop → gateway run 前台调试</text>
+    <text x="183" y="514" fill="#5b6b7b">从日志反查 oc_ 开头的群 ID</text>
+    <rect x="356" y="440" width="286" height="86" rx="11" fill="#e9f9ef" stroke="#2e9e5b"/>
+    <text x="499" y="468" font-weight="bold" fill="#2e9e5b">改配置的两种姿势</text>
+    <text x="499" y="492" fill="#5b6b7b">手改 JSON（注意逗号/英文标点）</text>
+    <text x="499" y="514" fill="#5b6b7b">或把参考段发给龙虾让它自己改+校验</text>
+    <rect x="672" y="440" width="288" height="86" rx="11" fill="#fdf1e3" stroke="#d6791f"/>
+    <text x="816" y="468" font-weight="bold" fill="#d6791f">重启前的铁律</text>
+    <text x="816" y="492" fill="#5b6b7b">先 validate 再 restart</text>
+    <text x="816" y="514" fill="#c0392b">写坏了可能连重启都起不来</text>
+  </g>
+  <text x="500" y="556" text-anchor="middle" font-size="13.5" fill="#1f2d3d">补两块补丁：飞书发图/发文件要拷媒体工具进 ~/.openclaw ｜ 文生图视频接百炼 Wan（异步任务 API：提交拿 task_id → 轮询取结果）</text>
+</svg>

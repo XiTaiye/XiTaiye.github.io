@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect width="1000" height="520" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">命令速查按"事"分组，排障按"层"下钻</text>
+
+  <g font-size="13">
+    <rect x="40" y="64" width="450" height="190" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="265" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1f6feb">六组高频命令</text>
+    <text x="64" y="124" fill="#1f2d3d">生命周期　onboard / configure / setup / update / uninstall</text>
+    <text x="64" y="152" fill="#1f2d3d">网关　　　gateway start·stop·restart·run(调试)·status·health</text>
+    <text x="64" y="180" fill="#1f2d3d">配置　　　config get·set·file·validate（改完必 validate）</text>
+    <text x="64" y="208" fill="#1f2d3d">诊断　　　doctor（--deep 查冲突 / --fix 自动修）· logs</text>
+    <text x="64" y="236" fill="#1f2d3d">渠道与配对　channels add·status · pairing approve</text>
+    <text x="64" y="248" fill="#1f2d3d"></text>
+    <text x="265" y="243" text-anchor="middle" fill="#5b6b7b">面板入口丢了？openclaw dashboard 找回来</text>
+
+    <rect x="510" y="64" width="450" height="190" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+    <text x="735" y="94" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e9e5b">doctor 的定位：体检中心</text>
+    <text x="534" y="124" fill="#1f2d3d">典型场景四条：装完跑一次 / 升级后跑一次</text>
+    <text x="534" y="152" fill="#1f2d3d">　　　　　　插件报错·网关起不来·渠道连不上</text>
+    <text x="534" y="180" fill="#1f2d3d">--deep 专查：系统里有第二个网关实例打架</text>
+    <text x="534" y="208" fill="#1f2d3d">--fix 温和修，--force 会覆盖自定义服务配置</text>
+    <text x="534" y="240" fill="#5b6b7b">先用 --non-interactive 看它想修什么，再决定</text>
+  </g>
+
+  <g font-size="13">
+    <rect x="40" y="278" width="293" height="150" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+    <text x="186" y="308" text-anchor="middle" font-weight="bold" fill="#d6791f">坑① Win 禁止运行脚本</text>
+    <text x="186" y="338" text-anchor="middle" fill="#1f2d3d">SecurityError：执行策略拦截</text>
+    <text x="186" y="366" text-anchor="middle" fill="#5b6b7b">Set-ExecutionPolicy RemoteSigned</text>
+    <text x="186" y="390" text-anchor="middle" fill="#5b6b7b">-Scope CurrentUser 后重跑</text>
+    <text x="186" y="416" text-anchor="middle" fill="#2e9e5b">只放开当前用户，最小权限</text>
+
+    <rect x="353" y="278" width="293" height="150" rx="12" fill="#f0ecfb" stroke="#7c5cd6" stroke-width="2"/>
+    <text x="499" y="308" text-anchor="middle" font-weight="bold" fill="#7c5cd6">坑② Win git 下不动</text>
+    <text x="499" y="338" text-anchor="middle" fill="#1f2d3d">Git not found 后无限转圈</text>
+    <text x="499" y="366" text-anchor="middle" fill="#5b6b7b">别干等：手动装好 git 安装包</text>
+    <text x="499" y="390" text-anchor="middle" fill="#5b6b7b">再重跑一键脚本</text>
+    <text x="499" y="416" text-anchor="middle" fill="#2e9e5b">依赖装不动就拆开手工补</text>
+
+    <rect x="666" y="278" width="294" height="150" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="813" y="308" text-anchor="middle" font-weight="bold" fill="#1f6feb">坑③ Mac Homebrew 失败</text>
+    <text x="813" y="338" text-anchor="middle" fill="#1f2d3d">Homebrew not found + 要 sudo</text>
+    <text x="813" y="366" text-anchor="middle" fill="#5b6b7b">官方脚本先装 brew 再重跑</text>
+    <text x="813" y="390" text-anchor="middle" fill="#5b6b7b">Apple 芯片补 brew shellenv</text>
+    <text x="813" y="416" text-anchor="middle" fill="#c0392b">课件此处 echo 拼错，留意</text>
+  </g>
+
+  <rect x="40" y="450" width="920" height="52" rx="12" fill="#fff" stroke="#2e9e5b" stroke-width="2"/>
+  <text x="500" y="472" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e9e5b">拓展一条思路：腾讯开源 Agent Memory 插件，长期记忆分层存储，Token 消耗降 61%</text>
+  <text x="500" y="494" text-anchor="middle" font-size="12.8" fill="#5b6b7b">印证阶段一第 03 课：上下文不是越全越好——记忆压缩与检索外置，是长周期 Agent 的成本生死线</text>
+</svg>
