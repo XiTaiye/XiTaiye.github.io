@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ar12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#f7f9fb"/>
+  <text x="500" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2d3d">"Started Application" 之后才炸：启动时序与租户解析链路</text>
+
+  <!-- 时序 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="70" width="180" height="70" rx="10" fill="#fff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="130" y="98" font-weight="bold" fill="#1f2d3d">Context 刷新完成</text>
+    <text x="130" y="122" fill="#2e9e5b">打印 Started ✓</text>
+    <rect x="250" y="70" width="180" height="70" rx="10" fill="#fff" stroke="#d6791f" stroke-width="2"/>
+    <text x="340" y="98" font-weight="bold" fill="#1f2d3d">Runner 开始执行</text>
+    <text x="340" y="122" fill="#5b6b7b">Started ≠ 启动成功</text>
+    <rect x="460" y="70" width="200" height="70" rx="10" fill="#fff" stroke="#d6791f" stroke-width="2"/>
+    <text x="560" y="98" font-weight="bold" fill="#1f2d3d">自检 Runner 调用服务</text>
+    <text x="560" y="122" fill="#5b6b7b">getMcpConfig(...)</text>
+    <rect x="690" y="70" width="270" height="70" rx="10" fill="#fdeaea" stroke="#c0392b" stroke-width="2"/>
+    <text x="825" y="98" font-weight="bold" fill="#c0392b">TenantScope.current() 抛异常</text>
+    <text x="825" y="122" fill="#5b6b7b">无法解析当前执行租户 → 应用终止</text>
+  </g>
+  <g stroke="#5b6b7b" stroke-width="2.5">
+    <line x1="220" y1="105" x2="250" y2="105" marker-end="url(#ar12)"/>
+    <line x1="430" y1="105" x2="460" y2="105" marker-end="url(#ar12)"/>
+    <line x1="660" y1="105" x2="690" y2="105" marker-end="url(#ar12)"/>
+  </g>
+
+  <!-- 三级租户来源 -->
+  <g font-size="13">
+    <rect x="40" y="180" width="560" height="200" rx="12" fill="#e8f1ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="320" y="210" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#1f6feb">current() 的三级取值（按优先级）</text>
+    <rect x="64" y="228" width="512" height="40" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="80" y="253" fill="#1f2d3d" font-weight="bold">① CallerContextHolder（资源租户）</text>
+    <text x="560" y="253" text-anchor="end" fill="#5b6b7b">准入校验后 pin 的快照</text>
+    <rect x="64" y="276" width="512" height="40" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="80" y="301" fill="#1f2d3d" font-weight="bold">② TenantUtil（外层租户作用域）</text>
+    <text x="560" y="301" text-anchor="end" fill="#5b6b7b">use(id,...) 手动设置的 ThreadLocal</text>
+    <rect x="64" y="324" width="512" height="40" rx="8" fill="#fff" stroke="#1f6feb"/>
+    <text x="80" y="349" fill="#1f2d3d" font-weight="bold">③ AuthUtil（登录身份）</text>
+    <text x="560" y="349" text-anchor="end" fill="#5b6b7b">Web 请求上下文里才存在</text>
+    <text x="320" y="386" text-anchor="middle" font-size="12.8" fill="#c0392b">启动主线程：三者全空 → 刻意抛错，不退管理租户（防用错模型/密钥/缓存桶）</text>
+  </g>
+
+  <!-- 修复 -->
+  <g font-size="13">
+    <rect x="620" y="180" width="340" height="200" rx="12" fill="#e9f9ef" stroke="#2e9e5b" stroke-width="2"/>
+    <text x="790" y="210" text-anchor="middle" font-size="15.5" font-weight="bold" fill="#2e9e5b">修复三件套</text>
+    <text x="790" y="244" text-anchor="middle" fill="#1f2d3d" font-weight="bold">TenantScope.use(tenantId, ...)</text>
+    <text x="790" y="268" text-anchor="middle" fill="#5b6b7b">底层 set → 执行 → finally remove</text>
+    <text x="790" y="298" text-anchor="middle" fill="#c0392b" font-weight="bold">别用 callAs()：pin 快照无人清理</text>
+    <text x="790" y="326" text-anchor="middle" fill="#5b6b7b">启动线程没有请求级清理过滤器</text>
+    <text x="790" y="356" text-anchor="middle" fill="#5b6b7b">+ try-catch：自检失败只 warn 不阻断</text>
+  </g>
+
+  <rect x="40" y="404" width="920" height="120" rx="12" fill="#fdf1e3" stroke="#d6791f" stroke-width="2"/>
+  <text x="500" y="436" text-anchor="middle" font-size="15" font-weight="bold" fill="#d6791f">两条易误判的日志线索</text>
+  <text x="500" y="468" text-anchor="middle" font-size="13.2" fill="#1f2d3d">"condition evaluation report re-run with debug" ≠ 自动配置问题 —— 它是 refresh 之外阶段异常的统一措辞，看 ERROR 首行才作数</text>
+  <text x="500" y="498" text-anchor="middle" font-size="13.2" fill="#1f2d3d">"Started ... in 48s" + 随后 "Application run failed" 并不矛盾 —— 前者只宣告 ApplicationContext 刷新完成</text>
+</svg>
