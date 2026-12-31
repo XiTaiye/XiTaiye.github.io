@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+  <rect width="960" height="520" fill="#f7f9fb"/>
+  <text x="480" y="36" text-anchor="middle" font-size="21" font-weight="bold" fill="#2c3e50">代理编辑：双矩阵算差异（include / exclude）</text>
+
+  <!-- 基线矩阵 -->
+  <rect x="50" y="70" width="380" height="300" rx="10" fill="#fff" stroke="#9db3c8" stroke-width="2"/>
+  <text x="240" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#5b6b7b">基线矩阵（只读）</text>
+  <text x="240" y="122" text-anchor="middle" font-size="12" fill="#8496a8">所属角色 + 继承角色的既有授权</text>
+  <g font-size="13" fill="#41628a">
+    <rect x="80" y="140" width="320" height="30" fill="#eef3f8"/><text x="95" y="160">菜单 A</text><text x="330" y="160">按钮 ☑ ☑</text>
+    <rect x="80" y="178" width="320" height="30" fill="#eef3f8"/><text x="95" y="198">菜单 B</text><text x="330" y="198">按钮 ☑</text>
+    <rect x="80" y="216" width="320" height="30" fill="#f4f7fa"/><text x="95" y="236">目录 C（下挂按钮）</text>
+    <rect x="80" y="254" width="320" height="30" fill="#eef3f8"/><text x="95" y="274">菜单 D</text><text x="330" y="274">按钮 ☑</text>
+  </g>
+  <text x="240" y="315" text-anchor="middle" font-size="12.5" fill="#8496a8">规则列锁定只读——规则只能挂在“新增”菜单上</text>
+  <text x="240" y="340" text-anchor="middle" font-size="12.5" fill="#8496a8">继承角色变化时在旧基线上重建调整</text>
+
+  <!-- 调整矩阵 -->
+  <rect x="530" y="70" width="380" height="300" rx="10" fill="#fff" stroke="#4a90d9" stroke-width="2"/>
+  <text x="720" y="100" text-anchor="middle" font-size="15" font-weight="bold" fill="#2c5a8f">调整矩阵</text>
+  <text x="720" y="122" text-anchor="middle" font-size="12" fill="#7a93ad">菜单为行，按钮 / 数据规则 / 接口规则为列</text>
+  <g font-size="13">
+    <rect x="560" y="140" width="320" height="30" fill="#eaf7ef"/><text x="575" y="160" fill="#1e6b3c">菜单 A</text><text x="800" y="160" fill="#1e6b3c">不变</text>
+    <rect x="560" y="178" width="320" height="30" fill="#fdeceb"/><text x="575" y="198" fill="#8f3a37">菜单 B</text><text x="790" y="198" fill="#8f3a37">取消勾选 → 裁剪</text>
+    <rect x="560" y="216" width="320" height="30" fill="#fdeceb"/><text x="575" y="236" fill="#8f3a37">目录 C</text><text x="770" y="236" fill="#8f3a37">取消 → 连带剔除其下按钮</text>
+    <rect x="560" y="254" width="320" height="30" fill="#eaf7ef"/><text x="575" y="274" fill="#1e6b3c">菜单 E（基线外新增）</text><text x="790" y="274" fill="#1e6b3c">+ 可选附带规则</text>
+  </g>
+  <text x="720" y="315" text-anchor="middle" font-size="12.5" fill="#7a93ad">有效期快捷项：1 / 7 / 30 天 · 指定日期 · 永久</text>
+  <text x="720" y="340" text-anchor="middle" font-size="12.5" fill="#7a93ad">候选继承角色：排除自身角色与超管角色</text>
+
+  <!-- diff 结果 -->
+  <rect x="240" y="405" width="480" height="80" rx="10" fill="#fdf3e7" stroke="#e09b3d" stroke-width="2"/>
+  <text x="480" y="433" text-anchor="middle" font-size="15" font-weight="bold" fill="#9a6516">提交 = 两矩阵 diff，仅存差异</text>
+  <text x="480" y="460" text-anchor="middle" font-size="13" fill="#7d5a22">include_menu_id = {E} · exclude_menu_id = {B, C+按钮} · include_*_scope_id = {E 的规则}</text>
+  <line x1="240" y1="370" x2="380" y2="425" stroke="#5b6b7b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <line x1="720" y1="370" x2="580" y2="425" stroke="#5b6b7b" stroke-width="1.8" stroke-dasharray="5,4"/>
+</svg>
